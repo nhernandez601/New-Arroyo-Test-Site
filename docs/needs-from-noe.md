@@ -1,0 +1,48 @@
+# Needs from Noe
+
+Anything here is missing or unconfirmed. Until it's resolved, the dev preview shows a visible `TODO` and the production site shows nothing (or leaves the item out).
+Tick items off as you answer them, or reply in chat and I'll update this file.
+
+## A. Facts to confirm (conflicts found on the current site)
+- [ ] **Medical appointment number.** English pages list each clinic's own number. The old Spanish pages list **(866) 616-9344** for all clinics. Is 866-616-9344 still in use? If so, what is it (call center? after-hours?)
+- [ ] **(323) 254-5291.** The Spanish pages call it "Administración"; the Donate page uses it with x 3215 (Special Projects). Is it correct and current?
+- [ ] **Highland Park dental extension:** ext. **9002** (English) or ext. **3211** (Spanish)?
+- [ ] **Highland Park weekday hours:** 8am–**6pm** (English) or 8am–**5pm** (Spanish)?
+- [ ] **After-hours nurse advice line number.** The Locations page mentions it, but no number is shown. Placeholder left.
+- [ ] **Good Faith Estimate phone:** is it (323) 987-2020?
+- [ ] **Volunteer line** (323) 987-2007, **Community Relations** (323) 987-2000 x2007, **Privacy Officer** (323) 987-2000 ext. 2013, **HIM** (323) 987-2095 / fax (323) 987-1450. Still current?
+- [ ] **Which services are offered at which location?** (Needed for each service page and location card.)
+- [ ] **Pharmacy:** the site says the on-site pharmacy is at Highland Park. Still true? Hours?
+- [ ] **Saturday hours:** Highland Park only?
+- [ ] Holiday closures: do you want a place to post them?
+
+## B. Claims to verify or drop
+- [ ] "18,000 patients" and "190 employees" (About page). Current numbers?
+- [ ] Women's Health: "Arroyo Vista is the only Digital..." mammography claim. Still accurate? Is ACR accreditation current?
+- [ ] Dental: "We serve more uninsured patients than any other Dental practice in our community." Is there a source?
+- [ ] FAQ: "$20 nominal charge" for self-pay; latest appointment 4:15pm; dental walk-ins at 8:30am and 1:30pm; "appointments usually available within one week."
+- [ ] Contact page: "Same day appointments available!"
+- [ ] Health plans list on Payment Options. Is it current? (I'll copy it exactly, grouped, once you confirm.)
+- [ ] Donor list on the Donate page. Current?
+
+## C. Permissions
+- [ ] **Testimonials:** written permission for each quote we publish. Current site has: Renee M., Victoria B., Cecilia L., Guillermina H., Rosa C., Brenda S. B., Elizabeth Z., Maria Z., Leticia C., Yunuen P., Armida G., Glenn D., Anonymous, and Ms. McDowell (LA County Office of Women's Health).
+- [ ] **Stock photos:** 53 Shutterstock + 8 Unsplash images. Were the Shutterstock ones licensed by AVFHC (or Mediaspace) for use outside Squarespace? (Unsplash is free to use.)
+- [ ] **Staff/patient photos** (Taproot shoot, "Teresa-Hoang-Mammo", clinic photos): do we have photo releases for the people shown?
+- [ ] Joint Commission and PCMH badge use (should be fine per TJC rules; confirm the current accreditation dates).
+
+## D. Files and assets
+- [ ] **Logo:** the best copy online is 674×175 px. Please send an **SVG, EPS, AI, or PDF** logo (or a PNG at least 2000px wide) from Marketing or Mediaspace.
+- [ ] **Better clinic exterior photos:** Highland Park (current: 278px wide), El Sereno Huntington (584px), El Sereno Valley (640px), Lincoln Heights (647px). Ideally at least 1600px wide.
+- [ ] Hero photo choice: a real AVFHC photo (staff, patients with releases, or a clinic exterior).
+- [ ] Leadership: names, titles, and photos for the About page (CEO J. Lorraine Estradas, RN, MPH is on the current site; confirm). Board of Directors list?
+- [ ] Patient Rights: the current page is an image. Please confirm the PDF `PATIENTRIGHTS-EnglishVersion.pdf` is the current text, and send the Spanish version.
+- [ ] **Notice of Nondiscrimination / language assistance taglines** (Section 1557). Text from compliance.
+- [ ] Current event details (title, date, time, place, description) for the flyers on the homepage, or confirm I should type them from the flyer images.
+- [ ] Social media accounts (Facebook, Instagram, etc.), if any.
+
+## E. Spanish review
+- [ ] Name of the bilingual staff member who will review the Spanish copy (Phase 4).
+
+## F. Decisions (see the Phase 0 questions)
+- [ ] Donate (keep PayPal?), content editors, hosting, analytics, Google Tag Manager, GitHub account, appointment request form.
