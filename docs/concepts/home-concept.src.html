@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arroyo Vista Homepage Concept</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --blue:#0068B5; --blue-dark:#004C85; --navy:#0B2E4F; --tint:#EEF5FB; --tint-2:#DCEBF7;
+  --ink:#14212E; --muted:#4A5868; --line:#DDE5EC; --bg:#FFFFFF; --sand:#FBF5EE; --clay:#A8431C; --green:#1E7A46;
+  --r:16px; --shadow:0 1px 2px rgba(16,40,64,.06),0 6px 20px rgba(16,40,64,.07);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+svg.i{width:24px;height:24px;stroke-width:1.75;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:17px;border:2px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-outline{border-color:var(--blue);color:var(--blue);background:#fff}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-clay{background:var(--clay);color:#fff}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
+.section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);max-width:560px;margin-top:8px}
+.link{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.todo{display:inline-block;font-size:12px;font-weight:700;background:#FFF4CC;color:#6B4E00;border:1px dashed #C9A227;border-radius:6px;padding:1px 7px;vertical-align:middle;letter-spacing:.02em}
+
+/* Utility bar + header */
+.util{background:var(--navy);color:#fff;font-size:15px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
+.util .left{display:flex;gap:22px;align-items:center}
+.util .left span{display:flex;align-items:center;gap:6px;opacity:.95}
+.util svg.i{width:16px;height:16px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden;font-weight:600;font-size:14px}
+.lang span{padding:3px 12px}.lang .on{background:#fff;color:var(--navy)}
+header.main{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.main .wrap{max-width:1320px;display:flex;align-items:center;gap:20px;height:84px}
+.logo img{height:44px;width:auto;display:block}
+nav.primary{display:flex;gap:20px;white-space:nowrap;font-weight:600;font-size:15.5px;color:var(--ink);margin-left:8px}
+.h-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.h-actions .plain{white-space:nowrap;font-weight:600;font-size:15.5px;padding:0 8px;display:flex;align-items:center;gap:6px;color:var(--navy)}
+.h-actions .plain.hdonate{color:var(--clay)}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--tint) 0%,#fff 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.03em;color:var(--navy);margin:14px 0 18px}
+.hero p.lead{font-size:21px;color:var(--muted);max-width:520px}
+.hero .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:16px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.hero .note b{color:var(--ink)}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:28px;box-shadow:var(--shadow);display:block}
+.badge-float{position:absolute;left:-28px;bottom:28px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:15px;max-width:290px}
+.badge-float .ic{background:var(--tint);color:var(--blue);border-radius:10px;padding:8px;display:flex}
+.badge-float b{display:block;color:var(--navy);font-size:16px}
+
+/* Quick actions */
+.quick{margin-top:-36px;position:relative}
+.quick .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;font-weight:600;font-size:17px;color:var(--navy);min-height:124px}
+.qa .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.svc .ic{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.svc h3{font-size:19px;color:var(--navy);letter-spacing:-.01em}
+.svc p{font-size:15.5px;color:var(--muted);line-height:1.45}
+.svc.all{background:var(--blue);border-color:var(--blue);color:#fff;justify-content:center}
+.svc.all h3{color:#fff}.svc.all p{color:#DCEBF7}
+
+/* Trust strip */
+.trust{background:var(--navy);color:#fff;padding:36px 0}
+.trust .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust .t{display:flex;gap:14px;align-items:center}
+.trust .t .ic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.trust b{display:block;font-size:18px}.trust span{font-size:15px;color:#C8D8E8}
+
+/* Locations */
+.loc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.loc{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.loc img,.loc .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.loc .ph{background:repeating-linear-gradient(45deg,#EEF2F5,#EEF2F5 10px,#E6EBEF 10px,#E6EBEF 20px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.loc .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.loc h3{font-size:18px;color:var(--navy)}
+.loc .addr{font-size:14.5px;color:var(--muted)}
+.open{font-size:14px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:6px}
+.open:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.loc .tel{font-size:15px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:6px}
+.loc .tel svg.i{width:17px;height:17px}
+.loc .tel small{color:var(--muted);font-weight:500}
+.loc .foot{margin-top:auto;padding-top:8px;display:flex;gap:14px;font-size:14px;font-weight:600;color:var(--blue)}
+.emerg{margin-top:20px;background:#FDECEC;border:1px solid #F3C4C4;color:#8A1C1C;border-radius:12px;padding:12px 16px;font-weight:600;font-size:16px;display:flex;gap:10px;align-items:center}
+
+/* Events */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ev{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:18px;background:#fff}
+.date{flex:none;width:66px;height:72px;border-radius:12px;background:var(--tint);color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;line-height:1}
+.date small{font-size:13px;letter-spacing:.06em}.date b{font-size:28px;margin-top:4px}
+.ev h3{font-size:18px;color:var(--navy)}
+.ev p{font-size:15px;color:var(--muted);margin-top:4px}
+.ev .meta{font-size:14px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:center}
+.ev .meta svg.i{width:16px;height:16px}
+
+/* Story + involve */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.story{background:var(--tint);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.story blockquote{font-size:22px;line-height:1.45;color:var(--navy);font-weight:500;letter-spacing:-.01em}
+.story cite{font-style:normal;font-weight:600;color:var(--muted)}
+.involve{border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--sand)}
+.involve img{width:100%;height:100%;object-fit:cover}
+.involve .body{padding:32px;display:flex;flex-direction:column;gap:14px}
+.involve ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--navy)}
+.involve li{display:flex;gap:8px;align-items:center}
+.involve li svg.i{color:var(--clay);width:20px;height:20px}
+
+/* Donate band */
+.donate{background:linear-gradient(110deg,var(--clay),#C4572B);color:#fff;border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.donate h2{color:#fff}.donate p{color:#FBE3D6;max-width:620px;margin-top:10px}
+
+/* Footer */
+footer{background:var(--navy);color:#C8D8E8;margin-top:80px;padding:56px 0 28px;font-size:15.5px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-size:16px;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:8px}footer ul{padding:0}
+footer .flogo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block;margin-bottom:14px}
+footer .flogo img{height:34px;display:block}
+footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:36px;padding-top:20px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+
+.mbar{display:none}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1180px){
+  nav.primary{display:none}
+  .menu-btn{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;background:#fff;margin-left:8px}
+  .quick .grid{grid-template-columns:repeat(3,1fr)}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .loc-grid{grid-template-columns:repeat(3,1fr)}
+  .badge-float{left:12px}
+}
+/* ---------- Phone layout ---------- */
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .util .left span.hide-m{display:none}
+  nav.primary,.h-actions .plain,.h-actions .btn{display:none}
+  header.main .wrap{height:68px}
+  .logo img{height:34px}
+  .menu-btn{display:flex;margin-left:auto;align-items:center;gap:6px;font-weight:600;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .hero .wrap{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:32px}
+  .util{font-size:14px}.lang{font-size:13px}.lang span{padding:3px 10px}
+  .eyebrow{font-size:12.5px}
+  .hero h1{font-size:36px;margin:10px 0 12px}
+  .hero-img img{aspect-ratio:16/11;border-radius:20px}
+  .badge-float{left:12px;bottom:12px;padding:8px 12px;font-size:13px}
+  .badge-float .ic{padding:6px}.badge-float b{font-size:14px}.badge-float .sub{display:none}
+  .hero p.lead{font-size:18px}
+  .hero .ctas .btn{flex:1;justify-content:center}
+  .quick{margin-top:0}
+  .quick .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .qa{min-height:auto;flex-direction:row;align-items:center;padding:14px;font-size:15.5px;gap:10px}
+  .qa .ic{width:40px;height:40px}
+  .section{padding:52px 0}
+  .svc-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .svc{padding:16px;gap:8px}.svc p{display:none}.svc h3{font-size:16px}
+  .svc .ic{width:42px;height:42px}
+  .trust .grid{grid-template-columns:1fr 1fr;gap:18px}
+  .trust .t{flex-direction:column;align-items:flex-start;gap:8px}
+  .loc-grid{grid-template-columns:1fr;gap:12px}
+  .loc{flex-direction:row}
+  .loc img,.loc .ph{width:112px;aspect-ratio:auto;min-height:100%}
+  .loc .body{padding:12px 14px;gap:5px}
+  .loc .foot{display:none}
+  .ev-grid,.split,.involve{grid-template-columns:1fr}
+  .involve img{aspect-ratio:16/9}
+  .story{padding:28px}.story blockquote{font-size:19px}
+  .donate{padding:32px 24px}
+  footer .cols{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,40,64,.08);z-index:10}
+  .mbar .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap">
+  <div class="left">
+    <span>{{phone}} <span class="hide-m">Medical &amp; Specialty:&nbsp;</span>(323) 254-5221</span>
+    <span class="hide-m">{{clock}} Highland Park open Saturdays 8am–5pm</span>
+  </div>
+  <div class="lang" aria-label="Language"><span class="on">English</span><span>Español</span></div>
+</div></div>
+
+<header class="main"><div class="wrap">
+  <a class="logo" href="#"><img src="assets/logo.png" alt="Arroyo Vista Family Health Center"></a>
+  <nav class="primary"><a>Services</a><a>Locations</a><a>Patient Resources</a><a>About</a><a>Get Involved</a></nav>
+  <div class="h-actions">
+    <a class="plain">{{monitor-smartphone}} Patient Portal</a>
+    <a class="plain hdonate">{{heart}} Donate</a>
+    <a class="btn btn-primary">Request Appointment</a>
+  </div>
+  <button class="menu-btn">{{menu}} Menu</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">The Community's Healthcare Connection, Since 1981</div>
+    <h1>Everyone is welcome at Arroyo Vista!</h1>
+    <p class="lead">Medical, dental, vision, and behavioral health care for the whole family, at four clinics and a mobile clinic in Northeast Los Angeles.</p>
+    <div class="ctas">
+      <a class="btn btn-primary">{{calendar-check}} Request Appointment</a>
+      <a class="btn btn-outline">{{monitor-smartphone}} Patient Portal</a>
+    </div>
+    <p class="note">{{languages}} <span><b>Hablamos español.</b> Care is available regardless of ability to pay.</span></p>
+  </div>
+  <div class="hero-img">
+    <img src="assets/hero.webp" alt="An Arroyo Vista clinician talks with a smiling pregnant patient in an exam room">
+    <div class="badge-float"><span class="ic">{{shield-check}}</span><span><b>Joint Commission accredited</b><span class="sub">Nonprofit community health center</span></span></div>
+  </div>
+</div></section>
+
+<section class="quick"><div class="wrap"><div class="grid">
+  <a class="qa"><span class="ic">{{map-pin}}</span>Find a clinic</a>
+  <a class="qa"><span class="ic">{{calendar-check}}</span>Request an appointment</a>
+  <a class="qa"><span class="ic">{{monitor-smartphone}}</span>Patient portal</a>
+  <a class="qa"><span class="ic">{{credit-card}}</span>Pay a bill</a>
+  <a class="qa"><span class="ic">{{file-text}}</span>Request records</a>
+  <a class="qa"><span class="ic">{{clipboard-list}}</span>Patient forms</a>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Our services</div><h2>Care for every stage of life</h2><p>From prenatal visits to senior care. Services vary by location, so please call to confirm.</p></div><a class="link">All services {{arrow-right}}</a></div>
+  <div class="svc-grid">
+    <a class="svc"><span class="ic">{{heart-pulse}}</span><h3>Family Medicine</h3><p>Checkups, screenings, and care for ongoing conditions like diabetes.</p></a>
+    <a class="svc"><span class="ic">{{blocks}}</span><h3>Pediatrics</h3><p>Well-child visits, school and sports physicals, and free immunizations.</p></a>
+    <a class="svc"><span class="ic">{{baby}}</span><h3>Prenatal Care / OB-GYN</h3><p>Care from your first pregnancy test through delivery and after.</p></a>
+    <a class="svc"><span class="ic">{{flower-2}}</span><h3>Women's Health</h3><p>Exams, Pap tests, mammograms, and family planning.</p></a>
+    <a class="svc"><span class="ic">{{smile}}</span><h3>Dental</h3><p>Cleanings, fillings, root canals, dentures, and extractions.</p></a>
+    <a class="svc"><span class="ic">{{eye}}</span><h3>Optometry</h3><p>Eye exams and a full optical shop for glasses.</p></a>
+    <a class="svc"><span class="ic">{{brain}}</span><h3>Behavioral Health</h3><p>Counseling, case management, and links to community resources.</p></a>
+    <a class="svc"><span class="ic">{{footprints}}</span><h3>Podiatry</h3><p>Foot exams, diabetic foot checks, and ingrown toenails.</p></a>
+    <a class="svc"><span class="ic">{{scan}}</span><h3>Imaging</h3><p>X-rays, mammography, and ultrasound.</p></a>
+    <a class="svc"><span class="ic">{{handshake}}</span><h3>Enhanced Care Management</h3><p>A care manager to help Medi-Cal members with complex needs.</p></a>
+    <a class="svc"><span class="ic">{{pill}}</span><h3>Referrals &amp; Pharmacy</h3><p>Help with specialist referrals and discounted prescriptions.</p></a>
+    <a class="svc all"><h3>See all services</h3><p>Find the right care for you and your family →</p></a>
+  </div>
+</div></section>
+
+<section class="trust"><div class="wrap"><div class="grid">
+  <div class="t"><span class="ic">{{award}}</span><div><b>Joint Commission</b><span>Accredited for quality and safety</span></div></div>
+  <div class="t"><span class="ic">{{hand-heart}}</span><div><b>Nonprofit</b><span>Community health center</span></div></div>
+  <div class="t"><span class="ic">{{calendar}}</span><div><b>Since 1981</b><span>Serving Northeast LA</span></div></div>
+  <div class="t"><span class="ic">{{languages}}</span><div><b>Bilingual care</b><span>English y español</span></div></div>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Locations</div><h2>Four clinics and a mobile clinic</h2><p>Call any location to make an appointment.</p></div><a class="link">Map &amp; directions {{arrow-right}}</a></div>
+  <div class="loc-grid">
+    <div class="loc"><div class="ph">Highland Park photo<br>needed (current is 278px)</div><div class="body"><h3>Highland Park</h3><div class="addr">6000 N. Figueroa St.<br>Los Angeles, CA 90042</div><div class="open">Open today 8am–6pm</div><a class="tel">{{phone}} (323) 254-5221</a><div class="foot"><span>Directions</span><span>Transit</span></div></div></div>
+    <div class="loc"><img src="assets/lincoln-heights.webp" alt="Lincoln Heights clinic building"><div class="body"><h3>Lincoln Heights</h3><div class="addr">2411 N. Broadway<br>Los Angeles, CA 90031</div><div class="open">Open today 8am–5pm</div><a class="tel">{{phone}} (323) 987-2000</a><div class="foot"><span>Directions</span><span>Transit</span></div></div></div>
+    <div class="loc"><img src="assets/el-sereno-valley.webp" alt="El Sereno Valley Blvd. clinic building"><div class="body"><h3>El Sereno – Valley Blvd.</h3><div class="addr">4815 Valley Blvd., Suite C<br>Los Angeles, CA 90032</div><div class="open">Open today 8am–5pm</div><a class="tel">{{phone}} (323) 222-1134</a><div class="foot"><span>Directions</span><span>Transit</span></div></div></div>
+    <div class="loc"><img src="assets/el-sereno-huntington.webp" alt="El Sereno Huntington clinic building"><div class="body"><h3>El Sereno – Huntington</h3><div class="addr">4837 Huntington Dr. North<br>Los Angeles, CA 90032</div><div class="open">Open today 8am–5pm</div><a class="tel">{{phone}} (323) 225-0024</a><div class="foot"><span>Directions</span><span>Transit</span></div></div></div>
+    <div class="loc"><img src="assets/mobile.webp" alt="Arroyo Vista Mobile Medical Clinic vehicle"><div class="body"><h3>Mobile Medical Clinic</h3><div class="addr">Visits schools and community sites. Hours vary.</div><a class="tel">{{phone}} (323) 987-2000</a><div class="addr">Community Outreach</div></div></div>
+  </div>
+  <div class="emerg">{{phone}} In case of an emergency call 911.</div>
+</div></section>
+
+<section class="section" style="background:var(--tint)"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Upcoming events</div><h2>Health fairs, clinics &amp; workshops</h2><p>Real text instead of flyer images, so everyone can read it. Flyers stay available to download.</p></div><a class="link">All events {{arrow-right}}</a></div>
+  <div class="ev-grid">
+    <div class="ev"><div class="date"><small>MON</small><b>00</b></div><div><h3>Event title <span class="todo">SAMPLE</span></h3><p>Short description typed from the event flyer.</p><div class="meta">{{map-pin}} Location · Time</div></div></div>
+    <div class="ev"><div class="date"><small>MON</small><b>00</b></div><div><h3>Event title <span class="todo">SAMPLE</span></h3><p>Short description typed from the event flyer.</p><div class="meta">{{map-pin}} Location · Time</div></div></div>
+    <div class="ev"><div class="date"><small>MON</small><b>00</b></div><div><h3>Event title <span class="todo">SAMPLE</span></h3><p>Short description typed from the event flyer.</p><div class="meta">{{map-pin}} Location · Time</div></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div class="story">
+    <div class="eyebrow">Patient stories <span class="todo">ONLY WITH PERMISSION</span></div>
+    <blockquote>“Today was my first visit to Arroyo Vista Family Health Center. My visit was great. Front Desk, Nursing, Doctors were very polite and very professional.”</blockquote>
+    <cite>— Renee M.</cite>
+  </div>
+  <div class="involve">
+    <img src="assets/community.webp" alt="A grandmother and a smiling young girl at an Arroyo Vista community event">
+    <div class="body">
+      <div class="eyebrow" style="color:var(--clay)">Get involved</div>
+      <h2 style="font-size:28px">Be part of a healthier community</h2>
+      <ul><li>{{heart}} Annual Health Fairs</li><li>{{heart}} Food &amp; Toy Drives</li><li>{{heart}} Flu Shot Clinics</li></ul>
+      <a class="link" style="color:var(--clay)">Volunteer with us {{arrow-right}}</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="donate">
+  <div><h2>Every gift makes a difference</h2><p>Your donation helps neighbors get checkups, glasses, and the care they need, regardless of ability to pay.</p></div>
+  <a class="btn btn-white">{{heart}} Donate</a>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="flogo"><img src="assets/logo.png" alt="Arroyo Vista Family Health Center"></div><p>The Community's Healthcare Connection, Since 1981. A nonprofit, Joint Commission accredited Federally Qualified Health Center.</p></div>
+    <div><h4>Patients</h4><ul><li>Patient Portal</li><li>Request an Appointment</li><li>Forms</li><li>Records Request</li><li>Payment Options</li><li>FAQ</li></ul></div>
+    <div><h4>Clinics</h4><ul><li>Highland Park</li><li>Lincoln Heights</li><li>El Sereno – Valley Blvd.</li><li>El Sereno – Huntington</li><li>Mobile Medical Clinic</li></ul></div>
+    <div><h4>About</h4><ul><li>About Us</li><li>The Joint Commission</li><li>Careers</li><li>Get Involved</li><li>Donate</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Arroyo Vista Family Health Center</span><span>Privacy Policy</span><span>Notice of Privacy Practices</span><span>Patient Rights</span><span>Notice of Nondiscrimination</span><span>Accessibility</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn btn-primary">{{phone}} Call</a><a class="btn btn-outline">{{monitor-smartphone}} Portal</a></div>
+</body>
+</html>
