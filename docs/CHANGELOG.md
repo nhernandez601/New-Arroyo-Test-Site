@@ -20,3 +20,10 @@
 - Quick-action card "Request an appointment" replaced with "Our services"; removed "Request an Appointment" from the footer.
 - Redesigned the phone layout: full-width photo with a rounded content sheet, "¡Bienvenidos! Welcome" greeting, colorful soft icon tiles, rounded service tiles, rounded trust card, swipeable clinic cards with large Call buttons, floating app-style bottom bar (Call / Portal / Clinics), and ES language pill in the header.
 - Tablet layout: the menu collapses into a Menu button below 1180px wide.
+
+## 2026-11-24 — Concept v3: sample site, service photos, flyer event posts (requested by Noe)
+- Made this a **sample site**: every link (Patient Portal, Donate, Pay a bill, menus) is a placeholder (`#`), with a yellow "Sample site for review" ribbon at the top.
+- **Services:** each of the 11 service cards now has a photo. Own AVFHC photos for Dental, Optometry, and Imaging; the stock photos already used on the current service pages for the rest (license to be confirmed, see needs-from-noe C).
+- **Events & announcements:** six posts built from the real flyers on the current homepage, each with the flyer image, a date badge or label, a category chip, a plain-language caption taken from the flyer, details (date, time, place, contact), and "View flyer" / "Ver en español" links:
+  Basics of Diabetes Class (Nov 21, 2026), Free Flu Shots (Nov 5, 2026), National Diabetes Awareness Month, Patient Portal, In-Person & Telehealth Care, Free COVID-19 Testing.
+- On phones, event posts swipe sideways; on desktop they show in a 3-column grid.
