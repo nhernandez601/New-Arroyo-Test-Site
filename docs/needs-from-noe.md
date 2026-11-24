@@ -38,7 +38,8 @@ Tick items off as you answer them, or reply in chat and I'll update this file.
 - [ ] Leadership: names, titles, and photos for the About page (CEO J. Lorraine Estradas, RN, MPH is on the current site; confirm). Board of Directors list?
 - [ ] Patient Rights: the current page is an image. Please confirm the PDF `PATIENTRIGHTS-EnglishVersion.pdf` is the current text, and send the Spanish version.
 - [ ] **Notice of Nondiscrimination / language assistance taglines** (Section 1557). Text from compliance.
-- [ ] Current event details (title, date, time, place, description) for the flyers on the homepage, or confirm I should type them from the flyer images.
+- [ ] Event captions in the sample were typed from the flyers. Please confirm they're accurate, and whether the COVID-19 testing and telehealth announcements are still current. (The Nov 5 flu clinic and Nov 21 diabetes class dates have passed; the real site will hide past events automatically.)
+- [ ] Send Spanish versions of the telehealth and COVID-19 flyers, if they exist.
 - [ ] Social media accounts (Facebook, Instagram, etc.), if any.
 
 ## E. Spanish review
