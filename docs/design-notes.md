@@ -5,16 +5,16 @@
 We borrow **layout patterns only**: no branding, text, or images from any other organization.
 
 ## 1. Header: "do the task" before "browse"
-- Logo on the left. Five or fewer top menu items. On the right: utility links (Patient Portal, Donate, Español) and **one** solid primary button (Request Appointment).
+- Logo on the left. Five or fewer top menu items. On the right: Donate and **one** solid primary button: **Patient Portal** (decided by Noe on 2026-11-24; there is no separate Request Appointment button). New patients get a tap-to-call line for ext. 9022.
 - The header stays visible while you scroll but shrinks, so it doesn't eat the screen on a phone.
-- **Phones:** hamburger menu, plus a **fixed bottom bar** with *Call* and *Portal*. Health systems do this because most visits are someone trying to call or log in.
+- **Phones:** round menu button, an ES pill, and a **floating bottom bar** with *Call*, *Portal* (highlighted), and *Clinics*. Health systems do this because most visits are someone trying to call or log in.
 
 ## 2. Hero: short and honest
-- One short headline ("Everyone is welcome at Arroyo Vista!"), one supporting line (the tagline), two buttons. No slider, carousel, or autoplay video. They hurt PageSpeed and accessibility, and most visitors never see slide 2.
+- One short headline ("Everyone is welcome at Arroyo Vista!"), the tagline, one Patient Portal button, and a new-patient call line. No slider, carousel, or autoplay video. They hurt PageSpeed and accessibility, and most visitors never see slide 2.
 - One real photo of a clinic or community, cropped to work on both phone and desktop.
 
 ## 3. Quick-action cards right under the hero
-- 6 tasks as icon cards: Find a clinic, Request an appointment, Patient portal, Pay a bill, Request records, Forms.
+- 6 tasks as icon cards: Patient portal, Find a clinic, Our services, Pay a bill, Request records, Patient forms.
 - Health systems lead with tasks because most visitors arrive with one job to do.
 
 ## 4. Services as a scannable grid
