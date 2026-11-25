@@ -1,11 +1,13 @@
 ---
 import Icon from "./Icon.astro";
 import AddressMenu from "./AddressMenu.astro";
-import { T, asset } from "../data/i18n.js";
+import { T, asset, u } from "../data/i18n.js";
+import { services, servicesAt } from "../data/site.js";
 const { lang = "en", loc, compact = false, level = 3 } = Astro.props;
 const H = `h${level}`;
 const t = T[lang];
 const name = typeof loc.name === "string" ? loc.name : loc.name[lang];
+const here = (servicesAt[loc.id] || []).map((sl) => services.find((x) => x.slug === sl)).filter(Boolean);
 ---
 <article class:list={["loc", { compact }]} id={compact ? undefined : loc.id}>
   {loc.imgNote
@@ -17,6 +19,12 @@ const name = typeof loc.name === "string" ? loc.name : loc.name[lang];
     {loc.open && <div class="open" data-hours={JSON.stringify(loc.open)} data-open={t.openToday} data-closed={t.closedToday}></div>}
     {!compact && <ul class="hours">{loc.hours[lang].map((h) => <li><Icon name="clock" size={16} />{h}</li>)}</ul>}
     {compact && loc.mobile && <p class="addr-l2">{loc.hours[lang][0]}</p>}
+    {!compact && here.length > 0 && (
+      <div class="loc-svcs">
+        <div class="loc-svcs-h">{lang === "es" ? "Servicios en esta clínica" : "Services at this clinic"}</div>
+        <ul>{here.map((x) => <li><a href={u(lang, `services/${x.slug}/`)}>{x.name[lang]}</a></li>)}</ul>
+      </div>
+    )}
     <div class="phones">
       {(compact ? loc.phones.slice(0, 1) : loc.phones).map((p) => (
         <a class="tel" href={`tel:${p.tel}`}><Icon name="phone" size={17} /><span><small>{p[lang]}</small>{p.label}</span></a>

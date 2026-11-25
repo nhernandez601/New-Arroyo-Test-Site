@@ -127,13 +127,12 @@ export function nav(lang) {
       links: [
         { label: L("Events & announcements", "Eventos y avisos"), href: u(lang, "get-involved/#events") },
         { label: L("Volunteer", "Voluntariado"), href: u(lang, "get-involved/#volunteer") },
-        { label: L("Community programs", "Programas comunitarios"), href: u(lang, "get-involved/#community") },
-        { label: L("Donate", "Donar"), href: LINKS.donate },
+        { label: L("Donate", "Donar"), href: u(lang, "donate/") },
       ],
       feature: {
         img: "community.webp", kicker: L("Support your community", "Apoye a su comunidad"), title: L("Every gift makes a difference", "Cada donación hace la diferencia"),
         text: L("Help neighbors get checkups, glasses, and the care they need, regardless of ability to pay.", "Ayude a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago."),
-        button: L("Donate", "Donar"), href: LINKS.donate,
+        button: L("Donate", "Donar"), href: u(lang, "donate/"),
       },
     },
   ];

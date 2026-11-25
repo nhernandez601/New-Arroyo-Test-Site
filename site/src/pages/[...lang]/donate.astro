@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import { langPaths } from "../../lib/paths.js";
+import { u, asset } from "../../data/i18n.js";
+import { LINKS } from "../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const impact = [
+  ["50", "stethoscope", L("helps a patient receive a wellness exam", "ayudan a un paciente a recibir un examen de bienestar")],
+  ["100", "glasses", L("helps a patient get a pair of glasses with prescription lenses", "ayudan a un paciente a obtener anteojos con lentes recetados")],
+  ["200", "heart-pulse", L("helps replace medical equipment", "ayudan a reemplazar equipo médico")],
+];
+const donors = ["Ahmanson Foundation", "CA Community Foundation", "Direct Relief", "Health Net", "LA Care Health Plan", "Ralph M. Parsons Foundation", "Rose Hills Foundation", "W.M. Keck Foundation"];
+---
+<Base lang={lang} path="donate/" active="involved" title={L("Donate", "Donar")} description={L("Support Arroyo Vista Family Health Center. Your gift helps neighbors in Northeast Los Angeles get the care they need.", "Apoye a Arroyo Vista Family Health Center. Su donación ayuda a sus vecinos del noreste de Los Ángeles a recibir la atención que necesitan.")}>
+  <section class="donate-hero"><div class="wrap">
+    <div class="dh-text">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={u(lang, "")}>{L("Home", "Inicio")}</a><span aria-hidden="true">/</span><a href={u(lang, "get-involved/")}>{L("Get Involved", "Participe")}</a><span aria-hidden="true">/</span><a href={u(lang, "donate/")}>{L("Donate", "Donar")}</a></nav>
+      <h1>{L("You can make a difference", "Usted puede hacer la diferencia")}</h1>
+      <p class="lead">{L("Many of our neighbors in Northeast Los Angeles are uninsured or underserved and sometimes put off medical care. Your gift, together with our supporters and volunteers, helps us keep caring for our community.", "Muchos de nuestros vecinos del noreste de Los Ángeles no tienen seguro o tienen acceso limitado a servicios, y a veces retrasan su atención médica. Su donación, junto con nuestros donantes y voluntarios, nos ayuda a seguir cuidando de nuestra comunidad.")}</p>
+      <div class="ctas"><a class="btn btn-white" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{L("Donate online", "Donar en línea")}</a><a class="btn btn-ghost" href="#other-ways">{L("Other ways to give", "Otras formas de donar")}</a></div>
+      <p class="dh-note">{L("Every gift, no matter the size, makes a vital difference and is received with heartfelt gratitude.", "Cada donación, sin importar la cantidad, hace una gran diferencia y se recibe con profunda gratitud.")}</p>
+    </div>
+    <div class="dh-img"><img src={asset("community.webp")} alt={L("A grandmother and a smiling young girl at an Arroyo Vista community event", "Una abuela y una niña sonriente en un evento comunitario de Arroyo Vista")} /></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Your impact", "Su impacto")}</div><h2>{L("What your gift provides", "Lo que logra su donación")}</h2></div></div>
+    <div class="impact-grid">
+      {impact.map(([amt, ic, txt]) => (
+        <a class="impact" href={LINKS.donate} target="_blank" rel="noopener">
+          <span class="ic"><Icon name={ic} /></span>
+          <span class="amt">${amt}</span>
+          <span class="txt">{txt}</span>
+          <span class="go">{L(`Give $${amt}`, `Donar $${amt}`)} <Icon name="arrow-right" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="section tint" id="other-ways"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Ways to give", "Formas de donar")}</div><h2>{L("Give the way that works for you", "Done de la forma que le convenga")}</h2></div></div>
+    <div class="ways">
+      <div class="card"><span class="ic-lg"><Icon name="monitor-smartphone" /></span><h3>{L("Online", "En línea")}</h3><p>{L("Give securely online in a few minutes.", "Done de forma segura en línea en unos minutos.")}</p><p style="margin-top:14px"><a class="btn btn-clay" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{L("Donate online", "Donar en línea")}</a></p></div>
+      <div class="card"><span class="ic-lg"><Icon name="mail" /></span><h3>{L("By mail", "Por correo")}</h3><p>{L("Mail your check to the attention of the Accounting Department:", "Envíe su cheque a la atención del Departamento de Contabilidad:")}</p><address>Arroyo Vista Family Health Center<br />{L("Attn: Accounting Department", "Atención: Departamento de Contabilidad")}<br />6000 North Figueroa Street<br />Los Angeles, CA 90042</address></div>
+      <div class="card"><span class="ic-lg"><Icon name="phone" /></span><h3>{L("By phone", "Por teléfono")}</h3><p>{L("For more information, call and ask for the Special Projects Department.", "Para más información, llame y pida hablar con el Departamento de Proyectos Especiales.")}</p><p style="margin-top:12px"><a class="tel" href="tel:+13232545291,3215"><Icon name="phone" size={17} /><span><small>{L("Special Projects", "Proyectos Especiales")}</small>(323) 254-5291 ext. 3215</span></a> <span class="todo">{L("CONFIRM NUMBER", "CONFIRMAR NÚMERO")}</span></p></div>
+      <div class="card"><span class="ic-lg"><Icon name="hand-heart" /></span><h3>{L("Give your time", "Done su tiempo")}</h3><p>{L("Volunteer at health fairs, food and toy drives, and flu shot clinics.", "Sea voluntario en ferias de salud, colectas de comida y juguetes, y clínicas de vacunación contra la gripe.")}</p><p style="margin-top:14px"><a class="link" href={u(lang, "get-involved/#volunteer")}>{L("Volunteer with us", "Sea voluntario")} <Icon name="arrow-right" /></a></p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Thank you", "Gracias")}</div><h2>{L("Thank you to our supporters", "Gracias a quienes nos apoyan")}</h2><p>{L("Arroyo Vista is thankful for the generous contributions of these donors and many other wonderful sponsors.", "Arroyo Vista agradece las generosas contribuciones de estos donantes y de muchos otros patrocinadores.")}</p></div></div>
+    <ul class="donors">{donors.map((d) => <li><Icon name="heart" size={16} />{d}</li>)}</ul>
+  </div></section>
+</Base>
