@@ -66,3 +66,4 @@
 - Fixes from Lighthouse and axe: absolute hreflang + x-default, descriptive link text, heading order, landmarks. Results: Lighthouse Accessibility 100, Best Practices 100, Performance 98–100; axe 0 violations on 64 page views.
 - Wrote `docs/site-review.md` (comparison with Sutter, Kaiser Permanente, AltaMed, One Medical + prioritized recommendations).
 - Network: created a personal cloud environment "Arroyo Vista website" for this project (approved by Noe) that also allows the comparison sites.
+- Highland Park photo upscaled from 410px to 4096px with Higgsfield (bytedance upscaler, 2 credits); website version cropped 16:10 at 1600px; full-size JPG saved for Squarespace in `squarespace/images/`. Network: allowed Higgsfield's file host (d8j0ntlcm91z4.cloudfront.net) in the "Arroyo Vista website" environment (approved by Noe).

@@ -52,7 +52,7 @@ Tick items off as you answer them, or reply in chat and I'll update this file.
 
 ## E3. From the site review (2026-11-25)
 - [ ] Confirm the Facebook and Instagram accounts are both **@arroyovistafhc** (taken from our flyers).
-- [ ] Highland Park: we now use the building photo from the old Spanish page, but it's only 410px wide. A new, sharper exterior photo is still wanted.
+- [x] Highland Park photo: upscaled the 410px building photo to 4096px with Higgsfield (2 credits). Full size: `squarespace/images/highland-park-exterior-4k.jpg`. Main sign, "6000" and the street sign are clean; the partly cut-off side-wall sign shows small AI artifacts. A new professional photo is still the best long-term option.
 - [ ] Language-assistance and nondiscrimination notice (Section 1557) text from compliance.
 - [ ] Provider list for an "Our providers" page (name, photo, specialty, languages, clinic).
 - [ ] Testimonial permissions (still open from section C).

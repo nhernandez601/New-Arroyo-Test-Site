@@ -156,7 +156,7 @@ General tips:
 
 ### Locations (`/locations`)
 - Intro + **911 emergency notice**.
-- One section per clinic (or a 2-column List section): photo, name, **directions Code block** (below), hours, click-to-call numbers.
+- One section per clinic (or a 2-column List section): photo (Highland Park: upload `squarespace/images/highland-park-exterior-4k.jpg`), name, **directions Code block** (below), hours, click-to-call numbers.
 - Nurse advice line card (**phone number still needed**).
 - **Map block** (or an Embed block with our Google My Maps link: `https://www.google.com/maps/d/embed?mid=1-kpacRt39JhHjzzQKr1mbOhB7Vqy4okf`).
 
