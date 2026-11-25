@@ -1,0 +1,43 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import { faq } from "../../../lib/md.js";
+import { LINKS, PHONE_NEW } from "../../../data/site.js";
+import en from "../../../content/portal-faq.en.md?raw";
+import es from "../../../content/portal-faq.es.md?raw";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const items = faq(lang === "es" ? es : en);
+---
+<Base lang={lang} path="patient-resources/patient-portal/" active="resources" title={L("Patient Portal", "Portal del Paciente")} description={L("Secure 24/7 access to your health information with the Arroyo Vista Patient Portal.", "Acceso seguro las 24 horas a su información de salud con el Portal del Paciente de Arroyo Vista.")}>
+  <PageHero lang={lang} title={L("Patient Portal", "Portal del Paciente")} img="flyers/portal-en.webp"
+    crumbs={[{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Patient Portal", "Portal del Paciente"), href: u(lang, "patient-resources/patient-portal/") }]}
+    intro={L("A secure website that gives you 24-hour access to your health information from anywhere with an internet connection. Your information is encrypted and stored securely.", "Un sitio web seguro que le da acceso las 24 horas a su información de salud desde cualquier lugar con internet. Su información está cifrada y guardada de forma segura.")}>
+    <div class="ctas"><a class="btn btn-primary" href={LINKS.portal}><Icon name="log-in" />{L("Log in to the Patient Portal", "Entrar al Portal del Paciente")}</a></div>
+    <p class="newpt">{L("New patient or no account yet? Call", "¿Paciente nuevo o sin cuenta? Llame al")} <a href={`tel:${PHONE_NEW.tel}`}>{PHONE_NEW.label}</a></p>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap two-col">
+    <div>
+      <h2>{L("With the Patient Portal you can", "Con el Portal del Paciente usted puede")}</h2>
+      <ul class="checks">
+        <li><Icon name="check" />{L("Message your care team", "Enviar mensajes a su equipo de atención")}</li>
+        <li><Icon name="check" />{L("Request, cancel, or change appointments", "Solicitar, cancelar o cambiar citas")}</li>
+        <li><Icon name="check" />{L("See lab results", "Ver resultados de laboratorio")}</li>
+        <li><Icon name="check" />{L("Request prescription refills", "Pedir resurtido de recetas")}</li>
+        <li><Icon name="check" />{L("View statements and pay bills", "Ver estados de cuenta y pagar facturas")}</li>
+        <li><Icon name="check" />{L("Find health education resources", "Encontrar recursos de educación sobre la salud")}</li>
+      </ul>
+      <div class="callout red"><Icon name="phone" />{L("Do not use the portal for emergencies. If you are having a medical emergency, call 911.", "No use el portal para emergencias. Si tiene una emergencia médica, llame al 911.")}</div>
+      <h2 style="margin-top:44px">{L("Patient Portal questions", "Preguntas sobre el portal")}</h2>
+      <div class="faq" style="margin-top:16px">{items.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
+    </div>
+    <aside class="sticky">
+      <div class="card tint"><h2>{L("How to sign up", "Cómo inscribirse")}</h2><p>{L("Ask the receptionist at your clinic to add your email address to your file. You will get an email with your user ID and a link to the portal.", "Pida a la recepcionista de su clínica que agregue su correo electrónico a su expediente. Recibirá un correo con su nombre de usuario y un enlace al portal.")}</p></div>
+      <div class="card"><h2>{L("Forgot your password?", "¿Olvidó su contraseña?")}</h2><p>{L("Go to the portal and choose “Forgot username or password.” For more help, call Medical Reception at (323) 254-5221 or email cliniccoordinators@arroyovista.org.", "Vaya al portal y elija “¿Olvidó su nombre de usuario o contraseña?”. Para más ayuda, llame a Recepción Médica al (323) 254-5221 o escriba a cliniccoordinators@arroyovista.org.")}</p></div>
+    </aside>
+  </div></section>
+</Base>

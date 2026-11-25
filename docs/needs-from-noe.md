@@ -42,6 +42,14 @@ Tick items off as you answer them, or reply in chat and I'll update this file.
 - [ ] Send Spanish versions of the telehealth and COVID-19 flyers, if they exist.
 - [ ] Social media accounts (Facebook, Instagram, etc.), if any.
 
+## E2. Found while building the full sample (2026-11-25)
+- [ ] The old Spanish Patient Portal FAQ listed (866) 616-9344 and 323-254-5291; I changed them to (323) 254-5221 to match the English FAQ. Confirm.
+- [ ] The Spanish Notice of Privacy Practices links to an "HIE change of consent" form that doesn't exist on the current site (old link pointed to a Squarespace test site). Send the form, or confirm we remove the link.
+- [ ] Patient Rights in Spanish is a new translation. Needs bilingual and compliance review.
+- [ ] Squarespace plan name (to confirm Code Injection is included). It appears to be, since the current site uses it.
+- [ ] Weglot: confirm the subscription is active and who has the login.
+- [ ] Highland Park clinic photo (current one is 278px wide).
+
 ## E. Spanish review
 - [ ] Name of the bilingual staff member who will review the Spanish copy (Phase 4).
 

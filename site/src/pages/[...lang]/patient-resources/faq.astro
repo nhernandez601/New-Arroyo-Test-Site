@@ -1,0 +1,21 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import { faq } from "../../../lib/md.js";
+import en from "../../../content/faq.en.md?raw";
+import es from "../../../content/faq.es.md?raw";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const items = faq(lang === "es" ? es : en);
+const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: "FAQ", href: u(lang, "patient-resources/faq/") }];
+---
+<Base lang={lang} path="patient-resources/faq/" active="resources" title={L("Frequently Asked Questions", "Preguntas Frecuentes")} description={L("Answers to common questions about programs, appointments, walk-ins, and services at Arroyo Vista.", "Respuestas a preguntas comunes sobre programas, citas y servicios en Arroyo Vista.")}>
+  <PageHero lang={lang} title={L("Frequently asked questions", "Preguntas frecuentes")} crumbs={crumbs} intro={L("We are a community health center, not a free clinic, but many services are low-cost or free. Can't find your answer? Call (323) 254-5221.", "Somos un centro de salud comunitario, no una clínica gratuita, pero muchos servicios son de bajo costo o gratis. ¿No encuentra su respuesta? Llame al (323) 254-5221.")} />
+  <section class="section" style="padding-top:24px"><div class="wrap"><div class="faq">
+    {items.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}
+  </div></div></section>
+</Base>

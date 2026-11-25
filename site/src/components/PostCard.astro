@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import { T, asset } from "../data/i18n.js";
+const { lang = "en", e } = Astro.props;
+const t = T[lang];
+// Spanish pages show the Spanish flyer first when one exists.
+const main = lang === "es" && e.es ? e.es : e.img;
+const alt2 = lang === "es" && e.es ? e.img : e.es;
+---
+<article class="post">
+  <a class:list={["post-media", { land: e.land }]} href={asset(`flyers/${main}.webp`)} target="_blank" rel="noopener">
+    <img src={asset(`flyers/${main}.webp`)} alt={e.alt[lang]} loading="lazy" />
+    {e.day && <span class="pdate"><small>{e.mon[lang]}</small><b>{e.day}</b></span>}
+    <span class={`chip chip-${e.color}`}>{e.chip[lang]}</span>
+  </a>
+  <div class="post-body">
+    <h3>{e.title[lang]}</h3>
+    <p class="cap">{e.cap[lang]}</p>
+    <ul class="pmeta">{e.meta[lang].map(([i, txt]) => <li><Icon name={i} /><span>{txt}</span></li>)}</ul>
+    <div class="plinks">
+      <a href={asset(`flyers/${main}.webp`)} target="_blank" rel="noopener"><Icon name="file-text" />{t.viewFlyer}</a>
+      {alt2 && <a href={asset(`flyers/${alt2}.webp`)} target="_blank" rel="noopener" lang={lang === "es" ? "en" : "es"}>{t.verEs}</a>}
+    </div>
+  </div>
+</article>

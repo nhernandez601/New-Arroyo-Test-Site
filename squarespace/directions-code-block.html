@@ -1,0 +1,28 @@
+<!-- =====================================================================
+     ARROYO VISTA – Address with "Driving / Transit directions" menu
+     Where: Locations page → add a CODE block under each clinic → paste this.
+     Change ONLY the two lines marked EDIT (street and city).
+     ===================================================================== -->
+<details class="av-addr" data-street="6000 N. Figueroa St." data-city="Los Angeles, CA 90042"><!-- EDIT street + city here -->
+  <summary><span class="av-a1"></span><span class="av-a2"></span><span class="av-cta">Get directions ▾</span></summary>
+  <div class="av-menu"><a class="av-car" target="_blank" rel="noopener">🚗 Driving directions</a><a class="av-bus" target="_blank" rel="noopener">🚌 Transit directions</a><small>Opens Google Maps</small></div>
+</details>
+<style>
+.av-addr{position:relative;font-family:inherit}
+.av-addr summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;margin:0 -10px}
+.av-addr summary::-webkit-details-marker{display:none}
+.av-addr summary:hover{background:#EEF5FB}
+.av-a2{color:#4A5868;font-size:.9em}.av-cta{color:#0068B5;font-weight:700;font-size:.85em;margin-top:3px}
+.av-menu{position:absolute;z-index:50;left:0;top:calc(100% + 6px);background:#fff;border:1px solid #DDE5EC;border-radius:14px;box-shadow:0 14px 30px rgba(11,46,79,.18);padding:8px;min-width:240px;display:flex;flex-direction:column}
+.av-menu a{padding:12px;border-radius:10px;font-weight:600;color:#0B2E4F;text-decoration:none}
+.av-menu a:hover{background:#EEF5FB;color:#0068B5}.av-menu small{color:#4A5868;padding:2px 12px 4px}
+</style>
+<script>
+(function(){var es=/^\/es(\/|$)/.test(location.pathname);
+document.querySelectorAll(".av-addr:not([data-ready])").forEach(function(d){d.setAttribute("data-ready","1");
+var s=d.getAttribute("data-street"),c=d.getAttribute("data-city"),dest=encodeURIComponent(s+", "+c),b="https://www.google.com/maps/dir/?api=1&destination="+dest;
+d.querySelector(".av-a1").textContent=s;d.querySelector(".av-a2").textContent=c;
+d.querySelector(".av-car").href=b+"&travelmode=driving";d.querySelector(".av-bus").href=b+"&travelmode=transit";
+if(es){d.querySelector(".av-cta").textContent="Cómo llegar ▾";d.querySelector(".av-car").textContent="🚗 Indicaciones en auto";d.querySelector(".av-bus").textContent="🚌 Indicaciones en transporte público";d.querySelector(".av-menu small").textContent="Abre Google Maps";}});
+document.addEventListener("click",function(e){document.querySelectorAll(".av-addr[open]").forEach(function(d){if(!d.contains(e.target))d.open=false;});});})();
+</script>

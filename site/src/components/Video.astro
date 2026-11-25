@@ -1,0 +1,12 @@
+---
+// YouTube video that only loads when someone presses play (keeps the page fast and private).
+import Icon from "./Icon.astro";
+const { id, label } = Astro.props;
+---
+<div class="video">
+  <button class="video-btn" data-yt={id} aria-label={label}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" onerror="this.remove()" />
+    <span class="video-fallback">{label}</span>
+    <span class="play"><Icon name="play" size={30} /></span>
+  </button>
+</div>

@@ -1,0 +1,53 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, asset } from "../../../data/i18n.js";
+import { LINKS } from "../../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+---
+<Base lang={lang} path="about/" active="about" title={L("About Us", "Sobre Nosotros")} description={L("Arroyo Vista is a nonprofit community health center serving greater Northeast Los Angeles since 1981.", "Arroyo Vista es un centro de salud comunitario sin fines de lucro que sirve al noreste de Los Ángeles desde 1981.")}>
+  <PageHero lang={lang} title={L("About Arroyo Vista", "Sobre Arroyo Vista")} img="about-team.webp" crumbs={[{ label: L("About", "Nosotros"), href: u(lang, "about/") }]}
+    intro={L("Made for the community, by the community. Arroyo Vista is a nonprofit community health center governed by a consumer Board of Directors, serving greater Northeast Los Angeles since 1981.", "Hecho para la comunidad, por la comunidad. Arroyo Vista es un centro de salud comunitario sin fines de lucro, gobernado por una Junta Directiva de pacientes, que sirve al noreste de Los Ángeles desde 1981.")} />
+  <section class="section" style="padding-top:24px"><div class="wrap split">
+    <div class="mission" id="mission">
+      <div class="eyebrow">{L("Our mission", "Nuestra misión")}</div>
+      <blockquote>{L("“To meet the current and future health needs of greater Northeast Los Angeles by providing high quality, comprehensive, and affordable health care services in a compassionate and financially responsible manner.”", "“Satisfacer las necesidades de salud actuales y futuras del noreste de Los Ángeles, brindando servicios de salud integrales, asequibles y de alta calidad, de manera compasiva y financieramente responsable.”")}</blockquote>
+    </div>
+    <div class="prose">
+      <h2 style="margin-top:0">{L("Who we are", "Quiénes somos")}</h2>
+      <p>{L("We are licensed by the State of California Department of Health Services. As a Federally Qualified Health Center (FQHC), we are funded through the Public Health Services Act, section 330, with more support from the State of California, Los Angeles County, and private sources.", "Tenemos licencia del Departamento de Servicios de Salud del Estado de California. Como Centro de Salud Calificado Federalmente (FQHC), recibimos fondos de la Ley del Servicio de Salud Pública, sección 330, con apoyo adicional del Estado de California, el Condado de Los Ángeles y fuentes privadas.")}</p>
+      <p>{L("We are accredited by The Joint Commission, and we serve as a clinical training center for medical residents and nurse practitioners through university partnerships.", "Estamos acreditados por The Joint Commission y somos un centro de capacitación clínica para médicos residentes y enfermeras practicantes en colaboración con universidades.")}</p>
+      <p>{L("Many of our doctors, nurses, and staff come from the local community, and many of us, including board members, are Arroyo Vista patients too. Our caring, culturally sensitive, bilingual staff is ready to serve you.", "Muchos de nuestros médicos, enfermeras y personal son de la comunidad local, y muchos, incluidos miembros de la junta, también somos pacientes de Arroyo Vista. Nuestro personal bilingüe, atento y sensible a las culturas está listo para servirle.")}</p>
+    </div>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("By the numbers", "En cifras")}</div><h2>{L("Arroyo Vista today", "Arroyo Vista hoy")} <span class="todo">{L("CONFIRM NUMBERS", "CONFIRMAR CIFRAS")}</span></h2></div></div>
+    <div class="stats">
+      <div><b>18,000</b><span>{L("Patients", "Pacientes")}</span></div>
+      <div><b>190</b><span>{L("Employees", "Empleados")}</span></div>
+      <div><b>4 + 1</b><span>{L("Health centers + mobile clinic", "Centros de salud + clínica móvil")}</span></div>
+      <div><b>1981</b><span>{L("Year founded", "Año de fundación")}</span></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap ceo">
+    <img src={asset("ceo.webp")} alt="J. Lorraine Estradas, RN, MPH" loading="lazy" />
+    <div>
+      <div class="eyebrow">{L("A message from our CEO", "Mensaje de nuestra directora ejecutiva")}</div>
+      <blockquote class="prose" style="margin-top:12px"><p style="font-size:19px">{L("“Growing up in Northeast LA, my family and community did not have access to affordable quality health care services, like those provided by Arroyo Vista today. We are proud of our long history of meeting the health care needs of our community. Arroyo Vista is a testament to what communities can do when we pull together and reach out to help others.”", "“Al crecer en el noreste de Los Ángeles, mi familia y mi comunidad no tenían acceso a servicios de salud asequibles y de calidad como los que ofrece hoy Arroyo Vista. Estamos orgullosos de nuestra larga historia atendiendo las necesidades de salud de nuestra comunidad. Arroyo Vista es prueba de lo que las comunidades pueden lograr cuando nos unimos para ayudar a los demás.”")}</p></blockquote>
+      <p style="font-weight:700;color:var(--navy)">J. Lorraine Estradas, RN, MPH</p>
+      <p style="color:var(--muted)">{L("Chief Executive Officer", "Directora Ejecutiva")}</p>
+    </div>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <div class="link-cards">
+      <a class="lcard" href={u(lang, "about/joint-commission/")}><span class="ic"><Icon name="award" /></span><span><h3>The Joint Commission</h3><p>{L("Our accreditation and how to share a concern about safety or quality.", "Nuestra acreditación y cómo compartir una inquietud sobre seguridad o calidad.")}</p></span></a>
+      <a class="lcard" href={LINKS.careers} target="_blank" rel="noopener"><span class="ic"><Icon name="briefcase" /></span><span><h3>{L("Careers", "Empleos")}</h3><p>{L("See open positions and apply online through ADP.", "Vea los puestos disponibles y solicite en línea a través de ADP.")}</p></span></a>
+      <a class="lcard" href={u(lang, "get-involved/")}><span class="ic"><Icon name="hand-heart" /></span><span><h3>{L("Get involved", "Participe")}</h3><p>{L("Volunteer, join our events, or support our mission.", "Sea voluntario, participe en eventos o apoye nuestra misión.")}</p></span></a>
+    </div>
+    <p style="margin-top:20px"><span class="todo">{L("LEADERSHIP & BOARD: names and photos needed", "LIDERAZGO Y JUNTA: faltan nombres y fotos")}</span></p>
+  </div></section>
+</Base>

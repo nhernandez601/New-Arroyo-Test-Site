@@ -1,0 +1,54 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import { LINKS } from "../../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const f = (n) => LINKS.forms + n;
+const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Records request", "Expedientes médicos"), href: u(lang, "patient-resources/records-request/") }];
+---
+<Base lang={lang} path="patient-resources/records-request/" active="resources" title={L("Medical Records Request", "Solicitud de Expedientes Médicos")} description={L("How to request a copy of your medical record from Arroyo Vista's Health Information Management department.", "Cómo solicitar una copia de su expediente médico al departamento de Manejo de Información de Salud de Arroyo Vista.")}>
+  <PageHero lang={lang} title={L("Medical records request", "Solicitud de expedientes médicos")} img="records.webp" crumbs={crumbs}
+    intro={L("Our Health Information Management (HIM) department, formerly Medical Records, keeps patient records accurate, complete, and secure. We protect your privacy by releasing records only to people with a legal right to see them.", "Nuestro departamento de Manejo de Información de Salud (HIM), antes llamado Expedientes Médicos, mantiene los expedientes de los pacientes correctos, completos y seguros. Protegemos su privacidad entregando expedientes solo a personas con derecho legal a verlos.")} />
+  <section class="section" style="padding-top:24px"><div class="wrap two-col">
+    <div>
+      <h2 style="margin-bottom:22px">{L("Get a copy of your record in 3 steps", "Obtenga una copia de su expediente en 3 pasos")}</h2>
+      <ol class="steps">
+        <li><h3>{L("Fill out the Release of Information (ROI) form", "Llene el formulario de Autorización para Divulgar Información (ROI)")}</h3>
+          <p class="pdfs" style="margin:8px 0"><a href={f("2020_AuthorizationForm_English.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("ROI form (English)", "Formulario ROI (inglés)")}</a><a href={f("2020_AVFHCROIAuthorizationForm_Spanish.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("ROI form (Spanish)", "Formulario ROI (español)")}</a><a href={f("ROISAMPLE2021EnglishSpanish.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("Sample guide", "Guía de ejemplo")}</a></p>
+          <p>{L("You can also pick one up at our Lincoln Heights office, or call HIM at (323) 987-2095 and we will mail, email, or fax it to you. The form must include:", "También puede recogerlo en nuestra oficina de Lincoln Heights, o llamar a HIM al (323) 987-2095 y se lo enviaremos por correo, correo electrónico o fax. El formulario debe incluir:")}</p>
+          <ul>
+            <li>{L("Patient's full name (and any other names used) and date of birth", "Nombre completo del paciente (y otros nombres que haya usado) y fecha de nacimiento")}</li>
+            <li>{L("Medical record number, if you have it", "Número de expediente médico, si lo tiene")}</li>
+            <li>{L("Who the records go to (name and full address) and why", "A quién se entregan los expedientes (nombre y dirección completa) y para qué")}</li>
+            <li>{L("Which records you need (for example, visit notes or prenatal records)", "Qué expedientes necesita (por ejemplo, notas de consulta o expedientes prenatales)")}</li>
+            <li>{L("Your initials to release sensitive information (drug and alcohol treatment, mental health, HIV, or genetic test results)", "Sus iniciales para divulgar información delicada (tratamiento de drogas y alcohol, salud mental, VIH o pruebas genéticas)")}</li>
+            <li>{L("Your signature and date. A handwritten signature is preferred; DocuSign is accepted. Typed names are not accepted.", "Su firma y la fecha. Se prefiere la firma a mano; se acepta DocuSign. No se aceptan nombres escritos a máquina.")}</li>
+          </ul></li>
+        <li><h3>{L("Include ID", "Incluya una identificación")}</h3>
+          <p>{L("Include a current government-issued ID. If you are requesting someone else's record, include their ID and yours, plus proof that you can act for them, such as guardianship papers, an advance directive or health care power of attorney, or a personal representative designation. For a deceased patient, include a death certificate or proof of next of kin or executorship.", "Incluya una identificación oficial vigente. Si pide el expediente de otra persona, incluya la identificación de esa persona y la suya, además de un comprobante de que puede actuar en su nombre, como documentos de tutela, una directiva anticipada o poder para atención médica, o una designación de representante personal. Para un paciente fallecido, incluya el acta de defunción o un comprobante de parentesco o albacea.")}</p>
+          <p class="pdfs" style="margin-top:8px"><a href={f("HIPAAPRIVACYAUTHORIZATIONFORM-v2.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("HIPAA authorization (English)", "Autorización HIPAA (inglés)")}</a><a href={f("HIPAAPRIVACYAUTHORIZATIONFORspanishv2.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("HIPAA authorization (Spanish)", "Autorización HIPAA (español)")}</a><a href={f("AdvancedHealthcareDirectiveform_3-1_2.pdf")} target="_blank" rel="noopener"><Icon name="download" size={14} />{L("Advance directive form", "Formulario de directiva anticipada")}</a></p></li>
+        <li><h3>{L("Send your completed form", "Envíe su formulario completo")}</h3>
+          <ul>
+            <li>{L("In person or by mail: Lincoln Heights office, 2411 N. Broadway, Los Angeles, CA 90031", "En persona o por correo: oficina de Lincoln Heights, 2411 N. Broadway, Los Angeles, CA 90031")}</li>
+            <li>{L("By email:", "Por correo electrónico:")} <a href="mailto:healthinformation@arroyovista.org" style="text-decoration:underline">healthinformation@arroyovista.org</a></li>
+            <li>{L("By fax (continuation of care requests only): (323) 987-1450", "Por fax (solo para continuidad de atención): (323) 987-1450")}</li>
+          </ul>
+          <p style="margin-top:6px">{L("Incomplete forms cannot be processed. Please allow 3–5 business days.", "No podemos procesar formularios incompletos. Por favor, espere de 3 a 5 días hábiles.")}</p></li>
+      </ol>
+    </div>
+    <aside class="sticky">
+      <div class="card tint"><h2>{L("Cost", "Costo")}</h2><p>{L("No charge for you or your doctor for continuation of care. Insurance company and attorney requests: 5 processing fee, by check only. Attorney requests must be sent by certified mail, not email.", "Sin costo para usted o su médico para continuidad de atención. Solicitudes de compañías de seguros y abogados: cargo de $15, solo con cheque. Las solicitudes de abogados deben enviarse por correo certificado, no por correo electrónico.")}</p></div>
+      <div class="card"><h2>{L("HIM office · Lincoln Heights", "Oficina de HIM · Lincoln Heights")}</h2>
+        <p>2411 N. Broadway, Los Angeles, CA 90031</p>
+        <p style="margin-top:8px"><a class="tel" href="tel:+13239872095"><Icon name="phone" size={17} />(323) 987-2095</a></p>
+        <p>{L("Fax: (323) 987-1450", "Fax: (323) 987-1450")}</p>
+        <p>{L("Monday–Friday, 8am–5pm", "Lunes a viernes, 8am–5pm")}</p></div>
+      <div class="card"><h2>{L("Birth or death certificates", "Actas de nacimiento o defunción")}</h2><p>{L("Contact the County of Los Angeles Registrar-Recorder.", "Comuníquese con el Registro del Condado de Los Ángeles.")} <a href="https://www.lavote.gov/home/records/death-records/death-records-request/online-request" target="_blank" rel="noopener" style="text-decoration:underline">lavote.gov</a></p></div>
+    </aside>
+  </div></section>
+</Base>

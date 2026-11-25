@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Md from "../../components/Md.astro";
+import { langPaths } from "../../lib/paths.js";
+import { u, T } from "../../data/i18n.js";
+import en from "../../content/patient-rights.en.md?raw";
+import es from "../../content/patient-rights.es.md?raw";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<Base lang={lang} path="patient-rights/" title={t.rights}>
+  <PageHero lang={lang} title={t.rights} crumbs={[{ label: t.rights, href: u(lang, "patient-rights/") }]} />
+  <section class="section" style="padding-top:16px"><div class="wrap"><Md src={lang === "es" ? es : en} shift={0} /></div></section>
+</Base>

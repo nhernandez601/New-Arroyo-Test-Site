@@ -1,0 +1,25 @@
+<!-- =====================================================================
+     ARROYO VISTA – Phone bottom bar (Call / Portal / Clinics)
+     Where: Settings → Developer Tools → Code Injection → FOOTER box.
+     Change PORTAL_URL when the Patient Portal link is ready.
+     ===================================================================== -->
+<nav class="av-mbar" aria-label="Quick actions">
+  <a href="tel:+13232545221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-en="Call" data-es="Llamar">Call</span></a>
+  <a class="on" href="#PORTAL_URL"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="15" height="11" rx="2"/><path d="M7 21h5M9.5 14v7"/><rect x="17" y="10" width="5" height="11" rx="1.5"/></svg><span>Portal</span></a>
+  <a href="/locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-en="Clinics" data-es="Clínicas">Clinics</span></a>
+</nav>
+<style>
+.av-mbar{display:none}
+@media (max-width:760px){
+  .av-mbar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(11,46,79,.18);border:1px solid #DDE5EC;z-index:9999}
+  .av-mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:18px;font:600 13px/1.2 Inter,system-ui,sans-serif;color:#0B2E4F;text-decoration:none}
+  .av-mbar a.on{background:#0068B5;color:#fff;font-size:14px}
+  .av-mbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  #footer-sections{padding-bottom:96px}
+}
+</style>
+<script>
+(function(){var es=/^es/.test(document.documentElement.lang||"")||/^\/es(\/|$)/.test(location.pathname);
+document.querySelectorAll(".av-mbar [data-en]").forEach(function(s){s.textContent=es?s.getAttribute("data-es"):s.getAttribute("data-en");});
+if(es){var c=document.querySelector('.av-mbar a[href="/locations"]');if(c)c.setAttribute("href","/es/locations");}})();
+</script>

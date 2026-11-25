@@ -1,0 +1,206 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { T, nav, u, asset, ext } from "../data/i18n.js";
+import { LINKS, PHONE_MAIN, locations } from "../data/site.js";
+
+const { lang = "en", title, description, path = "", active = "" } = Astro.props;
+const t = T[lang];
+const menus = nav(lang);
+const other = t.other;
+const fullTitle = title ? `${title} | Arroyo Vista Family Health Center` : "Arroyo Vista Family Health Center";
+const L = (en, es) => (lang === "es" ? es : en);
+const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{fullTitle}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="alternate" hreflang="en" href={u("en", path)} />
+  <link rel="alternate" hreflang="es" href={u("es", path)} />
+  <link rel="preload" href={asset("inter.woff2")} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={`@font-face{font-family:Inter;src:url(${asset("inter.woff2")}) format("woff2");font-weight:100 900;font-display:swap}`}></style>
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="sample">{t.sample}</div>
+
+  <header class="site-header">
+    <!-- Top utility bar (like the example: small links on the right) -->
+    <div class="util"><div class="wrap">
+      <a href={LINKS.portal}>{t.portal}</a>
+      <a href={u(lang, "locations/")}>{t.findLocation}</a>
+      <a href={LINKS.donate} target="_blank" rel="noopener">{t.donate}</a>
+      <a href={LINKS.careers} target="_blank" rel="noopener">{t.careers}</a>
+      <a href={u(lang, "locations/")}>{t.contact}</a>
+      <a class="lang-toggle" href={u(other, path)} hreflang={other} lang={other}><Icon name="globe" size={15} />{t.otherLabel}</a>
+    </div></div>
+
+    <!-- Main bar: logo + cascade menus -->
+    <div class="mainbar"><div class="wrap">
+      <a class="logo" href={u(lang, "")}><img src={asset("logo.png")} alt="Arroyo Vista Family Health Center" width="674" height="175" /></a>
+      <nav class="primary" aria-label={L("Main", "Principal")}>
+        <ul>
+          {menus.map((m) => (
+            <li>
+              <button class:list={["navbtn", { current: active === m.id }]} aria-expanded="false" aria-controls={`mega-${m.id}`} data-mega={m.id}>
+                {m.label}<Icon name="chevron-down" size={16} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="btn btn-primary hdr-portal" href={LINKS.portal}><Icon name="monitor-smartphone" />{t.portal}</a>
+      <a class="lang-m" href={u(other, path)} hreflang={other} lang={other} aria-label={t.otherLabel}>{other.toUpperCase()}</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label={t.menu}><Icon name="menu" /></button>
+    </div></div>
+
+    <!-- Cascade (mega menu) panels -->
+    {menus.map((m) => (
+      <div class="mega" id={`mega-${m.id}`} hidden>
+        <div class="mega-left">
+          <a class="mega-title" href={m.href}>{m.label}<Icon name="chevron-right" /></a>
+          <ul class="mega-links">
+            {m.links.map((l) => <li><a href={l.href} {...tgt(l.href)}>{l.label}{ext(l.href) && <Icon name="external-link" size={15} />}</a></li>)}
+          </ul>
+        </div>
+        <div class="mega-right">
+          <button class="mega-close" data-close>{t.close}<span class="x"><Icon name="x" size={18} /></span></button>
+          <div class="feature">
+            <div class="feature-top">
+              <img class:list={["feature-img", { contain: m.feature.contain }]} src={asset(m.feature.img)} alt="" loading="lazy" />
+              <div><div class="kicker">{m.feature.kicker}</div><div class="feature-title">{m.feature.title}</div></div>
+            </div>
+            <p>{m.feature.text}</p>
+            <a class="btn btn-dark" href={m.feature.href} {...tgt(m.feature.href)}>{m.feature.button}</a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </header>
+
+  <!-- Phone menu drawer -->
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label={L("Mobile", "Móvil")}>
+      {menus.map((m) => (
+        <details>
+          <summary>{m.label}<Icon name="chevron-down" /></summary>
+          <a class="drawer-hub" href={m.href}>{m.label} <Icon name="arrow-right" size={16} /></a>
+          {m.links.map((l) => <a href={l.href} {...tgt(l.href)}>{l.label}</a>)}
+        </details>
+      ))}
+      <div class="drawer-util">
+        <a class="btn btn-primary" href={LINKS.portal}><Icon name="monitor-smartphone" />{t.portal}</a>
+        <a class="btn btn-clay" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a>
+        <a href={LINKS.careers} target="_blank" rel="noopener">{t.careers}</a>
+        <a href={u(other, path)} lang={other}><Icon name="globe" size={16} /> {t.otherLabel}</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer"><div class="wrap">
+    <div class="cols">
+      <div class="fcol-brand">
+        <a class="flogo" href={u(lang, "")}><img src={asset("logo.png")} alt="Arroyo Vista Family Health Center" width="674" height="175" loading="lazy" /></a>
+        <p>{t.footerAbout}</p>
+        <p class="emerg-f"><Icon name="phone" size={16} /> {t.emergency}</p>
+      </div>
+      <div><h2>{L("Patients", "Pacientes")}</h2><ul>
+        <li><a href={LINKS.portal}>{t.portal}</a></li>
+        <li><a href={u(lang, "patient-resources/forms/")}>{L("Patient forms", "Formularios")}</a></li>
+        <li><a href={u(lang, "patient-resources/records-request/")}>{L("Records request", "Expedientes médicos")}</a></li>
+        <li><a href={u(lang, "patient-resources/payment-options/")}>{L("Payment options", "Opciones de pago")}</a></li>
+        <li><a href={u(lang, "patient-resources/faq/")}>{L("FAQ", "Preguntas frecuentes")}</a></li>
+      </ul></div>
+      <div><h2>{L("Clinics", "Clínicas")}</h2><ul>
+        {locations.map((l) => <li><a href={u(lang, `locations/#${l.id}`)}>{typeof l.name === "string" ? l.name : l.name[lang]}</a></li>)}
+      </ul></div>
+      <div><h2>{L("About", "Nosotros")}</h2><ul>
+        <li><a href={u(lang, "about/")}>{L("About us", "Sobre nosotros")}</a></li>
+        <li><a href={u(lang, "about/joint-commission/")}>The Joint Commission</a></li>
+        <li><a href={LINKS.careers} target="_blank" rel="noopener">{t.careers}</a></li>
+        <li><a href={u(lang, "get-involved/")}>{L("Get involved", "Participe")}</a></li>
+        <li><a href={LINKS.donate} target="_blank" rel="noopener">{t.donate}</a></li>
+      </ul></div>
+    </div>
+    <p class="ftca">{L(
+      "Arroyo Vista Family Health Center receives HHS funding and has Federal Public Health Service (PHS) deemed status with respect to certain health or health-related claims, including medical malpractice claims, for itself and its covered individuals.",
+      "Arroyo Vista Family Health Center recibe fondos del HHS y tiene estatus de entidad considerada (deemed) del Servicio Federal de Salud Pública (PHS) con respecto a ciertas reclamaciones de salud o relacionadas con la salud, incluidas las de negligencia médica, para sí misma y las personas que cubre.")}</p>
+    <div class="legal">
+      <span>© 2026 Arroyo Vista Family Health Center</span>
+      <a href={u(lang, "privacy-policy/")}>{t.privacy}</a>
+      <a href={u(lang, "patient-rights/")}>{t.rights}</a>
+      <a href={u(lang, "patient-resources/privacy-practices/")}>{t.npp}</a>
+    </div>
+  </div></footer>
+
+  <nav class="mbar" aria-label={L("Quick actions", "Acciones rápidas")}>
+    <a href={`tel:${PHONE_MAIN.tel}`}><Icon name="phone" /><span>{t.call}</span></a>
+    <a class="on" href={LINKS.portal}><Icon name="monitor-smartphone" /><span>{L("Portal", "Portal")}</span></a>
+    <a href={u(lang, "locations/")}><Icon name="map-pin" /><span>{t.clinics}</span></a>
+  </nav>
+
+  <script is:inline>
+  (function () {
+    var btns = document.querySelectorAll("[data-mega]");
+    function closeAll(except) {
+      btns.forEach(function (b) {
+        if (b === except) return;
+        b.setAttribute("aria-expanded", "false");
+        var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.hidden = true;
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = b.getAttribute("aria-expanded") === "true";
+        closeAll(b);
+        b.setAttribute("aria-expanded", open ? "false" : "true");
+        document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+      });
+    });
+    document.querySelectorAll("[data-close]").forEach(function (c) { c.addEventListener("click", function () { closeAll(); }); });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".mega")) closeAll();
+      document.querySelectorAll("details.addr[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var openBtn = document.querySelector('[data-mega][aria-expanded="true"]');
+        closeAll(); if (openBtn) openBtn.focus();
+        document.querySelectorAll("details.addr[open]").forEach(function (d) { d.open = false; });
+      }
+    });
+    var mb = document.querySelector(".menu-btn"), dr = document.getElementById("drawer");
+    mb.addEventListener("click", function () {
+      var open = mb.getAttribute("aria-expanded") === "true";
+      dr.style.top = Math.max(0, document.querySelector(".site-header").getBoundingClientRect().bottom) + "px";
+      mb.setAttribute("aria-expanded", open ? "false" : "true"); dr.hidden = open;
+      document.body.classList.toggle("drawer-open", !open);
+    });
+    // "Open today" labels on location cards
+    var d = new Date().getDay();
+    document.querySelectorAll("[data-hours]").forEach(function (el) {
+      var h = JSON.parse(el.getAttribute("data-hours"));
+      if (h[d]) { el.textContent = el.getAttribute("data-open") + " " + h[d]; el.classList.add("is-open"); }
+      else { el.textContent = el.getAttribute("data-closed"); el.classList.add("is-closed"); }
+    });
+    // Video: load YouTube only when the viewer presses play
+    document.querySelectorAll("[data-yt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+        f.title = b.getAttribute("aria-label"); f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"; f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

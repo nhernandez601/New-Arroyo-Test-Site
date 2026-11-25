@@ -1,0 +1,37 @@
+/* =====================================================================
+   ARROYO VISTA – Squarespace Custom CSS
+   Where: Website → Pages → Custom Code → Custom CSS (or Design → Custom CSS)
+   Paste this whole file. Safe to remove any block you don't like.
+   ===================================================================== */
+
+/* Brand colors (same as Site Styles palette) */
+:root{
+  --av-blue:#0068B5; --av-navy:#0B2E4F; --av-tint:#EEF5FB; --av-clay:#A8431C;
+  --av-line:#DDE5EC; --av-shadow:0 1px 2px rgba(16,40,64,.06),0 6px 20px rgba(16,40,64,.07);
+}
+
+/* Blue line under the header, like the sample */
+#header .header-announcement-bar-wrapper{border-bottom:3px solid var(--av-blue)}
+
+/* Visible keyboard focus everywhere (accessibility) */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #F2A900!important;outline-offset:2px;border-radius:6px}
+
+/* List sections (service cards, quick actions, locations): rounded cards with soft shadow */
+.user-items-list .list-item{border-radius:18px;overflow:hidden;box-shadow:var(--av-shadow);background:#fff}
+.user-items-list .list-item-media-inner,
+.user-items-list .list-item-media-inner img{border-radius:18px 18px 0 0}
+.user-items-list .list-item-content{padding:0 18px 18px}
+.user-items-list .list-item:hover{transform:translateY(-2px);transition:transform .2s}
+
+/* Buttons: pill shape and comfortable tap size */
+.sqs-block-button-element,.sqs-button-element--primary,.header-actions-action--cta a{border-radius:999px!important;min-height:48px;display:inline-flex!important;align-items:center}
+
+/* Accordion (FAQ) items as rounded cards */
+.accordion-item{border:1px solid var(--av-line)!important;border-radius:14px;margin-bottom:10px;padding:0 16px;background:#fff}
+.accordion-divider{display:none!important}
+
+/* Images with one big rounded corner (page banners) – add class via section image */
+.sqs-image-shape-container-element{border-radius:24px}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

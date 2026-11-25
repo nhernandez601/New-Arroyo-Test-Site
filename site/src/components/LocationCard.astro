@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import AddressMenu from "./AddressMenu.astro";
+import { T, asset } from "../data/i18n.js";
+const { lang = "en", loc, compact = false } = Astro.props;
+const t = T[lang];
+const name = typeof loc.name === "string" ? loc.name : loc.name[lang];
+---
+<article class:list={["loc", { compact }]} id={compact ? undefined : loc.id}>
+  {loc.imgNote
+    ? <div class="ph">{lang === "es" ? "Foto de Highland Park pendiente" : "Highland Park photo needed"}</div>
+    : <img src={asset(loc.img)} alt={lang === "es" ? `Clínica ${name}` : `${name} clinic`} loading="lazy" />}
+  <div class="body">
+    <h3>{name}</h3>
+    {loc.street && <AddressMenu lang={lang} street={loc.street} city={loc.city} />}
+    {loc.open && <div class="open" data-hours={JSON.stringify(loc.open)} data-open={t.openToday} data-closed={t.closedToday}></div>}
+    {!compact && <ul class="hours">{loc.hours[lang].map((h) => <li><Icon name="clock" size={16} />{h}</li>)}</ul>}
+    {compact && loc.mobile && <p class="addr-l2">{loc.hours[lang][0]}</p>}
+    <div class="phones">
+      {(compact ? loc.phones.slice(0, 1) : loc.phones).map((p) => (
+        <a class="tel" href={`tel:${p.tel}`}><Icon name="phone" size={17} /><span><small>{p[lang]}</small>{p.label}</span></a>
+      ))}
+    </div>
+  </div>
+</article>

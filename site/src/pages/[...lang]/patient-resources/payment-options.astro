@@ -1,0 +1,41 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import { plans, LINKS } from "../../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Payment options", "Opciones de pago"), href: u(lang, "patient-resources/payment-options/") }];
+---
+<Base lang={lang} path="patient-resources/payment-options/" active="resources" title={L("Payment Options & Insurance", "Opciones de Pago y Seguros")} description={L("Sliding fee discounts, payment plans, and the health plans accepted at Arroyo Vista. Care is provided regardless of ability to pay.", "Descuentos según sus ingresos, planes de pago y seguros aceptados en Arroyo Vista. Atendemos sin importar su capacidad de pago.")}>
+  <PageHero lang={lang} title={L("Payment options & insurance", "Opciones de pago y seguros")} crumbs={crumbs}
+    intro={L("Patients with or without insurance, Medi-Cal, and Medicare are welcome. We provide care regardless of ability to pay, and we work with you to make paying simple.", "Pacientes con o sin seguro, Medi-Cal o Medicare son bienvenidos. Atendemos sin importar su capacidad de pago y le ayudamos a que pagar sea sencillo.")}>
+    <div class="ctas"><a class="btn btn-primary" href={LINKS.portal}><Icon name="credit-card" />{L("Pay a bill in the Patient Portal", "Pague en el Portal del Paciente")}</a></div>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap two-col">
+    <div>
+      <h2>{L("Ways we help", "Cómo le ayudamos")}</h2>
+      <ul class="checks one">
+        <li><Icon name="check" />{L("Sliding Fee Scale discounts and payment plans for those who qualify", "Descuentos según la escala de tarifas y planes de pago para quienes califiquen")} <a href={LINKS.forms + "Notice_To_Patients-thbt.pdf"} target="_blank" rel="noopener" style="text-decoration:underline">{L("(see notice)", "(ver aviso)")}</a></li>
+        <li><Icon name="check" />{L("Bilingual financial screeners guide you through eligibility for free or discounted services", "Personal bilingüe le guía para ver si califica para servicios gratuitos o con descuento")}</li>
+        <li><Icon name="check" />{L("Enrollment help for Medi-Cal, Covered California, and Medicare Advantage, plus help choosing a doctor and health plan", "Ayuda para inscribirse en Medi-Cal, Covered California y Medicare Advantage, y para escoger médico y plan de salud")}</li>
+        <li><Icon name="check" />{L("Uninsured and underinsured patients can ask for a Good Faith Estimate of costs (No Surprises Act)", "Los pacientes sin seguro o con seguro limitado pueden pedir un Cálculo de Buena Fe de los costos (Ley Sin Sorpresas)")}</li>
+        <li><Icon name="check" />{L("We accept cash, credit cards, checks, and money orders", "Aceptamos efectivo, tarjetas de crédito, cheques y giros postales")}</li>
+      </ul>
+      <h2 style="margin-top:40px">{L("Health plans we accept", "Seguros que aceptamos")}</h2>
+      <div class="plans" style="margin-top:16px">{plans.map((p) => <div class="card"><h2 style="font-size:18px">{p.title[lang]}</h2><ul>{p.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+      <h2 style="margin-top:40px">{L("Other programs for those who qualify", "Otros programas para quienes califiquen")}</h2>
+      <ul class="checks"><li><Icon name="check" />Every Woman Counts (EWC)</li><li><Icon name="check" />{L("Children's Presumptive Eligibility (CPE)", "Elegibilidad Presunta para Niños (CPE)")}</li><li><Icon name="check" />{L("Family PACT (family planning)", "Family PACT (planificación familiar)")}</li><li><Icon name="check" />{L("Presumptive Eligibility", "Elegibilidad Presunta")}</li></ul>
+    </div>
+    <aside class="sticky">
+      <div class="card tint"><h2>{L("Free for our patients", "Gratis para nuestros pacientes")}</h2><ul class="checks one" style="margin-top:6px">
+        {[L("Health education, including bilingual diabetes classes","Educación sobre la salud, incluidas clases bilingües de diabetes"), L("Nutrition education and counseling","Educación y consejería sobre nutrición"), L("Annual adult and children's health fair","Feria de salud anual para adultos y niños"), L("Pregnancy tests","Pruebas de embarazo"), L("Childhood vaccines (VFC) and adult vaccines (VFA)","Vacunas para niños (VFC) y adultos (VFA)"), L("Flu and pneumonia vaccine clinics","Clínicas de vacunas contra la gripe y la neumonía"), L("Health screenings at special events","Pruebas de salud en eventos especiales"), L("Help with specialty referral appointments","Ayuda con citas de referidos a especialistas")].map((x) => <li><Icon name="check" />{x}</li>)}
+      </ul></div>
+      <div class="card"><h2>{L("Questions about cost?", "¿Preguntas sobre costos?")}</h2><p>{L("Call", "Llame al")} <a class="tel" style="display:inline-flex" href="tel:+13239872020">(323) 987-2020</a> <span class="todo">{L("CONFIRM NUMBER", "CONFIRMAR NÚMERO")}</span></p></div>
+    </aside>
+  </div></section>
+  <section class="section tint" style="padding:32px 0"><div class="wrap"><p style="font-size:13.5px;color:var(--muted)">{L("“Covered California,” “California Health Benefit Exchange,” and the Covered California logo are registered trademarks of Covered California. This website is owned and maintained by Arroyo Vista Family Health Center, which is solely responsible for its content. It is not maintained by or affiliated with Covered California.", "“Covered California”, “California Health Benefit Exchange” y el logotipo de Covered California son marcas registradas de Covered California. Este sitio web es propiedad de Arroyo Vista Family Health Center, que es la única responsable de su contenido. No es administrado por Covered California ni está afiliado a ella.")}</p></div></section>
+</Base>

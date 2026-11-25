@@ -1,0 +1,18 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import Md from "../../../components/Md.astro";
+import en from "../../../content/privacy-practices.en.md?raw";
+import es from "../../../content/privacy-practices.es.md?raw";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Notice of Privacy Practices", "Aviso de Prácticas de Privacidad"), href: u(lang, "patient-resources/privacy-practices/") }];
+---
+<Base lang={lang} path="patient-resources/privacy-practices/" active="resources" title={L("Notice of Privacy Practices", "Aviso de Prácticas de Privacidad")}>
+  <PageHero lang={lang} title={L("Notice of Privacy Practices", "Aviso de Prácticas de Privacidad")} crumbs={crumbs} />
+  <section class="section" style="padding-top:16px"><div class="wrap"><Md src={lang === "es" ? es : en} /></div></section>
+</Base>
