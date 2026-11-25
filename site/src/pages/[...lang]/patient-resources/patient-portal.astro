@@ -17,7 +17,7 @@ const items = faq(lang === "es" ? es : en);
   <PageHero lang={lang} title={L("Patient Portal", "Portal del Paciente")} img="flyers/portal-en.webp"
     crumbs={[{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Patient Portal", "Portal del Paciente"), href: u(lang, "patient-resources/patient-portal/") }]}
     intro={L("A secure website that gives you 24-hour access to your health information from anywhere with an internet connection. Your information is encrypted and stored securely.", "Un sitio web seguro que le da acceso las 24 horas a su información de salud desde cualquier lugar con internet. Su información está cifrada y guardada de forma segura.")}>
-    <div class="ctas"><a class="btn btn-primary" href={LINKS.portal}><Icon name="log-in" />{L("Log in to the Patient Portal", "Entrar al Portal del Paciente")}</a></div>
+    <div class="ctas"><a class="btn btn-primary" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="log-in" />{L("Log in to the Patient Portal", "Entrar al Portal del Paciente")}</a></div>
     <p class="newpt">{L("New patient or no account yet? Call", "¿Paciente nuevo o sin cuenta? Llame al")} <a href={`tel:${PHONE_NEW.tel}`}>{PHONE_NEW.label}</a></p>
   </PageHero>
   <section class="section" style="padding-top:24px"><div class="wrap two-col">

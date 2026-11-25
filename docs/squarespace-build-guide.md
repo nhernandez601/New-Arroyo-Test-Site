@@ -73,7 +73,7 @@ Secondary: outline, pill. Tertiary: text link.
 |---|---|
 | Services | Our Services (`/our-services`), Family Medicine, Pediatrics, Prenatal Care / OB-GYN, Women's Health, Dental, Optometry, Behavioral Health, Podiatry, Imaging, Enhanced Care Management, Referrals & Pharmacy |
 | Locations | Locations (`/locations`) |
-| Patient Resources | Patient Resources (`/patient-resources`), Patient Portal, Patient Forms, Medical Records Request, Payment Options, FAQ, Patient Rights, Notice of Privacy Practices |
+| Patient Resources | Patient Resources (`/patient-resources`), Patient Portal, Patient Forms, Medical Records Request, Payment Options, FAQ (`/faq`), Patient Rights, Notice of Privacy Practices |
 | About | About Us, The Joint Commission, Careers (**Link** → ADP URL below), Privacy Policy |
 | Get Involved | Get Involved, Events, Donate (**Link** → Donate URL below) |
 
@@ -81,7 +81,7 @@ Secondary: outline, pill. Tertiary: text link.
 
 **Header (Edit site header):**
 - Layout: logo left, navigation right.
-- **Header button:** ON, text "Patient Portal", link = Patient Portal URL (placeholder `#` for now).
+- **Header button:** ON, text "Patient Portal", link = `https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login`, tick **Open in new window**.
 - Turn ON "Sticky / fixed header".
 
 **Link targets:**
@@ -135,8 +135,9 @@ General tips:
 | 5 | Section theme Darkest, 4 text columns | Trust strip: Joint Commission · Nonprofit · Since 1981 · Bilingual care |
 | 6 | **List section → Carousel** | Locations: photo, name, address, phone, hours |
 | 7 | **Summary block** (Events collection, Carousel layout, "Upcoming" only, show thumbnail + title + excerpt + date) | Events & announcements |
-| 8 | Two columns: Quote block + Image/Text | Mission statement + Get Involved |
-| 9 | Section theme Accent | Donate banner with **Donate** button |
+| 8 | Two columns: **Accordion block** (left) + Text card (right) | **Common questions**: 6 FAQs (How soon can I schedule…, Walk-ins, No insurance, Bilingual doctors, Free physicals for kids, How to register for the portal), a "See all questions" button → `/faq`, and a "Didn't find your answer? Call (323) 254-5221" card |
+| 9 | Two columns: Quote block + Image/Text | Mission statement + Get Involved |
+| 10 | Section theme Accent | Donate banner with **Donate** button |
 
 ### Our Services (`/our-services`)
 - Intro text + "New patients" phone button.
@@ -166,7 +167,7 @@ Paste `squarespace/directions-code-block.html` into a **Code block** for each cl
 **List section → Cards, 3 columns** with 7 cards linking to the subpages.
 
 ### Patient Portal (`/patient-portal`)
-Intro, **Log in** button (placeholder), "With the portal you can" checklist, emergency warning, **Accordion block** with the 22 portal FAQs.
+Intro, **Log in to the Patient Portal** button (link `https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login`, open in new window), "With the portal you can" checklist, emergency warning, **Accordion block** with the 22 portal FAQs.
 
 ### Patient Forms (`/forms`)
 Four Text blocks (New patients · Existing patients · Pediatric · Physical packets). Each form name links to its PDF: **Link → File → upload**. The PDFs are already in `public/forms/` in this project.
@@ -178,7 +179,11 @@ Three numbered steps (Text blocks), file links for the ROI and HIPAA forms, side
 Checklist, three health-plan columns, other programs, "Free for our patients" card, Covered California disclaimer.
 
 ### FAQ (`/faq`)
-One **Accordion block** with the 25 questions. Spanish questions come from our old Spanish page.
+- Top: intro text and a row of **Button blocks** that jump to each topic: Paying for care & insurance · Appointments & visits · Doctors & services · Health tips · Patient Portal. To make a button jump: give each topic section an **anchor** (Section → ⋯ → Anchor link, e.g. `cost`) and set the button link to `#cost`.
+- One section per topic: a heading + an **Accordion block** with that topic's questions (47 in total: 25 general + 22 Patient Portal). The grouping is listed in `site/src/data/faq.js`.
+- Right side card: "Still have a question?" with click-to-call numbers and a Patient Portal button.
+- Add **FAQ** to the header (Header → Navigation → add Link `/faq`) and to the footer.
+- Spanish questions come from our old Spanish page (Weglot: paste them in as the Spanish translation).
 
 ### Patient Rights (`/patient-rights`), Privacy Policy (`/privacy-policy`), Notice of Privacy Practices (`/privacy-practice`)
 Text pages. Copy the text from the sample site. Patient Rights is now **real text** instead of a picture, so screen readers can read it.
@@ -226,7 +231,7 @@ Test a few in a private browser window (for example `/home-old` should land on t
 ## 9. Final checks before launch
 - [ ] Every image has alt text
 - [ ] Every phone number is tap-to-call (`tel:` link) and correct (see `docs/needs-from-noe.md` section A)
-- [ ] Patient Portal button points to the Medfusion login (currently a placeholder)
+- [x] Patient Portal buttons point to the Medfusion login
 - [ ] Spanish reviewed by bilingual staff
 - [ ] Google PageSpeed Insights (mobile) ≥ 70; target 90
 - [ ] Remove the UserWay overlay once accessibility is built in (optional, discuss with leadership)

@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import { langPaths } from "../../lib/paths.js";
+import { u } from "../../data/i18n.js";
+import { faqGroups } from "../../data/faq.js";
+import { LINKS } from "../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+const groups = faqGroups(lang);
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Base lang={lang} path="faq/" active="resources" title={L("Frequently Asked Questions", "Preguntas Frecuentes")} description={L("Answers to common questions about cost, insurance, appointments, services, and the Patient Portal at Arroyo Vista.", "Respuestas a preguntas comunes sobre costos, seguros, citas, servicios y el Portal del Paciente en Arroyo Vista.")}>
+  <PageHero lang={lang} title={L("Frequently asked questions", "Preguntas frecuentes")} crumbs={[{ label: L("FAQ", "Preguntas frecuentes"), href: u(lang, "faq/") }]}
+    intro={L(`${total} answers about cost, insurance, appointments, our services, and the Patient Portal. We are a community health center, not a free clinic, but many services are low-cost or free.`, `${total} respuestas sobre costos, seguros, citas, nuestros servicios y el Portal del Paciente. Somos un centro de salud comunitario, no una clínica gratuita, pero muchos servicios son de bajo costo o gratis.`)}>
+    <nav class="faq-topics" aria-label={L("FAQ topics", "Temas")}>
+      {groups.map((g) => <a href={`#${g.id}`}><Icon name={g.icon} size={18} />{g.title}<span>{g.items.length}</span></a>)}
+    </nav>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap two-col">
+    <div>
+      {groups.map((g) => (
+        <section class="faq-group" id={g.id}>
+          <h2><span class="ic"><Icon name={g.icon} /></span>{g.title}</h2>
+          <div class="faq">{g.items.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
+        </section>
+      ))}
+    </div>
+    <aside class="sticky">
+      <div class="card tint"><h2>{L("Still have a question?", "¿Tiene otra pregunta?")}</h2><p>{L("Call us and our bilingual staff will help.", "Llámenos y nuestro personal bilingüe le ayudará.")}</p>
+        <p style="margin-top:12px"><a class="tel" href="tel:+13232545221"><Icon name="phone" size={17} /><span><small>{L("Medical & Specialty", "Médico y especialidades")}</small>(323) 254-5221</span></a></p>
+        <p style="margin-top:8px"><a class="tel" href="tel:+13232545221,9022"><Icon name="phone" size={17} /><span><small>{L("New patients", "Pacientes nuevos")}</small>(323) 254-5221 ext. 9022</span></a></p></div>
+      <div class="card"><h2>{L("Current patients", "Pacientes actuales")}</h2><p>{L("Message your care team any time through the Patient Portal.", "Envíe mensajes a su equipo de atención en cualquier momento por el Portal del Paciente.")}</p>
+        <p style="margin-top:12px"><a class="btn btn-primary" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{L("Patient Portal", "Portal del Paciente")}</a></p></div>
+      <div class="callout red"><Icon name="phone" />{L("In case of an emergency call 911.", "En caso de emergencia, llame al 911.")}</div>
+    </aside>
+  </div></section>
+</Base>

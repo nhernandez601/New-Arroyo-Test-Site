@@ -299,6 +299,16 @@ body.drawer-open{overflow:hidden}
 .badges img{height:84px;width:auto;background:#fff;border-radius:12px;padding:10px;border:1px solid var(--line)}
 .todo{display:inline-block;font-size:12px;font-weight:700;background:#FFF4CC;color:#6B4E00;border:1px dashed #C9A227;border-radius:6px;padding:1px 7px;vertical-align:middle}
 
+.faq-topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.faq-topics a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--tint-2);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15.5px;color:var(--navy)}
+.faq-topics a:hover{border-color:var(--blue);color:var(--blue)}
+.faq-topics svg.i{color:var(--blue)}
+.faq-topics span{background:var(--tint);color:var(--blue);border-radius:999px;font-size:12.5px;font-weight:700;padding:1px 8px}
+.faq-group{scroll-margin-top:160px}
+.faq-group+.faq-group{margin-top:40px}
+.faq-group h2{display:flex;align-items:center;gap:12px;font-size:26px;margin-bottom:16px}
+.faq-group h2 .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+
 /* ===== Footer ===== */
 .site-footer{background:var(--navy);color:#C8D8E8;margin-top:80px;padding:56px 0 28px;font-size:15.5px}
 .site-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -398,6 +408,8 @@ body.drawer-open{overflow:hidden}
   .steps a,.card p{overflow-wrap:anywhere}
   .pdfs{flex-wrap:wrap}
   .checks{grid-template-columns:1fr}
+  .faq-topics{gap:8px}.faq-topics a{font-size:14.5px;padding:6px 12px}
+  .faq-group h2{font-size:22px}.faq summary{font-size:16.5px;padding:16px}
   .link-cards{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .sticky{position:static}
