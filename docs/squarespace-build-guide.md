@@ -133,6 +133,7 @@ General tips:
 |---|---|---|
 | 1 | Image + text section, image right (**no text or badge over the photo**) | Eyebrow "The Community's Healthcare Connection, Since 1981", H1 "Everyone is welcome at Arroyo Vista!", short intro, **Patient Portal** button, text "New patient? Call (323) 254-5221 ext. 9022" (link `tel:+13232545221,9022`), "Hablamos español…" |
 | 2 | **List section → Cards, 3 columns** | **Only 6 services**: Family Medicine, Pediatrics, Prenatal Care, Dental, Optometry, Behavioral Health (photo, title, one line, link). Below it a **"View more services"** button → `/our-services` |
+| 2b | **List section → Cards, 4 columns** | **Need care today?** Call your clinic · Walk-ins welcome · Phone & video visits · Emergency or crisis (911 / 988), plus the after-hours answering-service note (wording on the sample) |
 | 3 | Text + **Video block** | "Made for the community, by the community" text, then Video block with `https://www.youtube.com/watch?v=oT9PYEF3o1o` |
 | 4 | Section theme Darkest, 4 text columns | Trust strip: Joint Commission · Nonprofit · Since 1981 · Bilingual care |
 | 5 | **List section → Carousel** | Locations: photo, name, address, phone, hours |
@@ -229,6 +230,9 @@ Note: legal pages (Notice of Privacy Practices, Privacy Policy) use the **offici
 Test a few in a private browser window (for example `/home-old` should land on the homepage).
 
 ---
+
+## 8b. Review findings
+See `docs/site-review.md` for the full comparison with other health care sites, the scores, and the remaining recommendations (site search, nondiscrimination notice, announcement bar, provider profiles). Section 5 of that file has the Squarespace steps for this round (social links, browser icon, keeping the menu visible on laptops).
 
 ## 9. Final checks before launch
 - [ ] Every image has alt text

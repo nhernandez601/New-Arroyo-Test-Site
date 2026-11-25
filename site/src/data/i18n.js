@@ -119,7 +119,7 @@ export function nav(lang) {
       feature: {
         img: "tjc-logo.webp", contain: true, kicker: L("Quality you can trust", "Calidad en la que puede confiar"), title: L("Joint Commission accredited", "Acreditados por The Joint Commission"),
         text: L("Arroyo Vista has earned Joint Commission accreditation since 1994 and is certified as a Primary Care Medical Home.", "Arroyo Vista ha obtenido la acreditación de The Joint Commission desde 1994 y está certificada como Hogar Médico de Atención Primaria."),
-        button: L("Learn more", "Más información"), href: u(lang, "about/joint-commission/"),
+        button: L("About our accreditation", "Sobre nuestra acreditación"), href: u(lang, "about/joint-commission/"),
       },
     },
     {

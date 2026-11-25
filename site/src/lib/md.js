@@ -13,7 +13,7 @@ export function md(src, { shift = 0 } = {}) {
   for (const raw of src.split(/\n/)) {
     const line = raw.trimEnd();
     const h = line.match(/^(#{2,4})\s+(.*)$/);
-    if (h) { flush(); const lv = Math.min(h[1].length + shift, 6); out.push(`<h${lv}>${inline(h[2].replace(/\*/g, ""))}</h${lv}>`); continue; }
+    if (h) { flush(); const lv = Math.max(2, Math.min(h[1].length + shift, 6)); out.push(`<h${lv}>${inline(h[2].replace(/\*/g, ""))}</h${lv}>`); continue; }
     if (/^[-•]\s+/.test(line)) { (list ||= []).push(line.replace(/^[-•]\s+/, "")); continue; }
     if (!line.trim()) { flush(); continue; }
     flush(); out.push(`<p>${inline(line)}</p>`);

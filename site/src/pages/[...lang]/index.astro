@@ -7,7 +7,7 @@ import PostCard from "../../components/PostCard.astro";
 import Video from "../../components/Video.astro";
 import { langPaths } from "../../lib/paths.js";
 import { T, u, asset } from "../../data/i18n.js";
-import { services, locations, events, LINKS, PHONE_NEW } from "../../data/site.js";
+import { services, locations, events, LINKS, PHONE_NEW, PHONE_MAIN } from "../../data/site.js";
 import { faqHome } from "../../data/faq.js";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -37,6 +37,17 @@ const common = faqHome(lang);
     <div class="sec-head"><div><div class="eyebrow">{L("Our services", "Nuestros servicios")}</div><h2>{L("Care for every stage of life", "Atención para cada etapa de la vida")}</h2><p>{t.servicesVary}</p></div><a class="link" href={u(lang, "services/")}>{L("View all 11 services", "Ver los 11 servicios")} <Icon name="arrow-right" /></a></div>
     <div class="svc-grid three">{featured.map((s) => <ServiceCard lang={lang} s={s} />)}</div>
     <p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href={u(lang, "services/")}>{L("View more services", "Ver más servicios")} <Icon name="arrow-right" /></a></p>
+  </div></section>
+
+  <section class="section care-today"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Need care today?", "¿Necesita atención hoy?")}</div><h2>{L("Get the right care, right away", "Reciba la atención adecuada, sin esperar")}</h2><p>{L("Here's where to go, from a same-day visit to an emergency.", "Sepa a dónde ir, desde una consulta el mismo día hasta una emergencia.")}</p></div></div>
+    <div class="care-grid">
+      <a class="care" href={u(lang, "locations/")}><span class="ic"><Icon name="phone-call" /></span><h3>{L("Call your clinic", "Llame a su clínica")}</h3><p>{L("Some appointments are available the same day. Call any of our clinics to schedule.", "Algunas citas están disponibles el mismo día. Llame a cualquiera de nuestras clínicas para programar.")}</p><span class="care-link">{L("Clinic phone numbers", "Teléfonos de las clínicas")} <Icon name="arrow-right" size={16} /></span></a>
+      <a class="care" href={u(lang, "faq/#appointments")}><span class="ic"><Icon name="door-open" /></span><h3>{L("Walk-ins welcome", "Pacientes sin cita")}</h3><p>{L("Walk-ins are welcome at all locations, but we recommend making an appointment.", "Recibimos pacientes sin cita en todas las clínicas, pero le recomendamos hacer una cita.")}</p><span class="care-link">{L("Appointment FAQs", "Preguntas sobre citas")} <Icon name="arrow-right" size={16} /></span></a>
+      <a class="care" href={`tel:${PHONE_MAIN.tel}`}><span class="ic"><Icon name="video" /></span><h3>{L("Phone & video visits", "Consultas por teléfono y video")}</h3><p>{L("See your provider by phone or video from home. Call (323) 254-5221 to schedule.", "Vea a su proveedor por teléfono o video desde su hogar. Llame al (323) 254-5221 para programar.")}</p><span class="care-link">{L("Call to schedule", "Llame para programar")} <Icon name="arrow-right" size={16} /></span></a>
+      <div class="care urgent"><span class="ic"><Icon name="siren" /></span><h3>{L("Emergency or crisis", "Emergencia o crisis")}</h3><p>{L("For a medical emergency, call 911 or go to the nearest emergency room. For a mental health crisis, call or text 988.", "Para una emergencia médica, llame al 911 o vaya a la sala de emergencias más cercana. Para una crisis de salud mental, llame o envíe un mensaje de texto al 988.")}</p><span class="care-link"><a href="tel:911">911</a> · <a href="tel:988">988</a></span></div>
+    </div>
+    <p class="care-note">{L("After hours, call any of our clinics. Our answering service will take a message or, if needed, connect you to the on-call physician.", "Fuera del horario de atención, llame a cualquiera de nuestras clínicas. Nuestro servicio de contestación tomará un mensaje o, si es necesario, le comunicará con el médico de guardia.")}</p>
   </div></section>
 
   <section class="section tint video-sec"><div class="wrap">
@@ -73,7 +84,7 @@ const common = faqHome(lang);
       <div class="faq">{common.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
       <p style="margin-top:20px"><a class="btn btn-outline" href={u(lang, "faq/")}>{L("See all questions", "Ver todas las preguntas")} <Icon name="arrow-right" /></a></p>
     </div>
-    <aside class="card tint sticky">
+    <div class="card tint sticky">
       <h2>{L("Didn't find your answer?", "¿No encontró su respuesta?")}</h2>
       <p>{L("Our bilingual staff is happy to help.", "Nuestro personal bilingüe con gusto le ayuda.")}</p>
       <p style="margin-top:12px"><a class="tel" href="tel:+13232545221"><Icon name="phone" size={17} /><span><small>{L("Call us", "Llámenos")}</small>(323) 254-5221</span></a></p>
@@ -82,7 +93,7 @@ const common = faqHome(lang);
         <li><Icon name="calendar-check" size={16} /><a href={u(lang, "faq/#appointments")} style="text-decoration:underline">{L("Appointments & visits", "Citas y consultas")}</a></li>
         <li><Icon name="monitor-smartphone" size={16} /><a href={u(lang, "faq/#portal")} style="text-decoration:underline">{L("Patient Portal help", "Ayuda con el Portal")}</a></li>
       </ul>
-    </aside>
+    </div>
   </div></section>
 
   <section class="section"><div class="wrap split">

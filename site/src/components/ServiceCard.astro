@@ -1,9 +1,10 @@
 ---
 import Icon from "./Icon.astro";
 import { u, asset } from "../data/i18n.js";
-const { lang = "en", s } = Astro.props;
+const { lang = "en", s, level = 3 } = Astro.props;
+const H = `h${level}`;
 ---
 <a class="svc" href={u(lang, `services/${s.slug}/`)}>
   <img class="svc-img" src={asset(`services/${s.img}`)} alt="" loading="lazy" width="640" height="480" />
-  <div class="svc-body"><span class="ic"><Icon name={s.icon} /></span><h3>{s.name[lang]}</h3><p>{s.short[lang]}</p></div>
+  <div class="svc-body"><span class="ic"><Icon name={s.icon} /></span><H>{s.name[lang]}</H><p>{s.short[lang]}</p></div>
 </a>

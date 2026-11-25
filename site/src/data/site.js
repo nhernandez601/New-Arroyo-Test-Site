@@ -21,7 +21,7 @@ export const PHONE_NEW = { label: "(323) 254-5221 ext. 9022", tel: "+13232545221
 // ---------------------------------------------------------------- Locations
 export const locations = [
   {
-    id: "highland-park", name: "Highland Park", img: "highland-park.webp", imgNote: true,
+    id: "highland-park", name: "Highland Park", img: "highland-park.webp",
     street: "6000 N. Figueroa St.", city: "Los Angeles, CA 90042",
     phones: [
       { en: "Medical & Specialty", es: "Médico y especialidades", label: "(323) 254-5221", tel: "+13232545221" },
@@ -262,7 +262,7 @@ export const events = [
     alt: { en: "Flyer: Arroyo Vista Patient Portal", es: "Volante: Portal del Paciente de Arroyo Vista" },
   },
   {
-    img: "telehealth", land: true, chip: { en: "Announcement", es: "Aviso" }, color: "blue",
+    img: "telehealth", es: "telehealth-es", land: true, chip: { en: "Announcement", es: "Aviso" }, color: "blue",
     title: { en: "In-Person & Telehealth Care", es: "Atención en Persona y por Telesalud" },
     cap: {
       en: "See your provider in person, by phone, or by video from the comfort of home. All you need is a smartphone, tablet, or computer.",
@@ -272,7 +272,7 @@ export const events = [
     alt: { en: "Flyer: In-person and telehealth care", es: "Volante: Atención en persona y por telesalud" },
   },
   {
-    img: "covid-testing", land: true, chip: { en: "Free", es: "Gratis" }, color: "green",
+    img: "covid-testing", es: "covid-testing-es", land: true, chip: { en: "Free", es: "Gratis" }, color: "green",
     title: { en: "Free COVID-19 Testing", es: "Pruebas Gratuitas de COVID-19" },
     cap: { en: "Reliable, confidential, safe, and easy testing, with results available within 24–72 hours.", es: "Pruebas confiables, confidenciales, seguras y fáciles, con resultados en 24 a 72 horas." },
     meta: { en: [["phone", "Call for an appointment: (323) 254-5221"]], es: [["phone", "Llame para hacer una cita: (323) 254-5221"]] },

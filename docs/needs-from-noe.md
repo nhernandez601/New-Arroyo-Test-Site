@@ -50,6 +50,13 @@ Tick items off as you answer them, or reply in chat and I'll update this file.
 - [ ] Weglot: confirm the subscription is active and who has the login.
 - [ ] Highland Park clinic photo (current one is 278px wide).
 
+## E3. From the site review (2026-11-25)
+- [ ] Confirm the Facebook and Instagram accounts are both **@arroyovistafhc** (taken from our flyers).
+- [ ] Highland Park: we now use the building photo from the old Spanish page, but it's only 410px wide. A new, sharper exterior photo is still wanted.
+- [ ] Language-assistance and nondiscrimination notice (Section 1557) text from compliance.
+- [ ] Provider list for an "Our providers" page (name, photo, specialty, languages, clinic).
+- [ ] Testimonial permissions (still open from section C).
+
 ## E. Spanish review
 - [ ] Name of the bilingual staff member who will review the Spanish copy (Phase 4).
 

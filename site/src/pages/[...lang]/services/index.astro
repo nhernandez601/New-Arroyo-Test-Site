@@ -17,7 +17,7 @@ const L = (en, es) => (lang === "es" ? es : en);
     <div class="ctas"><a class="btn btn-primary" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" />{L("New patients: (323) 254-5221 ext. 9022", "Pacientes nuevos: (323) 254-5221 ext. 9022")}</a></div>
   </PageHero>
   <section class="section" style="padding-top:40px"><div class="wrap">
-    <div class="svc-grid">{services.map((s) => <ServiceCard lang={lang} s={s} />)}</div>
+    <div class="svc-grid">{services.map((s) => <ServiceCard lang={lang} s={s} level={2} />)}</div>
     <div class="callout" style="margin-top:28px"><Icon name="info" />{t.servicesVary}</div>
   </div></section>
   <section class="section tint"><div class="wrap two-col">

@@ -12,5 +12,5 @@ const t = T[lang];
 ---
 <Base lang={lang} path="privacy-policy/" title={t.privacy}>
   <PageHero lang={lang} title={t.privacy} crumbs={[{ label: t.privacy, href: u(lang, "privacy-policy/") }]} />
-  <section class="section" style="padding-top:16px"><div class="wrap"><Md src={lang === "es" ? es : en} shift={0} /></div></section>
+  <section class="section" style="padding-top:16px"><div class="wrap"><Md src={lang === "es" ? es : en} shift={-1} /></div></section>
 </Base>
