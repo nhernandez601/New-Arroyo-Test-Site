@@ -43,3 +43,17 @@
 - Legal Spanish (Notice of Privacy Practices, Privacy Policy) reused from the official Spanish pages; Spanish FAQ and Portal FAQ reused from old Spanish pages with outdated phone numbers corrected to (323) 254-5221; Patient Rights rebuilt as text from the PDF and translated (needs review).
 - Added `docs/squarespace-build-guide.md` and the `squarespace/` folder: custom.css, mega-menu.html, mobile-bar.html, directions-code-block.html, url-mappings.txt (61 redirects). Mega menu + phone bar tested against a copy of the live Squarespace homepage markup.
 - Checks: 52 pages built, no broken internal links or images, no horizontal scrolling at 320–1440px.
+
+## 2026-11-25 — Patient Portal link + FAQ (requested by Noe)
+- Every Patient Portal button/link now opens the Medfusion login (https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login) in a new tab. Updated the Squarespace phone bar and build guide too.
+- FAQ: moved to `/faq/` (same address as today's site), grouped into 5 topics with jump buttons (Paying for care & insurance 11, Appointments & visits 5, Doctors & services 7, Health tips 2, Patient Portal 22). Added a "Common questions" section on the homepage (6 questions) and an FAQ link in the top bar and phone menu.
+- Fixed: the English FAQ and Patient Portal FAQ answers had been dropped during the earlier content import (questions only). All 47 English answers restored from the current site; verified every question in both languages has an answer.
+- Sample ribbon now reads "Sample site for review · This is not the live Arroyo Vista website".
+
+## 2026-11-25 — Layout changes requested by Noe
+- Home: the Joint Commission card no longer covers the main photo; removed the six quick-action buttons above Our Services.
+- Header: removed the separate dark top bar. Everything now sits in one row beside the logo: menus, language button (ES/EN), Donate, Patient Portal. Fits in one row from 1241px wide in English and Spanish; smaller screens use the Menu button. Spanish header label "Pacientes" (full title "Recursos para Pacientes" in the dropdown).
+- FAQ is now its own menu section (topics + "All questions" + help card), no longer inside Patient Resources.
+- About: CEO photo cropped to a round head-and-shoulders portrait; removed the "By the numbers" section.
+- Patient Forms: each category (New patients, Existing patients, Pediatric patients, Complete physical packets) is an expandable panel showing the form count; opens to the download buttons.
+- Squarespace guide, mega-menu.html (FAQ feature card) and custom.css updated to match.

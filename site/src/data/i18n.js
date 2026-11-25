@@ -13,7 +13,7 @@ export const ext = (href) => /^https?:/.test(href);
 
 export const T = {
   en: {
-    lang: "en", other: "es", otherLabel: "Español", sample: "Sample site for review · Patient Portal and payment links are placeholders",
+    lang: "en", other: "es", otherLabel: "Español", sample: "Sample site for review · This is not the live Arroyo Vista website",
     skip: "Skip to main content", menu: "Menu", close: "Close", portal: "Patient Portal", donate: "Donate", careers: "Careers",
     findLocation: "Find a location", contact: "Contact us", call: "Call", clinics: "Clinics",
     newPt: "New patient? Call", viewFlyer: "View flyer", verEs: "Ver en español", seeAll: "See all", learnMore: "Learn more",
@@ -29,7 +29,7 @@ export const T = {
     pdf: "PDF", spanishPdf: "Spanish PDF", events: "Events & announcements",
   },
   es: {
-    lang: "es", other: "en", otherLabel: "English", sample: "Sitio de muestra para revisión · Los enlaces del Portal del Paciente y de pagos son temporales",
+    lang: "es", other: "en", otherLabel: "English", sample: "Sitio de muestra para revisión · Este no es el sitio oficial de Arroyo Vista",
     skip: "Saltar al contenido principal", menu: "Menú", close: "Cerrar", portal: "Portal del Paciente", donate: "Donar", careers: "Empleos",
     findLocation: "Buscar una clínica", contact: "Contáctenos", call: "Llamar", clinics: "Clínicas",
     newPt: "¿Paciente nuevo? Llame al", viewFlyer: "Ver volante", verEs: "View in English", seeAll: "Ver todo", learnMore: "Más información",
@@ -76,13 +76,12 @@ export function nav(lang) {
       },
     },
     {
-      id: "resources", label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/"),
+      id: "resources", label: L("Patient Resources", "Pacientes"), title: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/"),
       links: [
         { label: L("Patient Portal", "Portal del Paciente"), href: u(lang, "patient-resources/patient-portal/") },
         { label: L("Patient forms", "Formularios"), href: u(lang, "patient-resources/forms/") },
         { label: L("Medical records request", "Solicitud de expedientes médicos"), href: u(lang, "patient-resources/records-request/") },
         { label: L("Payment options & insurance", "Opciones de pago y seguros"), href: u(lang, "patient-resources/payment-options/") },
-        { label: L("Frequently asked questions", "Preguntas frecuentes"), href: u(lang, "patient-resources/faq/") },
         { label: L("Patient rights", "Derechos del paciente"), href: u(lang, "patient-rights/") },
         { label: L("Notice of Privacy Practices", "Aviso de Prácticas de Privacidad"), href: u(lang, "patient-resources/privacy-practices/") },
       ],
@@ -90,6 +89,22 @@ export function nav(lang) {
         img: "resources.webp", kicker: L("Patient portal", "Portal del paciente"), title: L("Your health, 24/7", "Su salud, 24/7"),
         text: L("Message your care team, request appointments, see lab results, and pay bills from your phone.", "Envíe mensajes a su equipo de atención, solicite citas, vea resultados y pague facturas desde su teléfono."),
         button: L("Learn about the portal", "Conozca el portal"), href: u(lang, "patient-resources/patient-portal/"),
+      },
+    },
+    {
+      id: "faq", label: L("FAQ", "Preguntas"), href: u(lang, "faq/"),
+      links: [
+        { label: L("Paying for care & insurance", "Pagos y seguros"), href: u(lang, "faq/#cost") },
+        { label: L("Appointments & visits", "Citas y consultas"), href: u(lang, "faq/#appointments") },
+        { label: L("Doctors & services", "Médicos y servicios"), href: u(lang, "faq/#services") },
+        { label: L("Health tips", "Consejos de salud"), href: u(lang, "faq/#health") },
+        { label: L("Patient Portal help", "Ayuda con el Portal"), href: u(lang, "faq/#portal") },
+        { label: L("All questions", "Todas las preguntas"), href: u(lang, "faq/") },
+      ],
+      feature: {
+        img: "flyers/portal-en.webp", kicker: L("Still have a question?", "¿Tiene otra pregunta?"), title: L("We're here to help", "Estamos para ayudarle"),
+        text: L("Call (323) 254-5221 and our bilingual staff will help. In case of an emergency call 911.", "Llame al (323) 254-5221 y nuestro personal bilingüe le ayudará. En caso de emergencia, llame al 911."),
+        button: L("See all questions", "Ver todas las preguntas"), href: u(lang, "faq/"),
       },
     },
     {

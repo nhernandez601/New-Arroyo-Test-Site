@@ -8,11 +8,13 @@ import Video from "../../components/Video.astro";
 import { langPaths } from "../../lib/paths.js";
 import { T, u, asset } from "../../data/i18n.js";
 import { services, locations, events, LINKS, PHONE_NEW } from "../../data/site.js";
+import { faqHome } from "../../data/faq.js";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = T[lang];
 const L = (en, es) => (lang === "es" ? es : en);
 const featured = services.filter((s) => s.featured);
+const common = faqHome(lang);
 ---
 <Base lang={lang} path="" description={L("Arroyo Vista Family Health Center: medical, dental, vision, and behavioral health care for the whole family at four clinics and a mobile clinic in Northeast Los Angeles.", "Arroyo Vista Family Health Center: atención médica, dental, de la vista y de salud mental para toda la familia en cuatro clínicas y una clínica móvil en el noreste de Los Ángeles.")}>
   <section class="hero"><div class="wrap">
@@ -21,24 +23,15 @@ const featured = services.filter((s) => s.featured);
       <div class="eyebrow">{L("The Community's Healthcare Connection, Since 1981", "Su conexión con la salud en la comunidad, desde 1981")}</div>
       <h1>{L("Everyone is welcome at Arroyo Vista!", "¡Todos son bienvenidos en Arroyo Vista!")}</h1>
       <p class="lead">{L("Medical, dental, vision, and behavioral health care for the whole family, at four clinics and a mobile clinic in Northeast Los Angeles.", "Atención médica, dental, de la vista y de salud mental para toda la familia, en cuatro clínicas y una clínica móvil en el noreste de Los Ángeles.")}</p>
-      <div class="ctas"><a class="btn btn-primary" href={LINKS.portal}><Icon name="monitor-smartphone" />{t.portal}</a></div>
+      <div class="ctas"><a class="btn btn-primary" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{t.portal}</a></div>
       <p class="newpt">{t.newPt} <a href={`tel:${PHONE_NEW.tel}`}>{PHONE_NEW.label}</a></p>
       <p class="note"><Icon name="languages" /><span>{L(<><b>Hablamos español.</b> Care is available regardless of ability to pay.</>, <><b>We speak English.</b> Ofrecemos atención sin importar su capacidad de pago.</>)}</span></p>
     </div>
     <div class="hero-img">
       <img src={asset("hero.webp")} alt={L("An Arroyo Vista clinician talks with a smiling pregnant patient in an exam room", "Una profesional de Arroyo Vista conversa con una paciente embarazada sonriente en un consultorio")} />
-      <div class="badge-float"><span class="ic"><Icon name="shield-check" /></span><span><b>{L("Joint Commission accredited", "Acreditados por The Joint Commission")}</b>{L("Nonprofit community health center", "Centro de salud comunitario sin fines de lucro")}</span></div>
     </div>
   </div></section>
 
-  <section class="quick"><div class="wrap"><div class="grid">
-    <a class="qa" href={LINKS.portal}><span class="ic"><Icon name="monitor-smartphone" /></span>{L("Patient portal", "Portal del paciente")}</a>
-    <a class="qa" href={u(lang, "locations/")}><span class="ic"><Icon name="map-pin" /></span>{L("Find a clinic", "Buscar una clínica")}</a>
-    <a class="qa" href={u(lang, "services/")}><span class="ic"><Icon name="stethoscope" /></span>{L("Our services", "Nuestros servicios")}</a>
-    <a class="qa" href={u(lang, "patient-resources/payment-options/")}><span class="ic"><Icon name="credit-card" /></span>{L("Pay a bill", "Pagar una factura")}</a>
-    <a class="qa" href={u(lang, "patient-resources/records-request/")}><span class="ic"><Icon name="file-text" /></span>{L("Request records", "Pedir expedientes")}</a>
-    <a class="qa" href={u(lang, "patient-resources/forms/")}><span class="ic"><Icon name="clipboard-list" /></span>{L("Patient forms", "Formularios")}</a>
-  </div></div></section>
 
   <section class="section"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">{L("Our services", "Nuestros servicios")}</div><h2>{L("Care for every stage of life", "Atención para cada etapa de la vida")}</h2><p>{t.servicesVary}</p></div><a class="link" href={u(lang, "services/")}>{L("View all 11 services", "Ver los 11 servicios")} <Icon name="arrow-right" /></a></div>
@@ -72,6 +65,24 @@ const featured = services.filter((s) => s.featured);
   <section class="section events"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">{t.events}</div><h2>{L("What's happening at Arroyo Vista", "Qué está pasando en Arroyo Vista")}</h2><p>{L("Free classes, health clinics, and news for our community. Tap a flyer to see it full size.", "Clases gratuitas, clínicas de salud y noticias para nuestra comunidad. Toque un volante para verlo en tamaño completo.")}<span class="swipe"> {L("Swipe for more.", "Deslice para ver más.")}</span></p></div><a class="link" href={u(lang, "get-involved/#events")}>{L("All events", "Todos los eventos")} <Icon name="arrow-right" /></a></div>
     <div class="post-grid">{events.slice(0, 3).map((e) => <PostCard lang={lang} e={e} />)}</div>
+  </div></section>
+
+  <section class="section home-faq"><div class="wrap two-col">
+    <div>
+      <div class="sec-head" style="margin-bottom:20px"><div><div class="eyebrow">{L("FAQ", "Preguntas frecuentes")}</div><h2>{L("Common questions", "Preguntas comunes")}</h2></div></div>
+      <div class="faq">{common.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
+      <p style="margin-top:20px"><a class="btn btn-outline" href={u(lang, "faq/")}>{L("See all questions", "Ver todas las preguntas")} <Icon name="arrow-right" /></a></p>
+    </div>
+    <aside class="card tint sticky">
+      <h2>{L("Didn't find your answer?", "¿No encontró su respuesta?")}</h2>
+      <p>{L("Our bilingual staff is happy to help.", "Nuestro personal bilingüe con gusto le ayuda.")}</p>
+      <p style="margin-top:12px"><a class="tel" href="tel:+13232545221"><Icon name="phone" size={17} /><span><small>{L("Call us", "Llámenos")}</small>(323) 254-5221</span></a></p>
+      <ul class="hours" style="margin-top:14px;gap:8px">
+        <li><Icon name="credit-card" size={16} /><a href={u(lang, "faq/#cost")} style="text-decoration:underline">{L("Paying for care & insurance", "Pagos y seguros")}</a></li>
+        <li><Icon name="calendar-check" size={16} /><a href={u(lang, "faq/#appointments")} style="text-decoration:underline">{L("Appointments & visits", "Citas y consultas")}</a></li>
+        <li><Icon name="monitor-smartphone" size={16} /><a href={u(lang, "faq/#portal")} style="text-decoration:underline">{L("Patient Portal help", "Ayuda con el Portal")}</a></li>
+      </ul>
+    </aside>
   </div></section>
 
   <section class="section"><div class="wrap split">

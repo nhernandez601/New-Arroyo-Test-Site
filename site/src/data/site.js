@@ -6,7 +6,7 @@
 // ============================================================================
 
 export const LINKS = {
-  portal: "#", // placeholder: Patient Portal (Medfusion) link goes here later
+  portal: "https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login", // Medfusion login
   donate: "https://toucan-dog-ytjp.squarespace.com/donate",
   careers:
     "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8e5211d3-9381-4cdc-9ef5-4f2fea8b4e9b&ccId=19000101_000001&type=MP&lang=en_US",
