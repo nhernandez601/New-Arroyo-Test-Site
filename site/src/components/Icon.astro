@@ -1,0 +1,11 @@
+---
+// Inline SVG icon from the Lucide icon set (one consistent outline style).
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { name, size } = Astro.props;
+const dir = require.resolve("lucide-static/package.json").replace(/package\.json$/, "icons/");
+let svg = fs.readFileSync(dir + name + ".svg", "utf8").replace(/<!--[\s\S]*?-->/g, "").trim();
+svg = svg.replace(/class="[^"]*"/, "").replace("<svg", `<svg class="i" aria-hidden="true" focusable="false"${size ? ` style="width:${size}px;height:${size}px"` : ""}`);
+---
+<Fragment set:html={svg} />

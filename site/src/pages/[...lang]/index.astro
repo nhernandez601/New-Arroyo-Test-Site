@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import LocationCard from "../../components/LocationCard.astro";
+import PostCard from "../../components/PostCard.astro";
+import Video from "../../components/Video.astro";
+import { langPaths } from "../../lib/paths.js";
+import { T, u, asset } from "../../data/i18n.js";
+import { services, locations, events, LINKS, PHONE_NEW } from "../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = T[lang];
+const L = (en, es) => (lang === "es" ? es : en);
+const featured = services.filter((s) => s.featured);
+---
+<Base lang={lang} path="" description={L("Arroyo Vista Family Health Center: medical, dental, vision, and behavioral health care for the whole family at four clinics and a mobile clinic in Northeast Los Angeles.", "Arroyo Vista Family Health Center: atención médica, dental, de la vista y de salud mental para toda la familia en cuatro clínicas y una clínica móvil en el noreste de Los Ángeles.")}>
+  <section class="hero"><div class="wrap">
+    <div>
+      <div class="welcome"><Icon name="heart" /> ¡Bienvenidos! Welcome</div>
+      <div class="eyebrow">{L("The Community's Healthcare Connection, Since 1981", "Su conexión con la salud en la comunidad, desde 1981")}</div>
+      <h1>{L("Everyone is welcome at Arroyo Vista!", "¡Todos son bienvenidos en Arroyo Vista!")}</h1>
+      <p class="lead">{L("Medical, dental, vision, and behavioral health care for the whole family, at four clinics and a mobile clinic in Northeast Los Angeles.", "Atención médica, dental, de la vista y de salud mental para toda la familia, en cuatro clínicas y una clínica móvil en el noreste de Los Ángeles.")}</p>
+      <div class="ctas"><a class="btn btn-primary" href={LINKS.portal}><Icon name="monitor-smartphone" />{t.portal}</a></div>
+      <p class="newpt">{t.newPt} <a href={`tel:${PHONE_NEW.tel}`}>{PHONE_NEW.label}</a></p>
+      <p class="note"><Icon name="languages" /><span>{L(<><b>Hablamos español.</b> Care is available regardless of ability to pay.</>, <><b>We speak English.</b> Ofrecemos atención sin importar su capacidad de pago.</>)}</span></p>
+    </div>
+    <div class="hero-img">
+      <img src={asset("hero.webp")} alt={L("An Arroyo Vista clinician talks with a smiling pregnant patient in an exam room", "Una profesional de Arroyo Vista conversa con una paciente embarazada sonriente en un consultorio")} />
+      <div class="badge-float"><span class="ic"><Icon name="shield-check" /></span><span><b>{L("Joint Commission accredited", "Acreditados por The Joint Commission")}</b>{L("Nonprofit community health center", "Centro de salud comunitario sin fines de lucro")}</span></div>
+    </div>
+  </div></section>
+
+  <section class="quick"><div class="wrap"><div class="grid">
+    <a class="qa" href={LINKS.portal}><span class="ic"><Icon name="monitor-smartphone" /></span>{L("Patient portal", "Portal del paciente")}</a>
+    <a class="qa" href={u(lang, "locations/")}><span class="ic"><Icon name="map-pin" /></span>{L("Find a clinic", "Buscar una clínica")}</a>
+    <a class="qa" href={u(lang, "services/")}><span class="ic"><Icon name="stethoscope" /></span>{L("Our services", "Nuestros servicios")}</a>
+    <a class="qa" href={u(lang, "patient-resources/payment-options/")}><span class="ic"><Icon name="credit-card" /></span>{L("Pay a bill", "Pagar una factura")}</a>
+    <a class="qa" href={u(lang, "patient-resources/records-request/")}><span class="ic"><Icon name="file-text" /></span>{L("Request records", "Pedir expedientes")}</a>
+    <a class="qa" href={u(lang, "patient-resources/forms/")}><span class="ic"><Icon name="clipboard-list" /></span>{L("Patient forms", "Formularios")}</a>
+  </div></div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Our services", "Nuestros servicios")}</div><h2>{L("Care for every stage of life", "Atención para cada etapa de la vida")}</h2><p>{t.servicesVary}</p></div><a class="link" href={u(lang, "services/")}>{L("View all 11 services", "Ver los 11 servicios")} <Icon name="arrow-right" /></a></div>
+    <div class="svc-grid three">{featured.map((s) => <ServiceCard lang={lang} s={s} />)}</div>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href={u(lang, "services/")}>{L("View more services", "Ver más servicios")} <Icon name="arrow-right" /></a></p>
+  </div></section>
+
+  <section class="section tint video-sec"><div class="wrap">
+    <div>
+      <div class="eyebrow">{L("Get to know us", "Conózcanos")}</div>
+      <h2>{L("Made for the community, by the community", "Hecho para la comunidad, por la comunidad")}</h2>
+      <p style="color:var(--muted);margin-top:12px">{L("Many of our doctors, nurses, and staff come from Northeast Los Angeles, and many of us are Arroyo Vista patients too. Watch to learn more about our clinics.", "Muchos de nuestros médicos, enfermeras y personal son del noreste de Los Ángeles, y muchos también somos pacientes de Arroyo Vista. Vea el video para conocer más sobre nuestras clínicas.")}</p>
+      <p style="margin-top:18px"><a class="link" href={u(lang, "about/")}>{L("About Arroyo Vista", "Sobre Arroyo Vista")} <Icon name="arrow-right" /></a></p>
+    </div>
+    <Video id={LINKS.video} label={L("Play video about Arroyo Vista Family Health Center", "Reproducir video sobre Arroyo Vista Family Health Center")} />
+  </div></section>
+
+  <section class="trust"><div class="wrap"><div class="grid">
+    <div class="t"><span class="ic"><Icon name="award" /></span><div><b>Joint Commission</b><span>{L("Accredited for quality and safety", "Acreditados en calidad y seguridad")}</span></div></div>
+    <div class="t"><span class="ic"><Icon name="hand-heart" /></span><div><b>{L("Nonprofit", "Sin fines de lucro")}</b><span>{L("Community health center", "Centro de salud comunitario")}</span></div></div>
+    <div class="t"><span class="ic"><Icon name="calendar" /></span><div><b>{L("Since 1981", "Desde 1981")}</b><span>{L("Serving Northeast LA", "Sirviendo al noreste de LA")}</span></div></div>
+    <div class="t"><span class="ic"><Icon name="languages" /></span><div><b>{L("Bilingual care", "Atención bilingüe")}</b><span>English y español</span></div></div>
+  </div></div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Locations", "Clínicas")}</div><h2>{L("Four clinics and a mobile clinic", "Cuatro clínicas y una clínica móvil")}</h2><p>{L("Tap an address for driving or transit directions.", "Toque una dirección para ver indicaciones en auto o transporte público.")}<span class="swipe"> {L("Swipe to see all five.", "Deslice para ver las cinco.")}</span></p></div><a class="link" href={u(lang, "locations/")}>{L("Hours, maps & directions", "Horarios, mapas e indicaciones")} <Icon name="arrow-right" /></a></div>
+    <div class="loc-grid">{locations.map((l) => <LocationCard lang={lang} loc={l} compact />)}</div>
+    <div class="emerg"><Icon name="phone" />{t.emergency}</div>
+  </div></section>
+
+  <section class="section events"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{t.events}</div><h2>{L("What's happening at Arroyo Vista", "Qué está pasando en Arroyo Vista")}</h2><p>{L("Free classes, health clinics, and news for our community. Tap a flyer to see it full size.", "Clases gratuitas, clínicas de salud y noticias para nuestra comunidad. Toque un volante para verlo en tamaño completo.")}<span class="swipe"> {L("Swipe for more.", "Deslice para ver más.")}</span></p></div><a class="link" href={u(lang, "get-involved/#events")}>{L("All events", "Todos los eventos")} <Icon name="arrow-right" /></a></div>
+    <div class="post-grid">{events.slice(0, 3).map((e) => <PostCard lang={lang} e={e} />)}</div>
+  </div></section>
+
+  <section class="section"><div class="wrap split">
+    <div class="mission" id="mission">
+      <div class="eyebrow">{L("Our mission", "Nuestra misión")}</div>
+      <blockquote>{L("“To meet the current and future health needs of greater Northeast Los Angeles by providing high quality, comprehensive, and affordable health care services in a compassionate and financially responsible manner.”", "“Satisfacer las necesidades de salud actuales y futuras del noreste de Los Ángeles, brindando servicios de salud integrales, asequibles y de alta calidad, de manera compasiva y financieramente responsable.”")}</blockquote>
+      <a class="link" href={u(lang, "about/")}>{L("Learn about us", "Conózcanos")} <Icon name="arrow-right" /></a>
+    </div>
+    <div class="involve">
+      <img src={asset("community.webp")} alt={L("A grandmother and a smiling young girl at an Arroyo Vista community event", "Una abuela y una niña sonriente en un evento comunitario de Arroyo Vista")} loading="lazy" />
+      <div class="body">
+        <div class="eyebrow" style="color:var(--clay)">{L("Get involved", "Participe")}</div>
+        <h2 style="font-size:28px">{L("Be part of a healthier community", "Sea parte de una comunidad más sana")}</h2>
+        <ul><li><Icon name="heart" />{L("Annual Health Fairs", "Ferias de salud anuales")}</li><li><Icon name="heart" />{L("Food & Toy Drives", "Colectas de comida y juguetes")}</li><li><Icon name="heart" />{L("Flu Shot Clinics", "Clínicas de vacunación contra la gripe")}</li></ul>
+        <a class="link" style="color:var(--clay)" href={u(lang, "get-involved/")}>{L("Volunteer with us", "Sea voluntario")} <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><div class="donate">
+    <div><h2>{L("Every gift makes a difference", "Cada donación hace la diferencia")}</h2><p>{L("Your donation helps neighbors get checkups, glasses, and the care they need, regardless of ability to pay.", "Su donación ayuda a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago.")}</p></div>
+    <a class="btn btn-white" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a>
+  </div></div></section>
+</Base>

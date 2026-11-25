@@ -1,0 +1,34 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, T } from "../../../data/i18n.js";
+import { formGroups, LINKS } from "../../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = T[lang];
+const L = (a, b) => (lang === "es" ? b : a);
+const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }, { label: L("Patient forms", "Formularios"), href: u(lang, "patient-resources/forms/") }];
+---
+<Base lang={lang} path="patient-resources/forms/" active="resources" title={L("Patient Forms", "Formularios para Pacientes")} description={L("Download new patient and visit forms before your appointment at Arroyo Vista.", "Descargue los formularios para pacientes nuevos y para su consulta en Arroyo Vista.")}>
+  <PageHero lang={lang} title={L("Patient forms", "Formularios para pacientes")} crumbs={crumbs}
+    intro={L("Save time at your visit. Print the forms, fill them out by hand, and bring them to your appointment. Most forms can also be filled out on your computer: download the form, type your answers, save it, then print it.", "Ahorre tiempo en su consulta. Imprima los formularios, llénelos a mano y tráigalos a su cita. La mayoría también se pueden llenar en la computadora: descargue el formulario, escriba sus respuestas, guárdelo e imprímalo.")}>
+    <p class="newpt">{L("Questions? Call", "¿Preguntas? Llame al")} <a href="tel:+13239872000">(323) 987-2000</a></p>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap">
+    <div class="forms-grid">
+      {formGroups.map((g) => (
+        <div class="card"><h2>{g.title[lang]}</h2><ul>
+          {g.items.map((f) => (
+            <li><span>{f[lang]}{f.todo && <span class="todo" style="margin-left:6px">{L("CHECK LINK", "REVISAR ENLACE")}</span>}</span>
+              <span class="pdfs">
+                <a href={LINKS.forms + f.pdf} target="_blank" rel="noopener"><Icon name="download" size={14} />{f.pdfEs ? "English" : t.pdf}</a>
+                {f.pdfEs && <a href={LINKS.forms + f.pdfEs} target="_blank" rel="noopener" lang="es"><Icon name="download" size={14} />Español</a>}
+              </span></li>
+          ))}
+        </ul></div>
+      ))}
+    </div>
+  </div></section>
+</Base>

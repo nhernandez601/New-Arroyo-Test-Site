@@ -1,0 +1,37 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import ServiceCard from "../../../components/ServiceCard.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { T, u } from "../../../data/i18n.js";
+import { services, PHONE_NEW } from "../../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = T[lang];
+const L = (en, es) => (lang === "es" ? es : en);
+---
+<Base lang={lang} path="services/" active="services" title={L("Our Services", "Nuestros Servicios")} description={L("Medical, dental, optometry, behavioral health, imaging, and pharmacy services for all ages at Arroyo Vista Family Health Center.", "Servicios médicos, dentales, de optometría, salud mental, imágenes y farmacia para todas las edades en Arroyo Vista Family Health Center.")}>
+  <PageHero lang={lang} title={L("Our services", "Nuestros servicios")} crumbs={[{ label: L("Services", "Servicios"), href: u(lang, "services/") }]}
+    intro={L("We offer medical, dental, optometry, behavioral health, imaging, and pharmacy services for all ages: babies, children, teens, adults, and seniors. Many services are free, including health education, flu vaccine clinics, children's immunizations, and our annual health fairs.", "Ofrecemos servicios médicos, dentales, de optometría, salud mental, imágenes y farmacia para todas las edades: bebés, niños, adolescentes, adultos y adultos mayores. Muchos servicios son gratuitos, como la educación sobre la salud, las clínicas de vacunación contra la gripe, las vacunas para niños y nuestras ferias de salud anuales.")}>
+    <div class="ctas"><a class="btn btn-primary" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" />{L("New patients: (323) 254-5221 ext. 9022", "Pacientes nuevos: (323) 254-5221 ext. 9022")}</a></div>
+  </PageHero>
+  <section class="section" style="padding-top:40px"><div class="wrap">
+    <div class="svc-grid">{services.map((s) => <ServiceCard lang={lang} s={s} />)}</div>
+    <div class="callout" style="margin-top:28px"><Icon name="info" />{t.servicesVary}</div>
+  </div></section>
+  <section class="section tint"><div class="wrap two-col">
+    <div>
+      <div class="eyebrow">{L("Prevention first", "La prevención primero")}</div>
+      <h2>{L("We believe in preventive care", "Creemos en la atención preventiva")}</h2>
+      <ul class="checks one">
+        <li><Icon name="check" />{L("Everyone should have a complete physical exam every year.", "Todas las personas deben tener un examen físico completo cada año.")}</li>
+        <li><Icon name="check" />{L("Moms-to-be should get prenatal care from the first trimester through postpartum.", "Las futuras mamás deben recibir cuidado prenatal desde el primer trimestre hasta después del parto.")}</li>
+        <li><Icon name="check" />{L("Every child should get vaccines on time.", "Todos los niños deben recibir sus vacunas a tiempo.")}</li>
+        <li><Icon name="check" />{L("Every woman should have access to a mammogram when needed.", "Todas las mujeres deben tener acceso a una mamografía cuando la necesiten.")}</li>
+        <li><Icon name="check" />{L("Children, teens, seniors, and people with chronic illness or special needs should get a flu vaccine every year.", "Niños, adolescentes, adultos mayores y personas con enfermedades crónicas o necesidades especiales deben vacunarse contra la gripe cada año.")}</li>
+      </ul>
+    </div>
+    <div class="card"><h2>{L("Ready to become a patient?", "¿Listo para hacerse paciente?")}</h2><p>{L("New patients can request an appointment by phone. Current patients can use the Patient Portal.", "Los pacientes nuevos pueden pedir una cita por teléfono. Los pacientes actuales pueden usar el Portal del Paciente.")}</p><p style="margin-top:14px"><a class="btn btn-primary" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" />{PHONE_NEW.label}</a></p></div>
+  </div></section>
+</Base>

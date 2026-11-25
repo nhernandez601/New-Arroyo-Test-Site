@@ -32,3 +32,14 @@
 - Event posts: "View flyer" and "Ver en español" now open the actual flyer images.
 - Added a no-index tag so search engines don't list the sample.
 - Published a copy (page + images only, no notes or forms) to the public repository `nhernandez601/arroyo-sample` for GitHub Pages: https://nhernandez601.github.io/arroyo-sample/
+
+## 2026-11-25 — Full sample site (26 pages × English + Spanish) + Squarespace build guide
+- Built a multi-page sample site in `site/` (Astro, used only to make the preview; the real site stays on Squarespace).
+- Pages: Home, Services hub + 11 service pages, Locations, Patient Resources hub + Patient Portal, Forms, Records Request, Payment Options, FAQ, Notice of Privacy Practices, Patient Rights, Privacy Policy, About, The Joint Commission, Get Involved. Every page has a Spanish version at `/es/…`.
+- Cascade (mega) menus modeled on the Sutter Health example; phone menu drawer; footer with logo + Privacy Policy and Patient Rights links on every page.
+- Homepage shows 6 featured services with a "View more services" button; YouTube video (oT9PYEF3o1o) loads only when played.
+- Clinic addresses open a menu: Driving directions or Transit directions in Google Maps.
+- Careers → ADP; Donate → toucan-dog-ytjp.squarespace.com/donate. Patient Portal is still a placeholder.
+- Legal Spanish (Notice of Privacy Practices, Privacy Policy) reused from the official Spanish pages; Spanish FAQ and Portal FAQ reused from old Spanish pages with outdated phone numbers corrected to (323) 254-5221; Patient Rights rebuilt as text from the PDF and translated (needs review).
+- Added `docs/squarespace-build-guide.md` and the `squarespace/` folder: custom.css, mega-menu.html, mobile-bar.html, directions-code-block.html, url-mappings.txt (61 redirects). Mega menu + phone bar tested against a copy of the live Squarespace homepage markup.
+- Checks: 52 pages built, no broken internal links or images, no horizontal scrolling at 320–1440px.

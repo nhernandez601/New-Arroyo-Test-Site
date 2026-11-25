@@ -1,0 +1,47 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import ServiceCard from "../../../components/ServiceCard.astro";
+import { T, u } from "../../../data/i18n.js";
+import { services, locations, PHONE_NEW } from "../../../data/site.js";
+export function getStaticPaths() {
+  return services.flatMap((s) => [
+    { params: { lang: undefined, slug: s.slug }, props: { lang: "en", s } },
+    { params: { lang: "es", slug: s.slug }, props: { lang: "es", s } },
+  ]);
+}
+const { lang, s } = Astro.props;
+const t = T[lang];
+const L = (en, es) => (lang === "es" ? es : en);
+const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+const clinics = locations.filter((l) => !l.mobile);
+---
+<Base lang={lang} path={`services/${s.slug}/`} active="services" title={s.name[lang]} description={s.short[lang]}>
+  <PageHero lang={lang} title={s.name[lang]} intro={s.intro[lang]} img={`services/${s.img}`}
+    crumbs={[{ label: L("Services", "Servicios"), href: u(lang, "services/") }, { label: s.name[lang], href: u(lang, `services/${s.slug}/`) }]}>
+    <div class="ctas"><a class="btn btn-primary" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" />{L("Call to make an appointment", "Llame para hacer una cita")}</a></div>
+  </PageHero>
+  <section class="section" style="padding-top:32px"><div class="wrap two-col">
+    <div>
+      <h2>{t.whatWeOffer}</h2>
+      <ul class="checks">{s.offers[lang].map((o) => <li><Icon name="check" />{o}</li>)}</ul>
+      {s.note && <div class="callout"><Icon name="info" />{s.note[lang]}</div>}
+      {s.crisis && <div class="callout red"><Icon name="phone" /><span>{t.crisis} <a href="https://dmh.lacounty.gov/" target="_blank" rel="noopener" style="text-decoration:underline">dmh.lacounty.gov</a></span></div>}
+    </div>
+    <aside class="sticky">
+      <div class="card tint"><h2>{t.whoFor}</h2><p>{s.who[lang]}</p></div>
+      <div class="card"><h2>{t.howBook}</h2><p>{t.bookText}</p>
+        {s.phoneNote && <p style="margin-top:10px;font-weight:600">{s.phoneNote[lang]}</p>}
+        <p style="margin-top:12px"><a class="tel" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" size={17} /><span><small>{L("New patients", "Pacientes nuevos")}</small>{PHONE_NEW.label}</span></a></p>
+      </div>
+      <div class="card"><h2>{t.where}</h2><p>{t.whereText}</p>
+        <ul class="hours" style="margin-top:10px">{clinics.map((c) => <li><Icon name="map-pin" size={16} /><a href={u(lang, `locations/#${c.id}`)} style="text-decoration:underline">{c.name}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <div class="sec-head"><div><h2>{L("Other services", "Otros servicios")}</h2></div><a class="link" href={u(lang, "services/")}>{L("All services", "Todos los servicios")} <Icon name="arrow-right" /></a></div>
+    <div class="svc-grid three">{others.map((o) => <ServiceCard lang={lang} s={o} />)}</div>
+  </div></section>
+</Base>

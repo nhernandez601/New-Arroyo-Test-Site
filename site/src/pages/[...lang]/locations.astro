@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
+import LocationCard from "../../components/LocationCard.astro";
+import { langPaths } from "../../lib/paths.js";
+import { T, u } from "../../data/i18n.js";
+import { locations, LINKS } from "../../data/site.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = T[lang];
+const L = (en, es) => (lang === "es" ? es : en);
+---
+<Base lang={lang} path="locations/" active="locations" title={L("Locations & Hours", "Clínicas y Horarios")} description={L("Addresses, phone numbers, hours, and directions for Arroyo Vista's four clinics and mobile clinic in Northeast Los Angeles.", "Direcciones, teléfonos, horarios e indicaciones de las cuatro clínicas y la clínica móvil de Arroyo Vista en el noreste de Los Ángeles.")}>
+  <PageHero lang={lang} title={L("Locations & hours", "Clínicas y horarios")} crumbs={[{ label: L("Locations", "Clínicas"), href: u(lang, "locations/") }]}
+    intro={L("We have four health centers and a mobile medical clinic. Call any location to make an appointment. Current patients can also schedule through the Patient Portal.", "Tenemos cuatro centros de salud y una clínica médica móvil. Llame a cualquier clínica para hacer una cita. Los pacientes actuales también pueden programar citas en el Portal del Paciente.")}>
+    <div class="emerg"><Icon name="phone" />{t.emergency}</div>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap">
+    <div class="callout" style="margin:0 0 24px"><Icon name="map-pin" />{L("Tap any address to choose driving or transit directions in Google Maps.", "Toque cualquier dirección para elegir indicaciones en auto o transporte público en Google Maps.")}</div>
+    <div class="loc-grid full">{locations.map((l) => <LocationCard lang={lang} loc={l} />)}</div>
+    <div class="card tint" style="margin-top:24px">
+      <h2>{L("Nurse advice line", "Línea de consejos de enfermería")}</h2>
+      <p>{L("Patients can call to speak with a licensed professional for medical advice during and after our hours of operation.", "Los pacientes pueden llamar para hablar con un profesional con licencia y recibir consejos médicos durante y después de nuestro horario de atención.")} <span class="todo">{L("PHONE NUMBER NEEDED", "FALTA NÚMERO DE TELÉFONO")}</span></p>
+      <p style="margin-top:8px">{L("Services vary by location. Please call to confirm and schedule. If someone is having a medical emergency, call 911 or go to the nearest emergency room.", "Los servicios varían según la clínica. Llame para confirmar y hacer su cita. Si alguien tiene una emergencia médica, llame al 911 o vaya a la sala de emergencias más cercana.")}</p>
+    </div>
+    <div class="map"><iframe src={LINKS.mapEmbed} title={L("Map of Arroyo Vista locations", "Mapa de las clínicas de Arroyo Vista")} loading="lazy"></iframe></div>
+    <p style="margin-top:14px"><a class="link" href="https://www.metro.net/" target="_blank" rel="noopener"><Icon name="bus" />{L("Plan a trip with LA Metro", "Planee su viaje con LA Metro")}</a></p>
+  </div></section>
+</Base>

@@ -1,0 +1,85 @@
+<!-- =====================================================================
+     ARROYO VISTA – "Cascade" mega menu for Squarespace 7.1
+     Where: Settings → Developer Tools → Code Injection → HEADER box. Paste ALL of this.
+     How it works: it reads your normal navigation FOLDERS (Services, Locations, ...)
+     and shows them as a wide panel: links on the left, a feature card on the right.
+     Phones keep Squarespace's normal mobile menu.
+     TO EDIT THE FEATURE CARDS: change the text in FEATURES below. The key (e.g. "services")
+     must match the folder's title in lowercase, letters only.
+     TEST ON THE STAGING SITE FIRST.
+     ===================================================================== -->
+<style>
+@media (min-width:1024px){
+  .header-nav-item--folder .header-nav-folder-content{display:none!important}
+  .av-mega{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 24px 40px rgba(11,46,79,.18);min-height:320px;z-index:999;border-top:3px solid #0068B5}
+  .av-mega[hidden]{display:none}
+  .av-left{padding:40px 48px 44px 6vw}
+  .av-title{display:inline-flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:#0B2E4F;margin-bottom:20px;text-decoration:none}
+  .av-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+  .av-links a{font-weight:700;font-size:18px;color:#0B2E4F;text-decoration:none}
+  .av-links a:hover,.av-title:hover{color:#0068B5;text-decoration:underline}
+  .av-right{background:#E3F0FA;position:relative;padding:40px 6vw 44px 56px}
+  .av-close{position:absolute;top:20px;right:6vw;display:flex;gap:10px;align-items:center;background:none;border:0;font:inherit;font-size:15px;color:#0B2E4F;cursor:pointer}
+  .av-close span{width:28px;height:28px;border:2px solid #0B2E4F;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;font-weight:700}
+  .av-feature{max-width:470px;margin-top:18px}
+  .av-ftop{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+  .av-ftop img{width:180px;height:120px;object-fit:cover;border-radius:6px 52px 6px 6px;background:#fff;flex:none}
+  .av-kicker{font-size:16px;color:#14212E}
+  .av-ftitle{font-size:24px;font-weight:800;color:#0B2E4F;line-height:1.15;margin-top:4px}
+  .av-feature p{font-size:17px;color:#14212E;margin:0 0 16px}
+  .av-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#0B2E4F;color:#fff!important;font-weight:700;text-decoration:none}
+  .header-nav-item--folder.av-open > .header-nav-folder-title{color:#0068B5}
+}
+</style>
+<script>
+(function () {
+  // ---- EDIT HERE: feature card for each folder (English / Spanish) ----
+  var FEATURES = {
+    services:  { img: "", kicker: ["New patients","Pacientes nuevos"], title: ["Care for the whole family","Atención para toda la familia"], text: ["Medical, dental, vision, and behavioral health care. Call (323) 254-5221 ext. 9022 to become a patient.","Atención médica, dental, de la vista y de salud mental. Llame al (323) 254-5221 ext. 9022 para hacerse paciente."], button: ["View all services","Ver todos los servicios"], href: "/our-services" },
+    locations: { img: "", kicker: ["Four clinics + mobile clinic","Cuatro clínicas + clínica móvil"], title: ["Find a clinic near you","Encuentre una clínica cerca de usted"], text: ["Highland Park is open Saturdays, 8am–5pm. In case of an emergency call 911.","Highland Park abre los sábados de 8am a 5pm. En caso de emergencia, llame al 911."], button: ["See all locations","Ver todas las clínicas"], href: "/locations" },
+    patientresources: { img: "", kicker: ["Patient portal","Portal del paciente"], title: ["Your health, 24/7","Su salud, 24/7"], text: ["Message your care team, request appointments, see lab results, and pay bills from your phone.","Envíe mensajes a su equipo de atención, solicite citas, vea resultados y pague facturas desde su teléfono."], button: ["Learn about the portal","Conozca el portal"], href: "/patient-portal" },
+    about:     { img: "", kicker: ["Quality you can trust","Calidad en la que puede confiar"], title: ["Joint Commission accredited","Acreditados por The Joint Commission"], text: ["Accredited by The Joint Commission since 1994 and certified as a Primary Care Medical Home.","Acreditados por The Joint Commission desde 1994 y certificados como Hogar Médico de Atención Primaria."], button: ["Learn more","Más información"], href: "/the-joint-commission" },
+    getinvolved: { img: "", kicker: ["Support your community","Apoye a su comunidad"], title: ["Every gift makes a difference","Cada donación hace la diferencia"], text: ["Help neighbors get checkups, glasses, and the care they need, regardless of ability to pay.","Ayude a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago."], button: ["Donate","Donar"], href: "/donate" }
+  };
+  // Paste image addresses into img: "" above (right-click an image on your site → Copy image address).
+  // ----------------------------------------------------------------------
+  function ready(fn){ document.readyState !== "loading" ? fn() : document.addEventListener("DOMContentLoaded", fn); }
+  ready(function () {
+    if (!window.matchMedia("(min-width:1024px)").matches) return;
+    var header = document.querySelector("#header, header.header"); if (!header) return;
+    var es = /^es/.test(document.documentElement.lang || "") || /^\/es(\/|$)/.test(location.pathname);
+    var pick = function (pair) { return es ? pair[1] : pair[0]; };
+    var prefix = es ? "/es" : "";
+    var folders = header.querySelectorAll(".header-display-desktop .header-nav-item--folder");
+    if (!folders.length) folders = header.querySelectorAll(".header-nav-item--folder");
+    var panels = [];
+    function closeAll(){ panels.forEach(function(p){ p.panel.hidden = true; p.folder.classList.remove("av-open"); p.title.setAttribute("aria-expanded","false"); }); }
+    folders.forEach(function (folder, i) {
+      var title = folder.querySelector(".header-nav-folder-title"); if (!title) return;
+      var name = title.textContent.trim();
+      var key = name.toLowerCase().replace(/[^a-z]/g, "");
+      var f = FEATURES[key] || null;
+      var links = folder.querySelectorAll(".header-nav-folder-content a");
+      var panel = document.createElement("div"); panel.className = "av-mega"; panel.hidden = true; panel.id = "av-mega-" + i;
+      var html = '<div class="av-left"><a class="av-title" href="' + (links[0] ? links[0].getAttribute("href") : "#") + '">' + name + ' &rsaquo;</a><ul class="av-links">';
+      links.forEach(function (a) { html += '<li><a href="' + a.getAttribute("href") + '"' + (a.target ? ' target="_blank" rel="noopener"' : "") + '>' + a.textContent.trim() + '</a></li>'; });
+      html += '</ul></div><div class="av-right"><button class="av-close" type="button">' + (es ? "Cerrar" : "Close") + ' <span aria-hidden="true">✕</span></button>';
+      if (f) {
+        html += '<div class="av-feature"><div class="av-ftop">' + (f.img ? '<img src="' + f.img + '" alt="">' : "") + '<div><div class="av-kicker">' + pick(f.kicker) + '</div><div class="av-ftitle">' + pick(f.title) + '</div></div></div><p>' + pick(f.text) + '</p><a class="av-btn" href="' + (/^https?:/.test(f.href) ? f.href : prefix + f.href) + '">' + pick(f.button) + '</a></div>';
+      }
+      html += "</div>";
+      panel.innerHTML = html; header.appendChild(panel);
+      title.setAttribute("aria-expanded", "false"); title.setAttribute("aria-controls", panel.id);
+      var item = { folder: folder, title: title, panel: panel }; panels.push(item);
+      title.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var open = !panel.hidden; closeAll();
+        if (!open) { panel.hidden = false; folder.classList.add("av-open"); title.setAttribute("aria-expanded","true"); }
+      });
+      panel.querySelector(".av-close").addEventListener("click", closeAll);
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".av-mega")) closeAll(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  });
+})();
+</script>

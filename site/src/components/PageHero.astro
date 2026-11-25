@@ -1,0 +1,15 @@
+---
+// Page banner: breadcrumb, title, short intro, optional photo.
+import { T, u, asset } from "../data/i18n.js";
+const { lang = "en", title, intro, img, crumbs = [] } = Astro.props;
+const t = T[lang];
+---
+<section class:list={["page-hero", { "has-img": img }]}><div class="wrap">
+  <div class="ph-text">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={u(lang, "")}>{t.home}</a>{crumbs.map((c) => <><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>)}</nav>
+    <h1>{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    <slot />
+  </div>
+  {img && <div class="ph-img"><img src={asset(img)} alt="" /></div>}
+</div></section>

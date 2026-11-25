@@ -1,0 +1,17 @@
+---
+// Clicking the address opens a small menu: driving or transit directions in Google Maps.
+import Icon from "./Icon.astro";
+import { T } from "../data/i18n.js";
+const { lang = "en", street, city } = Astro.props;
+const t = T[lang];
+const dest = encodeURIComponent(`${street}, ${city}`);
+const base = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+---
+<details class="addr">
+  <summary aria-label={`${street}, ${city}. ${t.directions}`}><Icon name="map-pin" size={18} /><span><span class="addr-l1">{street}</span><span class="addr-l2">{city}</span></span><span class="addr-cta">{t.directions}<Icon name="chevron-down" size={14} /></span></summary>
+  <div class="addr-menu" role="group" aria-label={t.directions}>
+    <a href={`${base}&travelmode=driving`} target="_blank" rel="noopener"><Icon name="car" />{t.byCar}</a>
+    <a href={`${base}&travelmode=transit`} target="_blank" rel="noopener"><Icon name="bus" />{t.byTransit}</a>
+    <small>{t.openMaps}</small>
+  </div>
+</details>

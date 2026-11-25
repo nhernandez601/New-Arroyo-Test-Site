@@ -1,0 +1,35 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import PageHero from "../../../components/PageHero.astro";
+import { langPaths } from "../../../lib/paths.js";
+import { u, asset } from "../../../data/i18n.js";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const L = (a, b) => (lang === "es" ? b : a);
+---
+<Base lang={lang} path="about/joint-commission/" active="about" title="The Joint Commission" description={L("Arroyo Vista is accredited by The Joint Commission and certified as a Primary Care Medical Home.", "Arroyo Vista está acreditada por The Joint Commission y certificada como Hogar Médico de Atención Primaria.")}>
+  <PageHero lang={lang} title="The Joint Commission" crumbs={[{ label: L("About", "Nosotros"), href: u(lang, "about/") }, { label: "The Joint Commission", href: u(lang, "about/joint-commission/") }]}
+    intro={L("Joint Commission accreditation means Arroyo Vista meets or exceeds strict standards for patient care and safety.", "La acreditación de The Joint Commission significa que Arroyo Vista cumple o supera estrictos estándares de atención y seguridad del paciente.")}>
+    <div class="badges"><img src={asset("tjc-logo.webp")} alt="The Joint Commission" /><img src={asset("pcmh.webp")} alt={L("Primary Care Medical Home certification", "Certificación de Hogar Médico de Atención Primaria")} /></div>
+  </PageHero>
+  <section class="section" style="padding-top:24px"><div class="wrap two-col">
+    <div class="prose">
+      <p>{L("The Joint Commission (TJC) is the nation's largest accreditor across the full range of care, accrediting nearly 15,000 health care organizations in the United States. Arroyo Vista has volunteered for and earned TJC accreditation and re-accreditation since 1994, and we keep working to improve.", "The Joint Commission (TJC) es la organización acreditadora más grande del país en toda la gama de servicios de salud, y acredita a casi 15,000 organizaciones de salud en los Estados Unidos. Arroyo Vista ha obtenido voluntariamente la acreditación y reacreditación de TJC desde 1994, y seguimos trabajando para mejorar.")}</p>
+      <h2>{L("Primary Care Medical Home", "Hogar Médico de Atención Primaria")}</h2>
+      <p>{L("Arroyo Vista is also TJC certified as a Primary Care Medical Home (PCMH). This means our care is centered on you: high-quality, coordinated primary care, good access, and a strong relationship between you and your health care team.", "Arroyo Vista también está certificada por TJC como Hogar Médico de Atención Primaria (PCMH). Esto significa que nuestra atención se centra en usted: atención primaria coordinada y de alta calidad, buen acceso y una relación sólida entre usted y su equipo de salud.")}</p>
+      <h2>{L("We appreciate your feedback", "Valoramos su opinión")}</h2>
+      <p>{L("If you have a concern about safety or the quality of care at Arroyo Vista, please speak with any department manager or call our Community Relations Department at (323) 987-2000 ext. 2007. You may also contact The Joint Commission directly, without any retaliation from Arroyo Vista.", "Si tiene una inquietud sobre la seguridad o la calidad de la atención en Arroyo Vista, hable con cualquier gerente de departamento o llame a nuestro Departamento de Relaciones con la Comunidad al (323) 987-2000 ext. 2007. También puede comunicarse directamente con The Joint Commission, sin ninguna represalia por parte de Arroyo Vista.")}</p>
+    </div>
+    <aside class="sticky"><div class="card tint">
+      <h2>{L("Contact The Joint Commission", "Comuníquese con The Joint Commission")}</h2>
+      <ul class="hours" style="gap:10px;margin-top:8px">
+        <li><Icon name="phone" size={16} /><a href="tel:+16307925800" style="text-decoration:underline">(630) 792-5800</a></li>
+        <li><Icon name="clock" size={16} />{L("Monday–Friday, 8:30am–5pm PT", "Lunes a viernes, 8:30am–5pm (hora del Pacífico)")}</li>
+        <li><Icon name="globe" size={16} /><a href="https://www.jointcommission.org/resources/patient-safety-topics/report-a-patient-safety-concern-or-complaint/" target="_blank" rel="noopener" style="text-decoration:underline">{L("Report a concern online", "Reportar una inquietud en línea")}</a></li>
+        <li><Icon name="printer" size={16} />{L("Fax: (630) 792-5636", "Fax: (630) 792-5636")}</li>
+        <li><Icon name="mail" size={16} /><span>Office of Quality and Patient Safety, The Joint Commission, One Renaissance Blvd., Oakbrook Terrace, IL 60181</span></li>
+      </ul>
+    </div></aside>
+  </div></section>
+</Base>
