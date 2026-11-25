@@ -4,7 +4,10 @@
      How it works: it reads your normal navigation FOLDERS (Services, Locations, ...)
      and shows them as a wide panel: links on the left, a feature card on the right.
      Phones keep Squarespace's normal mobile menu.
-     TO EDIT THE FEATURE CARDS: change the text in FEATURES below. The key (e.g. "services")
+     TO CHANGE A MENU PICTURE (no code needed): edit the hidden page "Menu Pictures" (URL /menu-pictures).
+     It holds one Image block per menu. Each image's ALT TEXT must be "menu: <folder title>",
+     e.g. "menu: services", "menu: patient resources". Replace the image there and save. Done.
+     TO EDIT THE FEATURE CARD WORDS: change the text in FEATURES below. The key (e.g. "services")
      must match the folder's title in lowercase, letters only.
      TEST ON THE STAGING SITE FIRST.
      ===================================================================== -->
@@ -42,7 +45,8 @@
     about:     { img: "", kicker: ["Quality you can trust","Calidad en la que puede confiar"], title: ["Joint Commission accredited","Acreditados por The Joint Commission"], text: ["Accredited by The Joint Commission since 1994 and certified as a Primary Care Medical Home.","Acreditados por The Joint Commission desde 1994 y certificados como Hogar Médico de Atención Primaria."], button: ["Learn more","Más información"], href: "/the-joint-commission" },
     getinvolved: { img: "", kicker: ["Support your community","Apoye a su comunidad"], title: ["Every gift makes a difference","Cada donación hace la diferencia"], text: ["Help neighbors get checkups, glasses, and the care they need, regardless of ability to pay.","Ayude a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago."], button: ["Donate","Donar"], href: "/donate" }
   };
-  // Paste image addresses into img: "" above (right-click an image on your site → Copy image address).
+  // Pictures come from the hidden page below (see instructions at the top). img: "" can stay empty.
+  var PICTURES_PAGE = "/menu-pictures";
   // ----------------------------------------------------------------------
   function ready(fn){ document.readyState !== "loading" ? fn() : document.addEventListener("DOMContentLoaded", fn); }
   ready(function () {
@@ -66,7 +70,7 @@
       links.forEach(function (a) { html += '<li><a href="' + a.getAttribute("href") + '"' + (a.target ? ' target="_blank" rel="noopener"' : "") + '>' + a.textContent.trim() + '</a></li>'; });
       html += '</ul></div><div class="av-right"><button class="av-close" type="button">' + (es ? "Cerrar" : "Close") + ' <span aria-hidden="true">✕</span></button>';
       if (f) {
-        html += '<div class="av-feature"><div class="av-ftop">' + (f.img ? '<img src="' + f.img + '" alt="">' : "") + '<div><div class="av-kicker">' + pick(f.kicker) + '</div><div class="av-ftitle">' + pick(f.title) + '</div></div></div><p>' + pick(f.text) + '</p><a class="av-btn" href="' + (/^https?:/.test(f.href) ? f.href : prefix + f.href) + '">' + pick(f.button) + '</a></div>';
+        html += '<div class="av-feature"><div class="av-ftop"><img class="av-fimg" data-key="' + key + '" alt=""' + (f.img ? ' src="' + f.img + '"' : ' hidden') + '><div><div class="av-kicker">' + pick(f.kicker) + '</div><div class="av-ftitle">' + pick(f.title) + '</div></div></div><p>' + pick(f.text) + '</p><a class="av-btn" href="' + (/^https?:/.test(f.href) ? f.href : prefix + f.href) + '">' + pick(f.button) + '</a></div>';
       }
       html += "</div>";
       panel.innerHTML = html; header.appendChild(panel);
@@ -79,6 +83,20 @@
       });
       panel.querySelector(".av-close").addEventListener("click", closeAll);
     });
+    // Load menu pictures from the hidden "Menu Pictures" page (images found by their alt text "menu: ...")
+    if (window.fetch && window.DOMParser) {
+      fetch(PICTURES_PAGE, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        doc.querySelectorAll("img[alt]").forEach(function (img) {
+          var m = (img.getAttribute("alt") || "").match(/^\s*menu\s*:\s*(.+)$/i); if (!m) return;
+          var k = m[1].toLowerCase().replace(/[^a-z]/g, "");
+          var src = img.getAttribute("data-src") || img.getAttribute("data-image") || img.getAttribute("src"); if (!src) return;
+          if (/squarespace-cdn\.com/.test(src)) src = src.split("?")[0] + "?format=750w";
+          document.querySelectorAll('.av-fimg[data-key="' + k + '"]').forEach(function (el) { el.src = src; el.hidden = false; });
+        });
+      }).catch(function () {});
+    }
     document.addEventListener("click", function (e) { if (!e.target.closest(".av-mega")) closeAll(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
   });

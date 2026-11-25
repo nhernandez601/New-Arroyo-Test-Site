@@ -8,13 +8,11 @@ import Video from "../../components/Video.astro";
 import { langPaths } from "../../lib/paths.js";
 import { T, u, asset } from "../../data/i18n.js";
 import { services, locations, events, LINKS, PHONE_NEW, PHONE_MAIN } from "../../data/site.js";
-import { faqHome } from "../../data/faq.js";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = T[lang];
 const L = (en, es) => (lang === "es" ? es : en);
 const featured = services.filter((s) => s.featured);
-const common = faqHome(lang);
 ---
 <Base lang={lang} path="" description={L("Arroyo Vista Family Health Center: medical, dental, vision, and behavioral health care for the whole family at four clinics and a mobile clinic in Northeast Los Angeles.", "Arroyo Vista Family Health Center: atención médica, dental, de la vista y de salud mental para toda la familia en cuatro clínicas y una clínica móvil en el noreste de Los Ángeles.")}>
   <section class="hero"><div class="wrap">
@@ -33,7 +31,7 @@ const common = faqHome(lang);
   </div></section>
 
 
-  <section class="section"><div class="wrap">
+  <section class="section white"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">{L("Our services", "Nuestros servicios")}</div><h2>{L("Care for every stage of life", "Atención para cada etapa de la vida")}</h2><p>{t.servicesVary}</p></div><a class="link" href={u(lang, "services/")}>{L("View all 11 services", "Ver los 11 servicios")} <Icon name="arrow-right" /></a></div>
     <div class="svc-grid three">{featured.map((s) => <ServiceCard lang={lang} s={s} />)}</div>
     <p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href={u(lang, "services/")}>{L("View more services", "Ver más servicios")} <Icon name="arrow-right" /></a></p>
@@ -50,15 +48,6 @@ const common = faqHome(lang);
     <p class="care-note">{L("After hours, call any of our clinics. Our answering service will take a message or, if needed, connect you to the on-call physician.", "Fuera del horario de atención, llame a cualquiera de nuestras clínicas. Nuestro servicio de contestación tomará un mensaje o, si es necesario, le comunicará con el médico de guardia.")}</p>
   </div></section>
 
-  <section class="section tint video-sec"><div class="wrap">
-    <div>
-      <div class="eyebrow">{L("Get to know us", "Conózcanos")}</div>
-      <h2>{L("Made for the community, by the community", "Hecho para la comunidad, por la comunidad")}</h2>
-      <p style="color:var(--muted);margin-top:12px">{L("Many of our doctors, nurses, and staff come from Northeast Los Angeles, and many of us are Arroyo Vista patients too. Watch to learn more about our clinics.", "Muchos de nuestros médicos, enfermeras y personal son del noreste de Los Ángeles, y muchos también somos pacientes de Arroyo Vista. Vea el video para conocer más sobre nuestras clínicas.")}</p>
-      <p style="margin-top:18px"><a class="link" href={u(lang, "about/")}>{L("About Arroyo Vista", "Sobre Arroyo Vista")} <Icon name="arrow-right" /></a></p>
-    </div>
-    <Video id={LINKS.video} label={L("Play video about Arroyo Vista Family Health Center", "Reproducir video sobre Arroyo Vista Family Health Center")} />
-  </div></section>
 
   <section class="trust"><div class="wrap"><div class="grid">
     <div class="t"><span class="ic"><Icon name="award" /></span><div><b>Joint Commission</b><span>{L("Accredited for quality and safety", "Acreditados en calidad y seguridad")}</span></div></div>
@@ -67,7 +56,7 @@ const common = faqHome(lang);
     <div class="t"><span class="ic"><Icon name="languages" /></span><div><b>{L("Bilingual care", "Atención bilingüe")}</b><span>English y español</span></div></div>
   </div></div></section>
 
-  <section class="section"><div class="wrap">
+  <section class="section white"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">{L("Locations", "Clínicas")}</div><h2>{L("Four clinics and a mobile clinic", "Cuatro clínicas y una clínica móvil")}</h2><p>{L("Tap an address for driving or transit directions.", "Toque una dirección para ver indicaciones en auto o transporte público.")}<span class="swipe"> {L("Swipe to see all five.", "Deslice para ver las cinco.")}</span></p></div><a class="link" href={u(lang, "locations/")}>{L("Hours, maps & directions", "Horarios, mapas e indicaciones")} <Icon name="arrow-right" /></a></div>
     <div class="loc-grid">{locations.map((l) => <LocationCard lang={lang} loc={l} compact />)}</div>
     <div class="emerg"><Icon name="phone" />{t.emergency}</div>
@@ -78,22 +67,14 @@ const common = faqHome(lang);
     <div class="post-grid">{events.slice(0, 3).map((e) => <PostCard lang={lang} e={e} />)}</div>
   </div></section>
 
-  <section class="section home-faq"><div class="wrap two-col">
+  <section class="section tint video-sec"><div class="wrap">
     <div>
-      <div class="sec-head" style="margin-bottom:20px"><div><div class="eyebrow">{L("FAQ", "Preguntas frecuentes")}</div><h2>{L("Common questions", "Preguntas comunes")}</h2></div></div>
-      <div class="faq">{common.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
-      <p style="margin-top:20px"><a class="btn btn-outline" href={u(lang, "faq/")}>{L("See all questions", "Ver todas las preguntas")} <Icon name="arrow-right" /></a></p>
+      <div class="eyebrow">{L("Get to know us", "Conózcanos")}</div>
+      <h2>{L("Made for the community, by the community", "Hecho para la comunidad, por la comunidad")}</h2>
+      <p style="color:var(--muted);margin-top:12px">{L("Many of our doctors, nurses, and staff come from Northeast Los Angeles, and many of us are Arroyo Vista patients too. Watch to learn more about our clinics.", "Muchos de nuestros médicos, enfermeras y personal son del noreste de Los Ángeles, y muchos también somos pacientes de Arroyo Vista. Vea el video para conocer más sobre nuestras clínicas.")}</p>
+      <p style="margin-top:18px"><a class="link" href={u(lang, "about/")}>{L("About Arroyo Vista", "Sobre Arroyo Vista")} <Icon name="arrow-right" /></a></p>
     </div>
-    <div class="card tint sticky">
-      <h2>{L("Didn't find your answer?", "¿No encontró su respuesta?")}</h2>
-      <p>{L("Our bilingual staff is happy to help.", "Nuestro personal bilingüe con gusto le ayuda.")}</p>
-      <p style="margin-top:12px"><a class="tel" href="tel:+13232545221"><Icon name="phone" size={17} /><span><small>{L("Call us", "Llámenos")}</small>(323) 254-5221</span></a></p>
-      <ul class="hours" style="margin-top:14px;gap:8px">
-        <li><Icon name="credit-card" size={16} /><a href={u(lang, "faq/#cost")} style="text-decoration:underline">{L("Paying for care & insurance", "Pagos y seguros")}</a></li>
-        <li><Icon name="calendar-check" size={16} /><a href={u(lang, "faq/#appointments")} style="text-decoration:underline">{L("Appointments & visits", "Citas y consultas")}</a></li>
-        <li><Icon name="monitor-smartphone" size={16} /><a href={u(lang, "faq/#portal")} style="text-decoration:underline">{L("Patient Portal help", "Ayuda con el Portal")}</a></li>
-      </ul>
-    </div>
+    <Video id={LINKS.video} label={L("Play video about Arroyo Vista Family Health Center", "Reproducir video sobre Arroyo Vista Family Health Center")} />
   </div></section>
 
   <section class="section"><div class="wrap split">
@@ -115,6 +96,6 @@ const common = faqHome(lang);
 
   <section><div class="wrap"><div class="donate">
     <div><h2>{L("Every gift makes a difference", "Cada donación hace la diferencia")}</h2><p>{L("Your donation helps neighbors get checkups, glasses, and the care they need, regardless of ability to pay.", "Su donación ayuda a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago.")}</p></div>
-    <a class="btn btn-white" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a>
+    <a class="btn btn-white" href={u(lang, "donate/")}><Icon name="heart" />{t.donate}</a>
   </div></div></section>
 </Base>

@@ -25,8 +25,6 @@ const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href
         <li><Icon name="check" />{L("Uninsured and underinsured patients can ask for a Good Faith Estimate of costs (No Surprises Act)", "Los pacientes sin seguro o con seguro limitado pueden pedir un Cálculo de Buena Fe de los costos (Ley Sin Sorpresas)")}</li>
         <li><Icon name="check" />{L("We accept cash, credit cards, checks, and money orders", "Aceptamos efectivo, tarjetas de crédito, cheques y giros postales")}</li>
       </ul>
-      <h2 style="margin-top:40px">{L("Health plans we accept", "Seguros que aceptamos")}</h2>
-      <div class="plans" style="margin-top:16px">{plans.map((p) => <div class="card"><h2 style="font-size:18px">{p.title[lang]}</h2><ul>{p.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
       <h2 style="margin-top:40px">{L("Other programs for those who qualify", "Otros programas para quienes califiquen")}</h2>
       <ul class="checks"><li><Icon name="check" />Every Woman Counts (EWC)</li><li><Icon name="check" />{L("Children's Presumptive Eligibility (CPE)", "Elegibilidad Presunta para Niños (CPE)")}</li><li><Icon name="check" />{L("Family PACT (family planning)", "Family PACT (planificación familiar)")}</li><li><Icon name="check" />{L("Presumptive Eligibility", "Elegibilidad Presunta")}</li></ul>
     </div>
@@ -36,6 +34,10 @@ const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href
       </ul></div>
       <div class="card"><h2>{L("Questions about cost?", "¿Preguntas sobre costos?")}</h2><p>{L("Call", "Llame al")} <a class="tel" style="display:inline-flex" href="tel:+13239872020">(323) 987-2020</a> <span class="todo">{L("CONFIRM NUMBER", "CONFIRMAR NÚMERO")}</span></p></div>
     </div>
+  </div></section>
+  <section class="section white" id="health-plans"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">{L("Insurance", "Seguros")}</div><h2>{L("Health plans we accept", "Seguros que aceptamos")}</h2><p>{L("Don't see your plan? Call us. We can also help you enroll in Medi-Cal, Covered California, or Medicare Advantage.", "¿No ve su plan? Llámenos. También podemos ayudarle a inscribirse en Medi-Cal, Covered California o Medicare Advantage.")}</p></div></div>
+    <div class="plans">{plans.map((p) => <div class="card"><h2 style="font-size:18px">{p.title[lang]}</h2><ul>{p.items.map((i) => <li>{i}</li>)}</ul></div>)}</div>
   </div></section>
   <section class="section tint" style="padding:32px 0"><div class="wrap"><p style="font-size:13.5px;color:var(--muted)">{L("“Covered California,” “California Health Benefit Exchange,” and the Covered California logo are registered trademarks of Covered California. This website is owned and maintained by Arroyo Vista Family Health Center, which is solely responsible for its content. It is not maintained by or affiliated with Covered California.", "“Covered California”, “California Health Benefit Exchange” y el logotipo de Covered California son marcas registradas de Covered California. Este sitio web es propiedad de Arroyo Vista Family Health Center, que es la única responsable de su contenido. No es administrado por Covered California ni está afiliado a ella.")}</p></div></section>
 </Base>

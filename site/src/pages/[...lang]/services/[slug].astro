@@ -4,7 +4,7 @@ import Icon from "../../../components/Icon.astro";
 import PageHero from "../../../components/PageHero.astro";
 import ServiceCard from "../../../components/ServiceCard.astro";
 import { T, u } from "../../../data/i18n.js";
-import { services, locations, PHONE_NEW } from "../../../data/site.js";
+import { services, clinicsFor, PHONE_NEW } from "../../../data/site.js";
 export function getStaticPaths() {
   return services.flatMap((s) => [
     { params: { lang: undefined, slug: s.slug }, props: { lang: "en", s } },
@@ -15,7 +15,7 @@ const { lang, s } = Astro.props;
 const t = T[lang];
 const L = (en, es) => (lang === "es" ? es : en);
 const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
-const clinics = locations.filter((l) => !l.mobile);
+const clinics = clinicsFor(s.slug);
 ---
 <Base lang={lang} path={`services/${s.slug}/`} active="services" title={s.name[lang]} description={s.short[lang]}>
   <PageHero lang={lang} title={s.name[lang]} intro={s.intro[lang]} img={`services/${s.img}`}
@@ -35,8 +35,10 @@ const clinics = locations.filter((l) => !l.mobile);
         {s.phoneNote && <p style="margin-top:10px;font-weight:600">{s.phoneNote[lang]}</p>}
         <p style="margin-top:12px"><a class="tel" href={`tel:${PHONE_NEW.tel}`}><Icon name="phone" size={17} /><span><small>{L("New patients", "Pacientes nuevos")}</small>{PHONE_NEW.label}</span></a></p>
       </div>
-      <div class="card"><h2>{t.where}</h2><p>{t.whereText}</p>
-        <ul class="hours" style="margin-top:10px">{clinics.map((c) => <li><Icon name="map-pin" size={16} /><a href={u(lang, `locations/#${c.id}`)} style="text-decoration:underline">{c.name}</a></li>)}</ul>
+      <div class="card"><h2>{t.where}</h2>
+        <p>{clinics.length === 1 ? L("Offered at this clinic:", "Disponible en esta clínica:") : L(`Offered at these ${clinics.length} clinics:`, `Disponible en estas ${clinics.length} clínicas:`)}</p>
+        <ul class="hours" style="margin-top:10px;gap:8px">{clinics.map((c) => <li><Icon name="map-pin" size={16} /><a href={u(lang, `locations/#${c.id}`)} style="text-decoration:underline">{c.name}</a></li>)}</ul>
+        <p style="margin-top:10px;font-size:15px;color:var(--muted)">{L("Please call to confirm and schedule.", "Llame para confirmar y hacer su cita.")}</p>
       </div>
     </div>
   </div></section>

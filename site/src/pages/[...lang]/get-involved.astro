@@ -14,7 +14,7 @@ const L = (a, b) => (lang === "es" ? b : a);
 <Base lang={lang} path="get-involved/" active="involved" title={L("Get Involved", "Participe")} description={L("Events, volunteer opportunities, and ways to support Arroyo Vista Family Health Center.", "Eventos, oportunidades de voluntariado y formas de apoyar a Arroyo Vista Family Health Center.")}>
   <PageHero lang={lang} title={L("Get involved", "Participe")} img="community.webp" crumbs={[{ label: L("Get Involved", "Participe"), href: u(lang, "get-involved/") }]}
     intro={L("We work hand in hand with local schools, churches, libraries, and community partners, offering free health screenings, preventive health workshops, flu clinics, immunizations, and health education.", "Trabajamos de la mano con escuelas, iglesias, bibliotecas y organizaciones de la comunidad, ofreciendo pruebas de salud gratuitas, talleres de prevención, clínicas de vacunación contra la gripe, vacunas y educación sobre la salud.")}>
-    <div class="ctas"><a class="btn btn-clay" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a><a class="btn btn-outline" href="#volunteer">{L("Volunteer", "Sea voluntario")}</a></div>
+    <div class="ctas"><a class="btn btn-clay" href={u(lang, "donate/")}><Icon name="heart" />{t.donate}</a><a class="btn btn-outline" href="#volunteer">{L("Volunteer", "Sea voluntario")}</a></div>
   </PageHero>
   <section class="section events" id="events"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">{t.events}</div><h2>{L("What's happening at Arroyo Vista", "Qué está pasando en Arroyo Vista")}</h2><p>{L("Tap a flyer to see it full size.", "Toque un volante para verlo en tamaño completo.")}<span class="swipe"> {L("Swipe for more.", "Deslice para ver más.")}</span></p></div></div>
@@ -36,6 +36,6 @@ const L = (a, b) => (lang === "es" ? b : a);
   </div></section>
   <section><div class="wrap"><div class="donate">
     <div><h2>{L("Every gift makes a difference", "Cada donación hace la diferencia")}</h2><p>{L("$50 helps a patient receive a wellness exam. $100 helps a patient get a pair of prescription glasses. $200 helps replace medical equipment.", "$50 ayudan a un paciente a recibir un examen de bienestar. $100 ayudan a un paciente a obtener anteojos con receta. $200 ayudan a reemplazar equipo médico.")}</p></div>
-    <a class="btn btn-white" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a>
+    <a class="btn btn-white" href={u(lang, "donate/")}><Icon name="heart" />{t.donate}</a>
   </div></div></section>
 </Base>

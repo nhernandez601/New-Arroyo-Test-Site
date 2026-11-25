@@ -7,7 +7,8 @@
 
 export const LINKS = {
   portal: "https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login", // Medfusion login
-  donate: "https://toucan-dog-ytjp.squarespace.com/donate",
+  donate: "https://toucan-dog-ytjp.squarespace.com/donate", // online donation form (used on our Donate page)
+  paypal: "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SUXDQET3354DJ", // current site's PayPal button
   careers:
     "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8e5211d3-9381-4cdc-9ef5-4f2fea8b4e9b&ccId=19000101_000001&type=MP&lang=en_US",
   video: "oT9PYEF3o1o",
@@ -60,6 +61,16 @@ export const locations = [
     hours: { en: ["Hours vary. Call Community Outreach for the schedule."], es: ["El horario varía. Llame a Alcance Comunitario para conocer el calendario."] },
   },
 ];
+
+// ---------------------------------------------------------------- Services offered at each clinic
+// Confirmed by Noe (2026-11-25). Use the service "slug" names from the list below.
+export const servicesAt = {
+  "highland-park": ["family-medicine", "pediatrics", "prenatal-care", "womens-health", "dental", "optometry", "behavioral-health", "podiatry", "imaging", "enhanced-care-management", "referrals-pharmacy"],
+  "lincoln-heights": ["family-medicine", "pediatrics", "womens-health", "dental", "optometry", "behavioral-health", "podiatry", "imaging", "enhanced-care-management", "referrals-pharmacy"],
+  "el-sereno-huntington": ["family-medicine", "dental", "behavioral-health", "enhanced-care-management", "imaging", "referrals-pharmacy"],
+  "el-sereno-valley": ["family-medicine"],
+};
+export const clinicsFor = (slug) => locations.filter((l) => (servicesAt[l.id] || []).includes(slug));
 
 // ---------------------------------------------------------------- Services
 export const services = [

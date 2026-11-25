@@ -67,3 +67,13 @@
 - Wrote `docs/site-review.md` (comparison with Sutter, Kaiser Permanente, AltaMed, One Medical + prioritized recommendations).
 - Network: created a personal cloud environment "Arroyo Vista website" for this project (approved by Noe) that also allows the comparison sites.
 - Highland Park photo upscaled from 410px to 4096px with Higgsfield (bytedance upscaler, 2 credits); website version cropped 16:10 at 1600px; full-size JPG saved for Squarespace in `squarespace/images/`. Network: allowed Higgsfield's file host (d8j0ntlcm91z4.cloudfront.net) in the "Arroyo Vista website" environment (approved by Noe).
+
+## 2026-11-25 — Round 6 (requested by Noe)
+- Home: removed the FAQ section; moved the YouTube video into that spot. Fixed the video play button being covered by the thumbnail.
+- Services by clinic (confirmed by Noe): each service page's "Where" card lists only the clinics that offer it; each clinic card on Locations shows "Services at this clinic". Table added to the Squarespace guide.
+- Payment Options: health plans moved to a full-width section with three equal, aligned cards.
+- About: replaced the optometry photo with a staff photo (2024 Taproot shoot, from the old Spanish site).
+- Less white space and more depth: tighter section spacing, light blue-gray page background with white cards and soft shadows, alternating white / blue / sand sections, warm gradient on page banners.
+- Get Involved menu: removed "Community programs" (it went to the same place as "Volunteer").
+- New Donate page (`/donate/`, English + Spanish): banner with Donate online, $50/$100/$200 impact cards, ways to give (online, mail, phone, volunteer), donor thank-you list. All Donate buttons now go to this page.
+- Squarespace: dropdown-menu pictures now come from a hidden "Menu Pictures" page (matched by alt text), so staff can change them without touching code; new guide section "Changing pictures".

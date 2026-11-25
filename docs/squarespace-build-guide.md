@@ -65,6 +65,26 @@ Secondary: outline, pill. Tertiary: text link.
 
 ---
 
+## 1b. Changing pictures (for staff, no code needed)
+Every picture on the site is a normal Squarespace image, so anyone with editor access can swap it:
+
+| Where the picture is | How to change it |
+|---|---|
+| Image in a section (page banners, About photo, CEO portrait, etc.) | Click the image → **Edit** (pencil) → **Replace** → upload → set the **focal point** (drag the dot onto faces) → **Save** |
+| Cards in a **List section** (services, locations, donate impact) | Click the section → **Edit content** → pick the item → click its image → **Replace** |
+| Event flyers | **Pages → Events** → open the event → **Thumbnail** → replace |
+| Section background photo | Section → **Edit section** → **Background** → **Image** → replace |
+| **Dropdown-menu pictures** | Open the hidden page **Menu Pictures** (`/menu-pictures`) → replace the image for that menu. Keep its **alt text** as `menu: services`, `menu: locations`, `menu: patient resources`, `menu: faq`, `menu: about`, `menu: get involved` |
+| Browser-tab icon | Design → Browser Icon |
+
+**Rules of thumb**
+- Use **JPG or PNG, 1,500–2,500px wide**. Squarespace resizes them automatically, and anything bigger slows the site.
+- Always fill in **alt text**: a short description of what's in the photo, e.g. "Nurse at the Highland Park clinic". It's required for accessibility.
+- **Don't put words inside images** (except flyers, which always need a text caption too). Put text in Text blocks so it can be translated and read aloud.
+- No pictures live inside the custom code. The code reads them from Squarespace pages, so changing a picture never requires editing code.
+
+**Set up the Menu Pictures page once:** Pages → **Not Linked** → + → Blank page → title "Menu Pictures", URL slug `menu-pictures`. Add one Image block per menu with the alt text above. Then Page Settings → **SEO** → turn on "Hide page from search results".
+
 ## 2. Navigation (menu structure)
 
 **Website → Pages.** Build the main navigation as **folders** (Squarespace's dropdown menus):
@@ -76,7 +96,7 @@ Secondary: outline, pill. Tertiary: text link.
 | Patient Resources | Patient Resources (`/patient-resources`), Patient Portal, Patient Forms, Medical Records Request, Payment Options, Patient Rights, Notice of Privacy Practices |
 | FAQ | FAQ (`/faq`), then **Links** to each topic: `/faq#cost`, `/faq#appointments`, `/faq#services`, `/faq#health`, `/faq#portal` |
 | About | About Us, The Joint Commission, Careers (**Link** → ADP URL below), Privacy Policy |
-| Get Involved | Get Involved, Events, Donate (**Link** → Donate URL below) |
+| Get Involved | Get Involved, Events, Volunteer (`/get-involved#volunteer`), Donate (`/donate`) |
 
 **Keep the current page URLs** (for example `/dental`, `/podiatry-care`, `/ecm`). That protects our Google rankings and means fewer redirects. When you create a page: page settings (gear icon) → **URL Slug**.
 
@@ -89,14 +109,14 @@ Secondary: outline, pill. Tertiary: text link.
 
 **Link targets:**
 - Careers: `https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8e5211d3-9381-4cdc-9ef5-4f2fea8b4e9b&ccId=19000101_000001&type=MP&lang=en_US`
-- Donate: `https://toucan-dog-ytjp.squarespace.com/donate`. On the live site this becomes our own `/donate` page.
+- Donate: our own `/donate` page (rebuilt). Its "Donate online" button goes to the donation form at `https://toucan-dog-ytjp.squarespace.com/donate` (on the live site, a Squarespace Donation block on that page).
 - Tick **Open in new window** for these two.
 
 ### Cascade (mega) menu
 1. Make sure the five folders above exist.
 2. **Settings → Developer Tools → Code Injection → Header**: paste everything from `squarespace/mega-menu.html`.
 3. Save, then open the site in a new tab and click "Services". The panel shows that folder's links on the left and a feature card on the right, like the sample.
-4. To change a feature card's picture, words, or button, edit the `FEATURES` list at the top of that file. Instructions are in the file.
+4. **Pictures** for the feature cards come from the hidden **Menu Pictures** page (see section 1b), so staff change them like any other image. Only the card **words** live in the code (the `FEATURES` list at the top of the file).
 
 **No-code fallback:** without the code, the folders still work as normal Squarespace dropdown menus.
 
@@ -133,12 +153,11 @@ General tips:
 |---|---|---|
 | 1 | Image + text section, image right (**no text or badge over the photo**) | Eyebrow "The Community's Healthcare Connection, Since 1981", H1 "Everyone is welcome at Arroyo Vista!", short intro, **Patient Portal** button, text "New patient? Call (323) 254-5221 ext. 9022" (link `tel:+13232545221,9022`), "Hablamos español…" |
 | 2 | **List section → Cards, 3 columns** | **Only 6 services**: Family Medicine, Pediatrics, Prenatal Care, Dental, Optometry, Behavioral Health (photo, title, one line, link). Below it a **"View more services"** button → `/our-services` |
-| 2b | **List section → Cards, 4 columns** | **Need care today?** Call your clinic · Walk-ins welcome · Phone & video visits · Emergency or crisis (911 / 988), plus the after-hours answering-service note (wording on the sample) |
-| 3 | Text + **Video block** | "Made for the community, by the community" text, then Video block with `https://www.youtube.com/watch?v=oT9PYEF3o1o` |
+| 3 | **List section → Cards, 4 columns** | **Need care today?** Call your clinic · Walk-ins welcome · Phone & video visits · Emergency or crisis (911 / 988), plus the after-hours answering-service note (wording on the sample) |
 | 4 | Section theme Darkest, 4 text columns | Trust strip: Joint Commission · Nonprofit · Since 1981 · Bilingual care |
 | 5 | **List section → Carousel** | Locations: photo, name, address, phone, hours |
 | 6 | **Summary block** (Events collection, Carousel layout, "Upcoming" only, show thumbnail + title + excerpt + date) | Events & announcements |
-| 7 | Two columns: **Accordion block** (left) + Text card (right) | **Common questions**: 6 FAQs (How soon can I schedule…, Walk-ins, No insurance, Bilingual doctors, Free physicals for kids, How to register for the portal), a "See all questions" button → `/faq`, and a "Didn't find your answer? Call (323) 254-5221" card |
+| 7 | Text + **Video block** | "Made for the community, by the community" text, then Video block with `https://www.youtube.com/watch?v=oT9PYEF3o1o` |  ← in the spot where the FAQ section used to be
 | 8 | Two columns: Quote block + Image/Text | Mission statement + Get Involved |
 | 9 | Section theme Accent | Donate banner with **Donate** button |
 
@@ -146,6 +165,23 @@ General tips:
 - Intro text + "New patients" phone button.
 - **List section → Cards, 4 columns** with all 11 services (photo + title + one line + link).
 - "Prevention first" checklist + "Ready to become a patient?" card.
+
+### Which services each clinic offers (confirmed by Noe, 2026-11-25)
+| Service | Highland Park | Lincoln Heights | El Sereno – Huntington | El Sereno – Valley Blvd. |
+|---|:-:|:-:|:-:|:-:|
+| Family Medicine | ✓ | ✓ | ✓ | ✓ |
+| Pediatrics | ✓ | ✓ | | |
+| Prenatal Care / OB-GYN | ✓ | | | |
+| Women's Health | ✓ | ✓ | | |
+| Dental | ✓ | ✓ | ✓ | |
+| Optometry | ✓ | ✓ | | |
+| Behavioral Health | ✓ | ✓ | ✓ | |
+| Podiatry | ✓ | ✓ | | |
+| Imaging | ✓ | ✓ | ✓ | |
+| Enhanced Care Management | ✓ | ✓ | ✓ | |
+| Referrals & Pharmacy | ✓ (on-site pharmacy) | ✓ referrals | ✓ referrals | |
+
+Use this table for the **Where** card on each service page and for the **Services at this clinic** list on each clinic card (Text block with links, or small Button blocks).
 
 ### Each service page (duplicate one, then change the text)
 **Pages → ⋯ → Duplicate**, so all 11 pages share the same layout:
@@ -179,7 +215,7 @@ One **Accordion block** with 4 items, one per category: New patients · Existing
 Three numbered steps (Text blocks), file links for the ROI and HIPAA forms, side cards for cost and HIM office contact.
 
 ### Payment Options (`/payment-options`)
-Checklist, three health-plan columns, other programs, "Free for our patients" card, Covered California disclaimer.
+Checklist, then a **full-width section** with the three health-plan cards side by side (List section → Cards, 3 columns, so they line up evenly), other programs, "Free for our patients" card, Covered California disclaimer.
 
 ### FAQ (`/faq`), its own menu section
 - Top: intro text and a row of **Button blocks** that jump to each topic: Paying for care & insurance · Appointments & visits · Doctors & services · Health tips · Patient Portal. To make a button jump: give each topic section an **anchor** (Section → ⋯ → Anchor link, e.g. `cost`) and set the button link to `#cost`.
@@ -193,6 +229,13 @@ Text pages. Copy the text from the sample site. Patient Rights is now **real tex
 
 ### About (`/about-us-1`) and The Joint Commission (`/the-joint-commission`)
 Mission quote, "Who we are", CEO message with a **round head-and-shoulders portrait** (Image block → Design → shape **circle**; the cropped photo is `site/public/assets/ceo.webp`), links to Joint Commission, Careers, Get Involved. (The "By the numbers" section has been removed.)
+
+### Donate (`/donate`, rebuilt)
+- **Banner section** (theme Accent / clay): headline "You can make a difference", intro, **Donate online** button (Squarespace **Donation block** or a button to the donation form), "Other ways to give" button (anchor `#other-ways`).
+- **List section → Cards, 3 columns:** $50 wellness exam · $100 prescription glasses · $200 medical equipment. Each card links to the donation form.
+- **Ways to give (4 cards):** Online · By mail (Attn: Accounting Department, 6000 North Figueroa Street, Los Angeles, CA 90042) · By phone (Special Projects; **confirm the number**) · Volunteer.
+- **Thank-you list** of donors (confirm current list).
+- Every Donate button on the site (header, menus, homepage banner, Get Involved) links to **this page**.
 
 ### Get Involved (`/get-involved`)
 Intro + Donate/Volunteer buttons, Summary block of all events, Volunteer card (call (323) 987-2007), Mobile Clinic card, Donate banner.
