@@ -30,17 +30,6 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
   <div class="sample">{t.sample}</div>
 
   <header class="site-header">
-    <!-- Top utility bar (like the example: small links on the right) -->
-    <div class="util"><div class="wrap">
-      <a href={LINKS.portal} target="_blank" rel="noopener">{t.portal}</a>
-      <a href={u(lang, "locations/")}>{t.findLocation}</a>
-      <a href={LINKS.donate} target="_blank" rel="noopener">{t.donate}</a>
-      <a href={LINKS.careers} target="_blank" rel="noopener">{t.careers}</a>
-      <a href={u(lang, "locations/")}>{t.contact}</a>
-      <a href={u(lang, "faq/")}>{lang === "es" ? "Preguntas frecuentes" : "FAQ"}</a>
-      <a class="lang-toggle" href={u(other, path)} hreflang={other} lang={other}><Icon name="globe" size={15} />{t.otherLabel}</a>
-    </div></div>
-
     <!-- Main bar: logo + cascade menus -->
     <div class="mainbar"><div class="wrap">
       <a class="logo" href={u(lang, "")}><img src={asset("logo.png")} alt="Arroyo Vista Family Health Center" width="674" height="175" /></a>
@@ -55,7 +44,11 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
           ))}
         </ul>
       </nav>
-      <a class="btn btn-primary hdr-portal" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{t.portal}</a>
+      <div class="hdr-actions">
+        <a class="hdr-lang" href={u(other, path)} hreflang={other} lang={other} aria-label={t.otherLabel} title={t.otherLabel}><Icon name="globe" size={17} />{other.toUpperCase()}</a>
+        <a class="hdr-donate" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" size={18} />{t.donate}</a>
+        <a class="btn btn-primary hdr-portal" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{t.portal}</a>
+      </div>
       <a class="lang-m" href={u(other, path)} hreflang={other} lang={other} aria-label={t.otherLabel}>{other.toUpperCase()}</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label={t.menu}><Icon name="menu" /></button>
     </div></div>
@@ -64,7 +57,7 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
     {menus.map((m) => (
       <div class="mega" id={`mega-${m.id}`} hidden>
         <div class="mega-left">
-          <a class="mega-title" href={m.href}>{m.label}<Icon name="chevron-right" /></a>
+          <a class="mega-title" href={m.href}>{m.title || m.label}<Icon name="chevron-right" /></a>
           <ul class="mega-links">
             {m.links.map((l) => <li><a href={l.href} {...tgt(l.href)}>{l.label}{ext(l.href) && <Icon name="external-link" size={15} />}</a></li>)}
           </ul>
@@ -89,15 +82,14 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
     <nav aria-label={L("Mobile", "Móvil")}>
       {menus.map((m) => (
         <details>
-          <summary>{m.label}<Icon name="chevron-down" /></summary>
-          <a class="drawer-hub" href={m.href}>{m.label} <Icon name="arrow-right" size={16} /></a>
+          <summary>{m.title || m.label}<Icon name="chevron-down" /></summary>
+          <a class="drawer-hub" href={m.href}>{m.title || m.label} <Icon name="arrow-right" size={16} /></a>
           {m.links.map((l) => <a href={l.href} {...tgt(l.href)}>{l.label}</a>)}
         </details>
       ))}
       <div class="drawer-util">
         <a class="btn btn-primary" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{t.portal}</a>
         <a class="btn btn-clay" href={LINKS.donate} target="_blank" rel="noopener"><Icon name="heart" />{t.donate}</a>
-        <a href={u(lang, "faq/")}><Icon name="circle-help" size={16} /> {lang === "es" ? "Preguntas frecuentes" : "FAQ"}</a>
         <a href={LINKS.careers} target="_blank" rel="noopener">{t.careers}</a>
         <a href={u(other, path)} lang={other}><Icon name="globe" size={16} /> {t.otherLabel}</a>
       </div>

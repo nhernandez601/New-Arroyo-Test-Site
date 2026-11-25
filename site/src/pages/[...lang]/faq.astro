@@ -12,7 +12,7 @@ const L = (a, b) => (lang === "es" ? b : a);
 const groups = faqGroups(lang);
 const total = groups.reduce((n, g) => n + g.items.length, 0);
 ---
-<Base lang={lang} path="faq/" active="resources" title={L("Frequently Asked Questions", "Preguntas Frecuentes")} description={L("Answers to common questions about cost, insurance, appointments, services, and the Patient Portal at Arroyo Vista.", "Respuestas a preguntas comunes sobre costos, seguros, citas, servicios y el Portal del Paciente en Arroyo Vista.")}>
+<Base lang={lang} path="faq/" active="faq" title={L("Frequently Asked Questions", "Preguntas Frecuentes")} description={L("Answers to common questions about cost, insurance, appointments, services, and the Patient Portal at Arroyo Vista.", "Respuestas a preguntas comunes sobre costos, seguros, citas, servicios y el Portal del Paciente en Arroyo Vista.")}>
   <PageHero lang={lang} title={L("Frequently asked questions", "Preguntas frecuentes")} crumbs={[{ label: L("FAQ", "Preguntas frecuentes"), href: u(lang, "faq/") }]}
     intro={L(`${total} answers about cost, insurance, appointments, our services, and the Patient Portal. We are a community health center, not a free clinic, but many services are low-cost or free.`, `${total} respuestas sobre costos, seguros, citas, nuestros servicios y el Portal del Paciente. Somos un centro de salud comunitario, no una clínica gratuita, pero muchos servicios son de bajo costo o gratis.`)}>
     <nav class="faq-topics" aria-label={L("FAQ topics", "Temas")}>

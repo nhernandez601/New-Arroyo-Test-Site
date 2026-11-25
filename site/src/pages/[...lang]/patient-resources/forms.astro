@@ -17,18 +17,26 @@ const crumbs = [{ label: L("Patient Resources", "Recursos para Pacientes"), href
     <p class="newpt">{L("Questions? Call", "¿Preguntas? Llame al")} <a href="tel:+13239872000">(323) 987-2000</a></p>
   </PageHero>
   <section class="section" style="padding-top:24px"><div class="wrap">
-    <div class="forms-grid">
-      {formGroups.map((g) => (
-        <div class="card"><h2>{g.title[lang]}</h2><ul>
-          {g.items.map((f) => (
-            <li><span>{f[lang]}{f.todo && <span class="todo" style="margin-left:6px">{L("CHECK LINK", "REVISAR ENLACE")}</span>}</span>
-              <span class="pdfs">
-                <a href={LINKS.forms + f.pdf} target="_blank" rel="noopener"><Icon name="download" size={14} />{f.pdfEs ? "English" : t.pdf}</a>
-                {f.pdfEs && <a href={LINKS.forms + f.pdfEs} target="_blank" rel="noopener" lang="es"><Icon name="download" size={14} />Español</a>}
-              </span></li>
-          ))}
-        </ul></div>
+    <div class="form-groups">
+      {formGroups.map((g, gi) => (
+        <details class="form-group">
+          <summary>
+            <span class="fg-ic"><Icon name={["user-plus", "users", "baby", "clipboard-list"][gi] || "folder"} /></span>
+            <span class="fg-title">{g.title[lang]}<small>{g.items.length} {g.items.length === 1 ? L("form", "formulario") : L("forms", "formularios")}</small></span>
+            <span class="fg-toggle"><Icon name="chevron-down" /></span>
+          </summary>
+          <ul>
+            {g.items.map((f) => (
+              <li><span>{f[lang]}{f.todo && <span class="todo" style="margin-left:6px">{L("CHECK LINK", "REVISAR ENLACE")}</span>}</span>
+                <span class="pdfs">
+                  <a href={LINKS.forms + f.pdf} target="_blank" rel="noopener"><Icon name="download" size={14} />{f.pdfEs ? "English" : t.pdf}</a>
+                  {f.pdfEs && <a href={LINKS.forms + f.pdfEs} target="_blank" rel="noopener" lang="es"><Icon name="download" size={14} />Español</a>}
+                </span></li>
+            ))}
+          </ul>
+        </details>
       ))}
     </div>
+    <p class="newpt" style="margin-top:18px">{L("Tap a category to see its forms. Forms open as PDF files.", "Toque una categoría para ver sus formularios. Los formularios se abren como archivos PDF.")}</p>
   </div></section>
 </Base>

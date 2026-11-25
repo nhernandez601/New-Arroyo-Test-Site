@@ -73,14 +73,17 @@ Secondary: outline, pill. Tertiary: text link.
 |---|---|
 | Services | Our Services (`/our-services`), Family Medicine, Pediatrics, Prenatal Care / OB-GYN, Women's Health, Dental, Optometry, Behavioral Health, Podiatry, Imaging, Enhanced Care Management, Referrals & Pharmacy |
 | Locations | Locations (`/locations`) |
-| Patient Resources | Patient Resources (`/patient-resources`), Patient Portal, Patient Forms, Medical Records Request, Payment Options, FAQ (`/faq`), Patient Rights, Notice of Privacy Practices |
+| Patient Resources | Patient Resources (`/patient-resources`), Patient Portal, Patient Forms, Medical Records Request, Payment Options, Patient Rights, Notice of Privacy Practices |
+| FAQ | FAQ (`/faq`), then **Links** to each topic: `/faq#cost`, `/faq#appointments`, `/faq#services`, `/faq#health`, `/faq#portal` |
 | About | About Us, The Joint Commission, Careers (**Link** → ADP URL below), Privacy Policy |
 | Get Involved | Get Involved, Events, Donate (**Link** → Donate URL below) |
 
 **Keep the current page URLs** (for example `/dental`, `/podiatry-care`, `/ecm`). That protects our Google rankings and means fewer redirects. When you create a page: page settings (gear icon) → **URL Slug**.
 
-**Header (Edit site header):**
+**Header (Edit site header):** everything sits in **one row next to the logo**. There's no separate top bar.
 - Layout: logo left, navigation right.
+- Elements: turn on **Button** (Patient Portal) and the **language picker** (Weglot). Add **Donate** as the last navigation item; `custom.css` styles it in the accent color.
+- Careers, Contact and Find a location live inside the menus (About and Locations), not in the header.
 - **Header button:** ON, text "Patient Portal", link = `https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login`, tick **Open in new window**.
 - Turn ON "Sticky / fixed header".
 
@@ -128,16 +131,15 @@ General tips:
 ### Home
 | # | Section (Squarespace type) | Content |
 |---|---|---|
-| 1 | Image + text section, image right | Eyebrow "The Community's Healthcare Connection, Since 1981", H1 "Everyone is welcome at Arroyo Vista!", short intro, **Patient Portal** button, text "New patient? Call (323) 254-5221 ext. 9022" (link `tel:+13232545221,9022`), "Hablamos español…" |
-| 2 | **List section → Simple List, 6 columns** | Quick actions: Patient portal, Find a clinic, Our services, Pay a bill, Request records, Patient forms. Use the icons in `site/public/assets/icons` (or any one icon set) |
-| 3 | **List section → Cards, 3 columns** | **Only 6 services**: Family Medicine, Pediatrics, Prenatal Care, Dental, Optometry, Behavioral Health (photo, title, one line, link). Below it a **"View more services"** button → `/our-services` |
-| 4 | Text + **Video block** | "Made for the community, by the community" text, then Video block with `https://www.youtube.com/watch?v=oT9PYEF3o1o` |
-| 5 | Section theme Darkest, 4 text columns | Trust strip: Joint Commission · Nonprofit · Since 1981 · Bilingual care |
-| 6 | **List section → Carousel** | Locations: photo, name, address, phone, hours |
-| 7 | **Summary block** (Events collection, Carousel layout, "Upcoming" only, show thumbnail + title + excerpt + date) | Events & announcements |
-| 8 | Two columns: **Accordion block** (left) + Text card (right) | **Common questions**: 6 FAQs (How soon can I schedule…, Walk-ins, No insurance, Bilingual doctors, Free physicals for kids, How to register for the portal), a "See all questions" button → `/faq`, and a "Didn't find your answer? Call (323) 254-5221" card |
-| 9 | Two columns: Quote block + Image/Text | Mission statement + Get Involved |
-| 10 | Section theme Accent | Donate banner with **Donate** button |
+| 1 | Image + text section, image right (**no text or badge over the photo**) | Eyebrow "The Community's Healthcare Connection, Since 1981", H1 "Everyone is welcome at Arroyo Vista!", short intro, **Patient Portal** button, text "New patient? Call (323) 254-5221 ext. 9022" (link `tel:+13232545221,9022`), "Hablamos español…" |
+| 2 | **List section → Cards, 3 columns** | **Only 6 services**: Family Medicine, Pediatrics, Prenatal Care, Dental, Optometry, Behavioral Health (photo, title, one line, link). Below it a **"View more services"** button → `/our-services` |
+| 3 | Text + **Video block** | "Made for the community, by the community" text, then Video block with `https://www.youtube.com/watch?v=oT9PYEF3o1o` |
+| 4 | Section theme Darkest, 4 text columns | Trust strip: Joint Commission · Nonprofit · Since 1981 · Bilingual care |
+| 5 | **List section → Carousel** | Locations: photo, name, address, phone, hours |
+| 6 | **Summary block** (Events collection, Carousel layout, "Upcoming" only, show thumbnail + title + excerpt + date) | Events & announcements |
+| 7 | Two columns: **Accordion block** (left) + Text card (right) | **Common questions**: 6 FAQs (How soon can I schedule…, Walk-ins, No insurance, Bilingual doctors, Free physicals for kids, How to register for the portal), a "See all questions" button → `/faq`, and a "Didn't find your answer? Call (323) 254-5221" card |
+| 8 | Two columns: Quote block + Image/Text | Mission statement + Get Involved |
+| 9 | Section theme Accent | Donate banner with **Donate** button |
 
 ### Our Services (`/our-services`)
 - Intro text + "New patients" phone button.
@@ -170,7 +172,7 @@ Paste `squarespace/directions-code-block.html` into a **Code block** for each cl
 Intro, **Log in to the Patient Portal** button (link `https://medfusion.net/arroyovistafamilyhealthfoundation-28235/portal/#/user/login`, open in new window), "With the portal you can" checklist, emergency warning, **Accordion block** with the 22 portal FAQs.
 
 ### Patient Forms (`/forms`)
-Four Text blocks (New patients · Existing patients · Pediatric · Physical packets). Each form name links to its PDF: **Link → File → upload**. The PDFs are already in `public/forms/` in this project.
+One **Accordion block** with 4 items, one per category: New patients · Existing patients · Pediatric patients · Complete physical packets. Each item opens to list its forms, and each form name links to its PDF (**Link → File → upload**). The PDFs are already in `public/forms/` in this project. Accordion setting: allow several items open at once; start all closed.
 
 ### Medical Records Request (`/records-request`)
 Three numbered steps (Text blocks), file links for the ROI and HIPAA forms, side cards for cost and HIM office contact.
@@ -178,7 +180,7 @@ Three numbered steps (Text blocks), file links for the ROI and HIPAA forms, side
 ### Payment Options (`/payment-options`)
 Checklist, three health-plan columns, other programs, "Free for our patients" card, Covered California disclaimer.
 
-### FAQ (`/faq`)
+### FAQ (`/faq`), its own menu section
 - Top: intro text and a row of **Button blocks** that jump to each topic: Paying for care & insurance · Appointments & visits · Doctors & services · Health tips · Patient Portal. To make a button jump: give each topic section an **anchor** (Section → ⋯ → Anchor link, e.g. `cost`) and set the button link to `#cost`.
 - One section per topic: a heading + an **Accordion block** with that topic's questions (47 in total: 25 general + 22 Patient Portal). The grouping is listed in `site/src/data/faq.js`.
 - Right side card: "Still have a question?" with click-to-call numbers and a Patient Portal button.
@@ -189,7 +191,7 @@ Checklist, three health-plan columns, other programs, "Free for our patients" ca
 Text pages. Copy the text from the sample site. Patient Rights is now **real text** instead of a picture, so screen readers can read it.
 
 ### About (`/about-us-1`) and The Joint Commission (`/the-joint-commission`)
-Mission quote, "Who we are", numbers (**confirm**), CEO message with photo, links to Joint Commission, Careers, Get Involved.
+Mission quote, "Who we are", CEO message with a **round head-and-shoulders portrait** (Image block → Design → shape **circle**; the cropped photo is `site/public/assets/ceo.webp`), links to Joint Commission, Careers, Get Involved. (The "By the numbers" section has been removed.)
 
 ### Get Involved (`/get-involved`)
 Intro + Donate/Volunteer buttons, Summary block of all events, Volunteer card (call (323) 987-2007), Mobile Clinic card, Donate banner.

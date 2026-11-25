@@ -35,3 +35,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 /* Respect "reduce motion" settings */
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Donate link in the header (make "Donate" the last navigation item) */
+.header-nav-item:last-child > a[href*="donate"]{color:#A8431C!important;font-weight:600}

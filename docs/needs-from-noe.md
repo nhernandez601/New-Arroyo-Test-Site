@@ -17,7 +17,7 @@ Tick items off as you answer them, or reply in chat and I'll update this file.
 - [ ] Holiday closures: do you want a place to post them?
 
 ## B. Claims to verify or drop
-- [ ] "18,000 patients" and "190 employees" (About page). Current numbers?
+- [x] ~~"18,000 patients" and "190 employees"~~: the "By the numbers" section was removed (Noe, 2026-11-25).
 - [ ] Women's Health: "Arroyo Vista is the only Digital..." mammography claim. Still accurate? Is ACR accreditation current?
 - [ ] Dental: "We serve more uninsured patients than any other Dental practice in our community." Is there a source?
 - [ ] FAQ: "$20 nominal charge" for self-pay; latest appointment 4:15pm; dental walk-ins at 8:30am and 1:30pm; "appointments usually available within one week."
