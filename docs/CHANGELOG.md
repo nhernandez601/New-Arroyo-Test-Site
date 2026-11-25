@@ -77,3 +77,8 @@
 - Get Involved menu: removed "Community programs" (it went to the same place as "Volunteer").
 - New Donate page (`/donate/`, English + Spanish): banner with Donate online, $50/$100/$200 impact cards, ways to give (online, mail, phone, volunteer), donor thank-you list. All Donate buttons now go to this page.
 - Squarespace: dropdown-menu pictures now come from a hidden "Menu Pictures" page (matched by alt text), so staff can change them without touching code; new guide section "Changing pictures".
+
+## 2026-11-25 — Lincoln Heights photo (requested by Noe)
+- Lincoln Heights now uses Noe's preferred photo (white building, blue sign, "2411" awning), from the current site's Locations page. Saved for Squarespace as `squarespace/images/lincoln-heights-exterior.jpg`.
+- Clinic photo cards changed from 16:10 to 4:3 so whole storefronts show (sign top to entrance); Highland Park re-cropped to 4:3 from its 4K version.
+- Fixed: in narrow homepage clinic cards the map-pin icon sat on its own line above the address.
