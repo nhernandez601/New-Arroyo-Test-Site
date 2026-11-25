@@ -10,6 +10,7 @@ const menus = nav(lang);
 const other = t.other;
 const fullTitle = title ? `${title} | Arroyo Vista Family Health Center` : "Arroyo Vista Family Health Center";
 const L = (en, es) => (lang === "es" ? es : en);
+const abs = (p) => new URL(p, Astro.site).href;
 const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
 ---
 <!doctype html>
@@ -20,14 +21,17 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
   <meta name="robots" content="noindex, nofollow" />
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
-  <link rel="alternate" hreflang="en" href={u("en", path)} />
-  <link rel="alternate" hreflang="es" href={u("es", path)} />
+  <link rel="alternate" hreflang="en" href={abs(u("en", path))} />
+  <link rel="alternate" hreflang="es" href={abs(u("es", path))} />
+  <link rel="alternate" hreflang="x-default" href={abs(u("en", path))} />
+  <link rel="icon" type="image/png" href={import.meta.env.BASE_URL.replace(/\/?$/, "/") + "favicon.png"} />
+  <link rel="apple-touch-icon" href={import.meta.env.BASE_URL.replace(/\/?$/, "/") + "apple-touch-icon.png"} />
   <link rel="preload" href={asset("inter.woff2")} as="font" type="font/woff2" crossorigin />
   <style is:inline set:html={`@font-face{font-family:Inter;src:url(${asset("inter.woff2")}) format("woff2");font-weight:100 900;font-display:swap}`}></style>
 </head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>
-  <div class="sample">{t.sample}</div>
+  <aside class="sample" aria-label={L("Sample site notice", "Aviso de sitio de muestra")}>{t.sample}</aside>
 
   <header class="site-header">
     <!-- Main bar: logo + cascade menus -->
@@ -104,6 +108,11 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
         <a class="flogo" href={u(lang, "")}><img src={asset("logo.png")} alt="Arroyo Vista Family Health Center" width="674" height="175" loading="lazy" /></a>
         <p>{t.footerAbout}</p>
         <p class="emerg-f"><Icon name="phone" size={16} /> {t.emergency}</p>
+        <div class="social">
+          <a href="https://www.facebook.com/arroyovistafhc" target="_blank" rel="noopener" aria-label="Facebook: @arroyovistafhc"><Icon name="facebook" size={20} /></a>
+          <a href="https://www.instagram.com/arroyovistafhc" target="_blank" rel="noopener" aria-label="Instagram: @arroyovistafhc"><Icon name="instagram" size={20} /></a>
+          <span>@arroyovistafhc</span>
+        </div>
       </div>
       <div><h2>{L("Patients", "Pacientes")}</h2><ul>
         <li><a href={LINKS.portal} target="_blank" rel="noopener">{t.portal}</a></li>

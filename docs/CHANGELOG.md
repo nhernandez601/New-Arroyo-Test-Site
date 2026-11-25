@@ -57,3 +57,13 @@
 - About: CEO photo cropped to a round head-and-shoulders portrait; removed the "By the numbers" section.
 - Patient Forms: each category (New patients, Existing patients, Pediatric patients, Complete physical packets) is an expandable panel showing the form count; opens to the download buttons.
 - Squarespace guide, mega-menu.html (FAQ feature card) and custom.css updated to match.
+
+## 2026-11-25 — Desktop menu, Highland Park photo, full site review
+- Desktop/laptop: the menu buttons stay in the header at every width above 900px (two rows between 901 and 1240px) and open their dropdowns; the collapsed Menu button is now only for phones and small tablets.
+- Added the Highland Park building photo and a sharper Lincoln Heights photo (both from the old Spanish Locations page); added the Spanish Telehealth and COVID-19 flyers.
+- New homepage section "Need care today?" (call your clinic, walk-ins, phone/video visits, emergency 911 / crisis 988, after-hours answering service).
+- Footer: Facebook and Instagram @arroyovistafhc (to confirm). Browser-tab icon added.
+- Fixes from Lighthouse and axe: absolute hreflang + x-default, descriptive link text, heading order, landmarks. Results: Lighthouse Accessibility 100, Best Practices 100, Performance 98–100; axe 0 violations on 64 page views.
+- Wrote `docs/site-review.md` (comparison with Sutter, Kaiser Permanente, AltaMed, One Medical + prioritized recommendations).
+- Network: created a personal cloud environment "Arroyo Vista website" for this project (approved by Noe) that also allows the comparison sites.
+- Highland Park photo upscaled from 410px to 4096px with Higgsfield (bytedance upscaler, 2 credits); website version cropped 16:10 at 1600px; full-size JPG saved for Squarespace in `squarespace/images/`. Network: allowed Higgsfield's file host (d8j0ntlcm91z4.cloudfront.net) in the "Arroyo Vista website" environment (approved by Noe).

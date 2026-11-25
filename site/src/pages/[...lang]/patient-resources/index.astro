@@ -21,6 +21,6 @@ const cards = [
   <PageHero lang={lang} title={L("Patient resources", "Recursos para pacientes")} img="resources.webp" crumbs={[{ label: L("Patient Resources", "Recursos para Pacientes"), href: u(lang, "patient-resources/") }]}
     intro={L("Everything you need before and after your visit, in one place.", "Todo lo que necesita antes y después de su consulta, en un solo lugar.")} />
   <section class="section" style="padding-top:24px"><div class="wrap">
-    <div class="link-cards">{cards.map(([ic, p, h, d]) => <a class="lcard" href={u(lang, p)}><span class="ic"><Icon name={ic} /></span><span><h3>{h}</h3><p>{d}</p></span></a>)}</div>
+    <div class="link-cards">{cards.map(([ic, p, h, d]) => <a class="lcard" href={u(lang, p)}><span class="ic"><Icon name={ic} /></span><span><h2>{h}</h2><p>{d}</p></span></a>)}</div>
   </div></section>
 </Base>

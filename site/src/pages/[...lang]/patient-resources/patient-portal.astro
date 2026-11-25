@@ -35,9 +35,9 @@ const items = faq(lang === "es" ? es : en);
       <h2 style="margin-top:44px">{L("Patient Portal questions", "Preguntas sobre el portal")}</h2>
       <div class="faq" style="margin-top:16px">{items.map((i) => <details><summary>{i.q}<Icon name="plus" /></summary><div class="ans prose" set:html={i.a} /></details>)}</div>
     </div>
-    <aside class="sticky">
+    <div class="sticky">
       <div class="card tint"><h2>{L("How to sign up", "Cómo inscribirse")}</h2><p>{L("Ask the receptionist at your clinic to add your email address to your file. You will get an email with your user ID and a link to the portal.", "Pida a la recepcionista de su clínica que agregue su correo electrónico a su expediente. Recibirá un correo con su nombre de usuario y un enlace al portal.")}</p></div>
       <div class="card"><h2>{L("Forgot your password?", "¿Olvidó su contraseña?")}</h2><p>{L("Go to the portal and choose “Forgot username or password.” For more help, call Medical Reception at (323) 254-5221 or email cliniccoordinators@arroyovista.org.", "Vaya al portal y elija “¿Olvidó su nombre de usuario o contraseña?”. Para más ayuda, llame a Recepción Médica al (323) 254-5221 o escriba a cliniccoordinators@arroyovista.org.")}</p></div>
-    </aside>
+    </div>
   </div></section>
 </Base>

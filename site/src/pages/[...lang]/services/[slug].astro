@@ -29,7 +29,7 @@ const clinics = locations.filter((l) => !l.mobile);
       {s.note && <div class="callout"><Icon name="info" />{s.note[lang]}</div>}
       {s.crisis && <div class="callout red"><Icon name="phone" /><span>{t.crisis} <a href="https://dmh.lacounty.gov/" target="_blank" rel="noopener" style="text-decoration:underline">dmh.lacounty.gov</a></span></div>}
     </div>
-    <aside class="sticky">
+    <div class="sticky">
       <div class="card tint"><h2>{t.whoFor}</h2><p>{s.who[lang]}</p></div>
       <div class="card"><h2>{t.howBook}</h2><p>{t.bookText}</p>
         {s.phoneNote && <p style="margin-top:10px;font-weight:600">{s.phoneNote[lang]}</p>}
@@ -38,7 +38,7 @@ const clinics = locations.filter((l) => !l.mobile);
       <div class="card"><h2>{t.where}</h2><p>{t.whereText}</p>
         <ul class="hours" style="margin-top:10px">{clinics.map((c) => <li><Icon name="map-pin" size={16} /><a href={u(lang, `locations/#${c.id}`)} style="text-decoration:underline">{c.name}</a></li>)}</ul>
       </div>
-    </aside>
+    </div>
   </div></section>
   <section class="section tint"><div class="wrap">
     <div class="sec-head"><div><h2>{L("Other services", "Otros servicios")}</h2></div><a class="link" href={u(lang, "services/")}>{L("All services", "Todos los servicios")} <Icon name="arrow-right" /></a></div>

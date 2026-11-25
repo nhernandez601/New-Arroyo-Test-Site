@@ -18,7 +18,7 @@ const L = (en, es) => (lang === "es" ? es : en);
   </PageHero>
   <section class="section" style="padding-top:24px"><div class="wrap">
     <div class="callout" style="margin:0 0 24px"><Icon name="map-pin" />{L("Tap any address to choose driving or transit directions in Google Maps.", "Toque cualquier dirección para elegir indicaciones en auto o transporte público en Google Maps.")}</div>
-    <div class="loc-grid full">{locations.map((l) => <LocationCard lang={lang} loc={l} />)}</div>
+    <div class="loc-grid full">{locations.map((l) => <LocationCard lang={lang} loc={l} level={2} />)}</div>
     <div class="card tint" style="margin-top:24px">
       <h2>{L("Nurse advice line", "Línea de consejos de enfermería")}</h2>
       <p>{L("Patients can call to speak with a licensed professional for medical advice during and after our hours of operation.", "Los pacientes pueden llamar para hablar con un profesional con licencia y recibir consejos médicos durante y después de nuestro horario de atención.")} <span class="todo">{L("PHONE NUMBER NEEDED", "FALTA NÚMERO DE TELÉFONO")}</span></p>

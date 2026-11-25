@@ -28,13 +28,13 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
         </section>
       ))}
     </div>
-    <aside class="sticky">
+    <div class="sticky">
       <div class="card tint"><h2>{L("Still have a question?", "¿Tiene otra pregunta?")}</h2><p>{L("Call us and our bilingual staff will help.", "Llámenos y nuestro personal bilingüe le ayudará.")}</p>
         <p style="margin-top:12px"><a class="tel" href="tel:+13232545221"><Icon name="phone" size={17} /><span><small>{L("Medical & Specialty", "Médico y especialidades")}</small>(323) 254-5221</span></a></p>
         <p style="margin-top:8px"><a class="tel" href="tel:+13232545221,9022"><Icon name="phone" size={17} /><span><small>{L("New patients", "Pacientes nuevos")}</small>(323) 254-5221 ext. 9022</span></a></p></div>
       <div class="card"><h2>{L("Current patients", "Pacientes actuales")}</h2><p>{L("Message your care team any time through the Patient Portal.", "Envíe mensajes a su equipo de atención en cualquier momento por el Portal del Paciente.")}</p>
         <p style="margin-top:12px"><a class="btn btn-primary" href={LINKS.portal} target="_blank" rel="noopener"><Icon name="monitor-smartphone" />{L("Patient Portal", "Portal del Paciente")}</a></p></div>
       <div class="callout red"><Icon name="phone" />{L("In case of an emergency call 911.", "En caso de emergencia, llame al 911.")}</div>
-    </aside>
+    </div>
   </div></section>
 </Base>
