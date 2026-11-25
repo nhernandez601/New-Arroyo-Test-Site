@@ -27,3 +27,8 @@
 - **Events & announcements:** six posts built from the real flyers on the current homepage, each with the flyer image, a date badge or label, a category chip, a plain-language caption taken from the flyer, details (date, time, place, contact), and "View flyer" / "Ver en español" links:
   Basics of Diabetes Class (Nov 21, 2026), Free Flu Shots (Nov 5, 2026), National Diabetes Awareness Month, Patient Portal, In-Person & Telehealth Care, Free COVID-19 Testing.
 - On phones, event posts swipe sideways; on desktop they show in a 3-column grid.
+
+## 2026-11-25 — Public preview of the sample (requested by Noe)
+- Event posts: "View flyer" and "Ver en español" now open the actual flyer images.
+- Added a no-index tag so search engines don't list the sample.
+- Published a copy (page + images only, no notes or forms) to the public repository `nhernandez601/arroyo-sample` for GitHub Pages: https://nhernandez601.github.io/arroyo-sample/
