@@ -192,7 +192,7 @@ Use this table for the **Where** card on each service page and for the **Service
 
 ### Locations (`/locations`)
 - Intro + **911 emergency notice**.
-- One section per clinic (or a 2-column List section): photo (Highland Park: upload `squarespace/images/highland-park-exterior-4k.jpg`), name, **directions Code block** (below), hours, click-to-call numbers.
+- One section per clinic (or a 2-column List section): photo (Highland Park: `squarespace/images/highland-park-exterior-4k.jpg`; Lincoln Heights, Noe's preferred photo: `squarespace/images/lincoln-heights-exterior.jpg`). Use a **4:3** image shape so the whole building shows, name, **directions Code block** (below), hours, click-to-call numbers.
 - Nurse advice line card (**phone number still needed**).
 - **Map block** (or an Embed block with our Google My Maps link: `https://www.google.com/maps/d/embed?mid=1-kpacRt39JhHjzzQKr1mbOhB7Vqy4okf`).
 
