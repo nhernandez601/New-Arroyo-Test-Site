@@ -51,6 +51,23 @@ export function nav(lang) {
   const L = (en, es) => (lang === "es" ? es : en);
   return [
     {
+      id: "about", label: L("About", "Nosotros"), href: u(lang, "about/"),
+      links: [
+        { label: L("About Arroyo Vista", "Sobre Arroyo Vista"), href: u(lang, "about/") },
+        { label: L("Our mission", "Nuestra misión"), href: u(lang, "about/#mission") },
+        { label: "The Joint Commission", href: u(lang, "about/joint-commission/") },
+        { label: L("Careers", "Empleos"), href: LINKS.careers },
+        { label: L("Privacy policy", "Política de privacidad"), href: u(lang, "privacy-policy/") },
+        { label: L("Get Involved", "Participe"), href: u(lang, "get-involved/") },
+        { label: L("Donate", "Donar"), href: u(lang, "donate/") },
+      ],
+      feature: {
+        img: "tjc-logo.webp", contain: true, kicker: L("Quality you can trust", "Calidad en la que puede confiar"), title: L("Joint Commission accredited", "Acreditados por The Joint Commission"),
+        text: L("Arroyo Vista has earned Joint Commission accreditation since 1994 and is certified as a Primary Care Medical Home.", "Arroyo Vista ha obtenido la acreditación de The Joint Commission desde 1994 y está certificada como Hogar Médico de Atención Primaria."),
+        button: L("About our accreditation", "Sobre nuestra acreditación"), href: u(lang, "about/joint-commission/"),
+      },
+    },
+    {
       id: "services", label: L("Services", "Servicios"), href: u(lang, "services/"),
       links: services.map((s) => ({ label: s.name[lang], href: u(lang, `services/${s.slug}/`) })),
       feature: {
@@ -105,34 +122,6 @@ export function nav(lang) {
         img: "flyers/portal-en.webp", kicker: L("Still have a question?", "¿Tiene otra pregunta?"), title: L("We're here to help", "Estamos para ayudarle"),
         text: L("Call (323) 254-5221 and our bilingual staff will help. In case of an emergency call 911.", "Llame al (323) 254-5221 y nuestro personal bilingüe le ayudará. En caso de emergencia, llame al 911."),
         button: L("See all questions", "Ver todas las preguntas"), href: u(lang, "faq/"),
-      },
-    },
-    {
-      id: "about", label: L("About", "Nosotros"), href: u(lang, "about/"),
-      links: [
-        { label: L("About Arroyo Vista", "Sobre Arroyo Vista"), href: u(lang, "about/") },
-        { label: L("Our mission", "Nuestra misión"), href: u(lang, "about/#mission") },
-        { label: "The Joint Commission", href: u(lang, "about/joint-commission/") },
-        { label: L("Careers", "Empleos"), href: LINKS.careers },
-        { label: L("Privacy policy", "Política de privacidad"), href: u(lang, "privacy-policy/") },
-      ],
-      feature: {
-        img: "tjc-logo.webp", contain: true, kicker: L("Quality you can trust", "Calidad en la que puede confiar"), title: L("Joint Commission accredited", "Acreditados por The Joint Commission"),
-        text: L("Arroyo Vista has earned Joint Commission accreditation since 1994 and is certified as a Primary Care Medical Home.", "Arroyo Vista ha obtenido la acreditación de The Joint Commission desde 1994 y está certificada como Hogar Médico de Atención Primaria."),
-        button: L("About our accreditation", "Sobre nuestra acreditación"), href: u(lang, "about/joint-commission/"),
-      },
-    },
-    {
-      id: "involved", label: L("Get Involved", "Participe"), href: u(lang, "get-involved/"),
-      links: [
-        { label: L("Events & announcements", "Eventos y avisos"), href: u(lang, "get-involved/#events") },
-        { label: L("Volunteer", "Voluntariado"), href: u(lang, "get-involved/#volunteer") },
-        { label: L("Donate", "Donar"), href: u(lang, "donate/") },
-      ],
-      feature: {
-        img: "community.webp", kicker: L("Support your community", "Apoye a su comunidad"), title: L("Every gift makes a difference", "Cada donación hace la diferencia"),
-        text: L("Help neighbors get checkups, glasses, and the care they need, regardless of ability to pay.", "Ayude a sus vecinos a recibir chequeos, anteojos y la atención que necesitan, sin importar su capacidad de pago."),
-        button: L("Donate", "Donar"), href: u(lang, "donate/"),
       },
     },
   ];

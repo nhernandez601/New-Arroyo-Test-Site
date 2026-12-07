@@ -529,3 +529,165 @@ a.care:hover{box-shadow:var(--shadow);border-color:var(--blue)}
   .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:18px;font-size:13px;font-weight:600;color:var(--navy)}
   .mbar a.on{background:var(--blue);color:#fff;font-size:14px}
 }
+
+/* ---- Dec 2 polish (copied from the published preview) ---- */
+/* ===== 0. BLUE COLOR OVERRIDE ===== */
+:root{--blue:#0050d1}
+/* ===== 0b. HEADER NAV LEFT-ALIGN ===== */
+.primary{margin-left:24px;margin-right:auto}
+/* ===== 1. UNIFORM SECTION SPACING ===== */
+.section{padding:72px 0}
+.hero{padding:80px 0 72px}
+.trust{padding:48px 0}
+.site-footer{padding:36px 0 20px;margin-top:0}
+.donate{margin:0}
+section:has(.donate){padding:0 0 72px}
+
+/* ===== 2. PHOTO COLOR GRADING ===== */
+.loc img,
+.involve img,
+.hero-img img,
+.post-media img,
+.video-btn img{
+  filter:brightness(1.03) contrast(1.04) saturate(1.08);
+  transition:filter .3s ease,transform .4s ease;
+}
+.loc:hover img{filter:brightness(1.06) contrast(1.06) saturate(1.12)}
+.post:hover .post-media img{filter:brightness(1.06) contrast(1.06) saturate(1.12)}
+
+/* ===== 3. TYPOGRAPHY UNIFORMITY ===== */
+.sec-head h2,
+.section h2:not(.involve h2){font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.svc .body p,
+.loc .body p,
+.post-body .cap,
+.involve .body ul,
+.section p{font-size:16px;line-height:1.6;color:var(--muted)}
+.site-footer,.site-footer p,.site-footer li,.site-footer a{font-size:14px;line-height:1.5}
+.site-footer h2{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+blockquote{font-size:clamp(18px,2.2vw,22px);line-height:1.55;font-style:italic;color:var(--ink);border-left:3px solid var(--blue);padding-left:20px;margin:16px 0}
+
+/* ===== 4. HOVER & INTERACTION EFFECTS ===== */
+.loc{transition:box-shadow .25s ease,transform .25s ease}
+.loc:hover{box-shadow:0 4px 16px rgba(16,40,64,.1),0 1px 3px rgba(16,40,64,.06);transform:translateY(-3px)}
+.post{transition:box-shadow .25s ease,transform .25s ease}
+.post:hover{box-shadow:0 4px 16px rgba(16,40,64,.1);transform:translateY(-2px)}
+/* Nav buttons — color transition only, do NOT override ::after (original uses it for triangle indicator) */
+.navbtn{transition:color .2s ease}
+/* Links with arrow */
+.link{transition:color .2s ease}
+.link:hover{text-decoration:none;color:var(--blue-dark)}
+.link:hover .i{transform:translateX(3px);transition:transform .2s ease}
+.link .i{transition:transform .2s ease}
+/* All buttons — refined hover */
+.btn,.btn-primary,.btn-dark,.btn-white,.btn-outline{transition:background .2s ease,box-shadow .2s ease,transform .15s ease,color .2s ease,border-color .2s ease}
+.btn:hover,.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,104,181,.25)}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(11,46,79,.3)}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn-outline:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,104,181,.15);background:var(--blue);color:#fff}
+/* Header action buttons */
+.hdr-donate{transition:color .2s ease,transform .15s ease}
+.hdr-donate:hover{transform:translateY(-1px);color:var(--clay)}
+.hdr-lang{transition:color .2s ease,transform .15s ease}
+.hdr-lang:hover{transform:translateY(-1px);color:var(--blue)}
+.hdr-portal{transition:background .2s ease,box-shadow .2s ease,transform .15s ease}
+.hdr-portal:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,104,181,.3)}
+/* Donate CTA hover */
+.donate{transition:box-shadow .3s ease}
+.donate:hover{box-shadow:0 8px 28px rgba(0,104,181,.18)}
+/* Service cards */
+.svc{transition:box-shadow .25s ease,transform .25s ease}
+.svc:hover{box-shadow:0 6px 20px rgba(16,40,64,.1);transform:translateY(-3px)}
+/* Video play button */
+.video-btn .play{transition:transform .25s ease,box-shadow .25s ease}
+.video-btn:hover .play{transform:scale(1.08);box-shadow:0 4px 20px rgba(0,104,181,.35)}
+/* Social icons in footer */
+.social a{transition:background .2s ease,transform .2s ease}
+.social a:hover{background:rgba(255,255,255,.25);transform:translateY(-2px)}
+/* Footer links */
+.site-footer ul a{transition:color .2s ease,padding-left .2s ease}
+.site-footer ul a:hover{color:#fff;padding-left:3px}
+/* Quick-action chips */
+.qa{transition:background .2s ease,box-shadow .2s ease,transform .15s ease}
+.qa:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,104,181,.12)}
+/* Address details toggle */
+details.addr summary{transition:color .2s ease}
+details.addr summary:hover{color:var(--blue)}
+/* Phone number links */
+.tel{transition:color .2s ease}
+.tel:hover{color:var(--blue)}
+/* Post meta links */
+.plinks a{transition:color .2s ease,background .2s ease}
+.plinks a:hover{color:var(--blue-dark)}
+/* Mega menu links hover */
+.mega-links a{transition:color .15s ease,padding-left .15s ease}
+.mega-links a:hover{color:var(--blue);padding-left:4px}
+/* Breadcrumb links */
+.crumbs a{transition:color .2s ease}
+.crumbs a:hover{color:var(--blue)}
+/* Feature card button in mega */
+.feature .btn{transition:background .2s ease,box-shadow .2s ease,transform .15s ease}
+.feature .btn:hover{transform:translateY(-1px)}
+
+/* ===== 5. MEGA MENU & DRAWER FADE ===== */
+.mega{transition:opacity 1s ease!important;opacity:0!important;pointer-events:none!important}
+.mega[hidden]{display:none!important}
+.mega.is-open{opacity:1!important;pointer-events:auto!important}
+.drawer{transition:opacity .35s ease;pointer-events:none}
+.drawer:not([hidden]){opacity:0}
+.drawer.is-open{opacity:1;pointer-events:auto}
+
+/* ===== 6. FOOTER POLISH ===== */
+.site-footer .cols{gap:24px}
+.fcol-brand{padding-right:16px}
+.fcol-brand p{color:#a8bdd0;margin-top:8px;font-size:13.5px;line-height:1.5}
+.emerg-f{margin-top:10px;padding:6px 10px;background:rgba(255,255,255,.07);border-radius:8px;font-size:13px;font-weight:500;color:#e0e8ef;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.08)}
+.social a{width:36px;height:36px}
+.social a .i{width:18px!important;height:18px!important}
+.social span{display:none}
+.ftca{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.5;color:#7a8fa3}
+.legal{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#7a8fa3}
+.legal a{color:#8da0b5;transition:color .2s}
+.legal a:hover{color:#fff}
+
+/* ===== 7. TRUST BAR ===== */
+.trust{background:linear-gradient(135deg,var(--navy) 0%,#0d3a60 100%)}
+.trust .grid{gap:32px}
+.trust .item{text-align:center}
+.trust .num{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+.trust .label{font-size:14px;opacity:.85;margin-top:4px}
+
+/* ===== 8. MOBILE ===== */
+@media(max-width:900px){
+  .section{padding:56px 0}
+  .hero{padding:56px 0 48px}
+  .site-footer .cols{grid-template-columns:1fr 1fr;gap:28px}
+  .fcol-brand{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .section{padding:40px 0}
+  .hero{padding:40px 0 36px}
+  section:has(.donate){padding:0 0 40px}
+  .wrap{overflow-x:hidden}
+  body{overflow-x:hidden}
+  .svc-grid.three{grid-template-columns:1fr!important}
+  .svc-grid.three .svc{margin-bottom:12px}
+  .loc-grid{grid-template-columns:1fr!important;gap:16px}
+  .post-grid{grid-template-columns:1fr!important;gap:20px}
+  .site-footer .cols{grid-template-columns:1fr;gap:24px}
+  .fcol-brand{padding-right:0}
+  .trust{padding:28px 0}
+  .trust .grid{gap:16px;padding:20px 16px}
+  .emerg{font-size:14px;padding:12px 16px}
+  .split{flex-direction:column;gap:28px}
+  .video-sec .wrap{flex-direction:column;gap:24px}
+  .mbar{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .mega-close{min-width:44px;min-height:44px}
+  .donate{flex-direction:column;text-align:center;gap:16px;padding:28px 20px}
+  .sec-head{flex-direction:column;gap:12px;text-align:center}
+  .sec-head .link{align-self:center}
+}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+html{scroll-behavior:smooth}
+img{image-rendering:auto;-webkit-font-smoothing:antialiased}
