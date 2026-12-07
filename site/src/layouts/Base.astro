@@ -152,11 +152,16 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
   <script is:inline>
   (function () {
     var btns = document.querySelectorAll("[data-mega]");
+    /* Init: ensure mega panels start hidden via class instead of hidden attr */
+    btns.forEach(function (b) {
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      if (p) { p.removeAttribute("hidden"); /* CSS handles visibility via .is-open */ }
+    });
     function closeAll(except) {
       btns.forEach(function (b) {
         if (b === except) return;
         b.setAttribute("aria-expanded", "false");
-        var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.hidden = true;
+        var p = document.getElementById(b.getAttribute("aria-controls")); if (p) p.classList.remove("is-open");
       });
     }
     btns.forEach(function (b) {
@@ -165,7 +170,8 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
         var open = b.getAttribute("aria-expanded") === "true";
         closeAll(b);
         b.setAttribute("aria-expanded", open ? "false" : "true");
-        document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (open) panel.classList.remove("is-open"); else panel.classList.add("is-open");
       });
     });
     document.querySelectorAll("[data-close]").forEach(function (c) { c.addEventListener("click", function () { closeAll(); }); });
@@ -181,10 +187,12 @@ const tgt = (href) => (ext(href) ? { target: "_blank", rel: "noopener" } : {});
       }
     });
     var mb = document.querySelector(".menu-btn"), dr = document.getElementById("drawer");
+    if (dr) dr.removeAttribute("hidden"); /* CSS handles visibility via .is-open */
     mb.addEventListener("click", function () {
       var open = mb.getAttribute("aria-expanded") === "true";
       dr.style.top = Math.max(0, document.querySelector(".site-header").getBoundingClientRect().bottom) + "px";
-      mb.setAttribute("aria-expanded", open ? "false" : "true"); dr.hidden = open;
+      mb.setAttribute("aria-expanded", open ? "false" : "true");
+      if (open) dr.classList.remove("is-open"); else dr.classList.add("is-open");
       document.body.classList.toggle("drawer-open", !open);
     });
     // "Open today" labels on location cards
